@@ -1,0 +1,72 @@
+---
+const siteName = "Xi'an Heritage Tour";
+
+const footerGroups = [
+  {
+    title: "Explore Tours",
+    links: [
+      { label: "All Tours", href: "/tours/" },
+      { label: "Terracotta Army Tours", href: "/terracotta-army-tours/" },
+      { label: "City Wall Tours", href: "/city-wall-tours/" },
+      { label: "Food Tours", href: "/food-tours/" },
+      { label: "Private & Custom Tours", href: "/private-custom-tours/" },
+    ],
+  },
+  {
+    title: "Travel Guides",
+    links: [
+      { label: "Xi'an Travel Guide", href: "/travel-guide/" },
+      { label: "Terracotta Army Guide", href: "/terracotta-army-guide/" },
+      { label: "City Wall Guide", href: "/xian-city-wall-guide/" },
+      { label: "Xi'an Itinerary", href: "/xian-itinerary/" },
+      { label: "Transport Guide", href: "/xian-transport-guide/" },
+    ],
+  },
+  {
+    title: "Plan Your Visit",
+    links: [
+      { label: "Plan Your Trip", href: "/plan-your-trip/" },
+      { label: "Where to Stay", href: "/where-to-stay-in-xian/" },
+      { label: "Best Time to Visit", href: "/best-time-to-visit-xian/" },
+      { label: "Why Choose Us", href: "/why-choose-us/" },
+      { label: "About Us", href: "/about/" },
+      { label: "Contact", href: "/contact/" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand footer-logo" href="/">
+        <span class="brand-mark">X</span>
+        <span class="brand-name">
+          <strong>XI'AN</strong>
+          <small>HERITAGE TOUR</small>
+        </span>
+      </a>
+      <p>
+        Discover Xi'an through its imperial history, cultural heritage,
+        local food and thoughtfully planned travel experiences.
+      </p>
+    </div>
+
+    {footerGroups.map((group) => (
+      <div class="footer-column">
+        <h3>{group.title}</h3>
+        {group.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    ))}
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} {siteName}. All rights reserved.</p>
+    <div>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-and-conditions/">Terms & Conditions</a>
+      <a href="/cookie-policy/">Cookie Policy</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>

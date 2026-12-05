@@ -1,0 +1,1278 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle =
+  "Xi'an City Wall Guide | History, Tickets & Cycling";
+
+const pageDescription =
+  "Plan your visit to the Xi'an City Wall. Explore its history, ticket information, entrance gates, bike rentals, and practical sightseeing advice.";
+
+const highlights = [
+  {
+    number: '13.7 km',
+    title: 'Historic Circuit',
+    description:
+      'Walk or cycle around one of China’s best-preserved ancient city walls.'
+  },
+  {
+    number: 'Ming Dynasty',
+    title: 'Living Heritage',
+    description:
+      'Explore a defensive structure rebuilt during the early Ming period.'
+  },
+  {
+    number: '¥54',
+    title: 'Typical Adult Ticket',
+    description:
+      'Check current admission prices and any special event arrangements before visiting.'
+  },
+  {
+    number: '1.5–2.5 hrs',
+    title: 'Cycling Experience',
+    description:
+      'Allow time for the full circuit, photos, and breaks along the ramparts.'
+  }
+];
+
+const gates = [
+  {
+    name: 'South Gate',
+    chinese: 'Yongning Gate · 永宁门',
+    description:
+      'The most popular starting point, with a well-preserved defensive complex, convenient metro access, and bicycle rental facilities.'
+  },
+  {
+    name: 'North Gate',
+    chinese: 'Anyuan Gate · 安远门',
+    description:
+      'A convenient entrance for visitors exploring the northern side of the old city.'
+  },
+  {
+    name: 'East Gate',
+    chinese: 'Changle Gate · 长乐门',
+    description:
+      'A useful access point for visitors combining the wall with eastern-city attractions.'
+  },
+  {
+    name: 'West Gate',
+    chinese: 'Anding Gate · 安定门',
+    description:
+      'A practical alternative for visitors staying or sightseeing around the western side of the historic center.'
+  }
+];
+
+const visitOptions = [
+  {
+    title: 'Cycle the Full Circuit',
+    time: 'Around 1.5–2.5 hours',
+    description:
+      'Rent a bicycle and explore the entire wall. The route offers changing views of traditional rooftops inside the old city and modern Xi’an beyond the ramparts.'
+  },
+  {
+    title: 'Walk a Short Section',
+    time: 'Around 30–90 minutes',
+    description:
+      'Choose a manageable stretch instead of walking the entire circuit. The South Gate is a particularly rewarding place to explore the defensive architecture.'
+  },
+  {
+    title: 'Visit Around Sunset',
+    time: 'Late afternoon to dusk',
+    description:
+      'The softer light brings out the brickwork and surrounding skyline. Check the gate closing time and finish your visit before the final admission cutoff.'
+  }
+];
+
+const practicalTips = [
+  'The wall is exposed to the sun and wind. Bring water, sun protection, and a suitable outer layer.',
+  'The historic brick surface can be uneven. Ride slowly, keep to the right, and watch for pedestrians.',
+  'Bicycle rental is separate from admission. Confirm rental duration, deposit, return location, and operating hours before hiring.',
+  'Cycling eligibility may be subject to age, height, and safety restrictions. Check the current rental rules.',
+  'If you only want a short visit, choose one section rather than attempting the entire circuit on foot.',
+  'Opening times and access arrangements can vary by gate, season, maintenance, and special events.',
+  'Keep your ticket and rental receipt until you have exited and returned any hired bicycle.'
+];
+
+const faqs = [
+  {
+    question: 'How long is the Xi’an City Wall?',
+    answer:
+      'The existing circuit is approximately 13.7 kilometres long. The exact figure may be expressed slightly differently by different sources because of measurement conventions.'
+  },
+  {
+    question: 'How much does it cost to visit?',
+    answer:
+      'The commonly listed adult admission price is RMB 54. Student concessions and free-entry policies may apply to eligible visitors. Confirm the current ticket price and eligibility rules before your visit.'
+  },
+  {
+    question: 'Can you rent a bicycle on the City Wall?',
+    answer:
+      'Yes. Bicycle rental is available at designated stations on the wall, including major gates. Rental charges and deposits are separate from the admission ticket, and operating hours may differ from scenic-area opening hours.'
+  },
+  {
+    question: 'Which entrance is best for first-time visitors?',
+    answer:
+      'The South Gate, also called Yongning Gate, is a popular choice because of its impressive fortifications, convenient location, and access to bicycle rental.'
+  },
+  {
+    question: 'Is it worth visiting without cycling?',
+    answer:
+      'Yes. A short walk lets you appreciate the towers, battlements, and views of the old city. You do not need to complete the full circuit to enjoy the experience.'
+  },
+  {
+    question: 'What is the best time to visit?',
+    answer:
+      'Early morning and late afternoon are generally comfortable choices. Sunset can be attractive, but visitors should check the final entry time and gate closing arrangements.'
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="cw-guide">
+
+    <!-- HERO -->
+    <section class="cw-hero">
+      <div class="cw-container">
+        <div class="cw-breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/travel-guide/">Xi'an Travel Guide</a>
+          <span>/</span>
+          <span>City Wall Guide</span>
+        </div>
+
+        <div class="cw-hero-content">
+          <span class="cw-eyebrow">XI'AN HERITAGE GUIDE</span>
+
+          <h1>Xi'an City Wall Guide</h1>
+
+          <p class="cw-hero-subtitle">
+            History, Tickets, Entrance Gates &amp; Cycling
+          </p>
+
+          <p class="cw-hero-description">
+            Discover how to explore Xi’an’s remarkable Ming-era city wall,
+            from its historic gates and defensive architecture to bicycle
+            rentals, walking routes, and the best time to visit.
+          </p>
+
+          <div class="cw-hero-actions">
+            <a href="#visitor-information" class="cw-button cw-button-primary">
+              Plan Your Visit
+            </a>
+            <a href="#cycling" class="cw-button cw-button-outline">
+              Explore Cycling Tips
+            </a>
+          </div>
+        </div>
+
+        <div class="cw-hero-note">
+          <span class="cw-note-icon">✦</span>
+          <p>
+            A historic circuit surrounding the heart of Xi’an’s old city,
+            where ancient fortifications meet modern urban life.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="cw-section">
+      <div class="cw-container cw-intro">
+        <div>
+          <span class="cw-section-label">ANCIENT XI'AN</span>
+          <h2>Why Visit the Xi'an City Wall?</h2>
+        </div>
+
+        <div class="cw-intro-text">
+          <p>
+            The Xi’an City Wall is one of the city’s defining historic
+            landmarks. Its broad ramparts, gates, watchtowers, and surrounding
+            moat reveal how the former imperial capital was protected and
+            organized.
+          </p>
+
+          <p>
+            Unlike many archaeological sites that can only be viewed from
+            ground level, the wall invites visitors to walk or cycle along
+            its top. From here, you can see the contrast between the
+            traditional neighborhoods inside the old city and the modern
+            skyline beyond it.
+          </p>
+
+          <p>
+            Whether you have time for a complete bicycle circuit or just
+            a short stroll near the South Gate, the wall offers a distinctive
+            perspective on Xi’an’s history.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="cw-section cw-section-soft">
+      <div class="cw-container">
+        <div class="cw-section-heading">
+          <span class="cw-section-label">AT A GLANCE</span>
+          <h2>Xi'an City Wall Visitor Highlights</h2>
+          <p>
+            Essential information to help you plan your visit.
+          </p>
+        </div>
+
+        <div class="cw-highlight-grid">
+          {highlights.map((item) => (
+            <article class="cw-highlight-card">
+              <span class="cw-highlight-number">{item.number}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="cw-section" id="history">
+      <div class="cw-container cw-two-column">
+        <div class="cw-section-heading cw-heading-left">
+          <span class="cw-section-label">HISTORY & ARCHITECTURE</span>
+          <h2>A Fortification Rooted in Imperial History</h2>
+          <p>
+            The present Xi’an City Wall largely dates to the early Ming
+            Dynasty, when the city’s older defensive structures were
+            expanded and strengthened.
+          </p>
+        </div>
+
+        <div class="cw-prose">
+          <p>
+            Xi’an has served as the capital of several major Chinese
+            dynasties. Its location and strategic importance made
+            city defenses essential throughout its history.
+          </p>
+
+          <p>
+            The existing wall was rebuilt and enlarged during the
+            Ming period, incorporating earlier foundations and
+            transforming the city’s defensive perimeter.
+          </p>
+
+          <p>
+            Its rectangular layout, imposing gates, broad ramparts,
+            and defensive towers demonstrate the scale and planning
+            of traditional Chinese urban fortification.
+          </p>
+
+          <h3>What to Look for on the Wall</h3>
+
+          <ul class="cw-check-list">
+            <li>Massive brick ramparts and historic masonry</li>
+            <li>Gate towers and layered defensive entrances</li>
+            <li>Watchtowers and battlements along the circuit</li>
+            <li>Views across the old city and modern Xi’an</li>
+            <li>The moat and defensive structures around major gates</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATES -->
+    <section class="cw-section cw-section-soft" id="entrance-gates">
+      <div class="cw-container">
+        <div class="cw-section-heading">
+          <span class="cw-section-label">ENTRANCES</span>
+          <h2>Which City Wall Gate Should You Use?</h2>
+          <p>
+            Different gates suit different itineraries. The South Gate
+            is especially convenient for first-time visitors.
+          </p>
+        </div>
+
+        <div class="cw-gate-grid">
+          {gates.map((gate, index) => (
+            <article class="cw-gate-card">
+              <span class="cw-card-index">
+                0{index + 1}
+              </span>
+              <h3>{gate.name}</h3>
+              <span class="cw-chinese-name">{gate.chinese}</span>
+              <p>{gate.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="cw-info-callout">
+          <strong>First-time visitor tip</strong>
+          <p>
+            Consider entering at Yongning Gate (South Gate). Its impressive
+            defensive complex and convenient access make it a practical
+            starting point for exploring the wall.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITOR INFORMATION -->
+    <section class="cw-section" id="visitor-information">
+      <div class="cw-container">
+        <div class="cw-section-heading">
+          <span class="cw-section-label">PLAN YOUR VISIT</span>
+          <h2>Tickets, Opening Hours &amp; Practical Information</h2>
+          <p>
+            Check current visitor arrangements before setting out,
+            particularly if you plan to enter late in the day.
+          </p>
+        </div>
+
+        <div class="cw-visitor-grid">
+          <article class="cw-visitor-card">
+            <span class="cw-visitor-icon">¥</span>
+            <h3>Admission Tickets</h3>
+            <p>
+              Adult admission is commonly listed at RMB 54.
+              Eligible visitors may qualify for concessions or
+              free admission under current policies.
+            </p>
+            <p class="cw-small-note">
+              Verify current prices, eligibility, and special-event
+              ticket arrangements before visiting.
+            </p>
+          </article>
+
+          <article class="cw-visitor-card">
+            <span class="cw-visitor-icon">◷</span>
+            <h3>Opening Hours</h3>
+            <p>
+              Opening and last-entry times can vary between gates
+              and by season. The South Gate commonly operates
+              on extended hours compared with some other entrances.
+            </p>
+            <p class="cw-small-note">
+              Check the official visitor notice for your chosen
+              gate and travel date.
+            </p>
+          </article>
+
+          <article class="cw-visitor-card">
+            <span class="cw-visitor-icon">⌖</span>
+            <h3>Getting There</h3>
+            <p>
+              Yongningmen Station on Metro Line 2 is convenient
+              for reaching the South Gate. Follow station signs
+              toward the City Wall entrance.
+            </p>
+            <p class="cw-small-note">
+              Allow extra time for walking from the station exit
+              and locating the correct ticket entrance.
+            </p>
+          </article>
+        </div>
+
+        <div class="cw-info-callout">
+          <strong>Important</strong>
+          <p>
+            Admission, gate operating hours, last-entry rules,
+            and special-event arrangements may change. Confirm
+            the latest information through the official Xi’an
+            City Wall ticketing channels before your visit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CYCLING -->
+    <section class="cw-section cw-section-dark" id="cycling">
+      <div class="cw-container">
+        <div class="cw-section-heading cw-heading-light">
+          <span class="cw-section-label">ON THE RAMPARTS</span>
+          <h2>Cycling on the Xi'an City Wall</h2>
+          <p>
+            Cycling is one of the most memorable ways to experience
+            the wall’s scale and changing views.
+          </p>
+        </div>
+
+        <div class="cw-cycling-layout">
+          <div class="cw-cycling-main">
+            <h3>Ride the Historic Circuit</h3>
+
+            <p>
+              The wall’s broad upper surface makes cycling possible
+              along much of the circuit. A full ride allows you to
+              appreciate the defensive architecture and changing
+              cityscape from several directions.
+            </p>
+
+            <p>
+              A complete loop is approximately 13.7 kilometres.
+              Many visitors allow around 1.5–2.5 hours for cycling
+              with photo stops, although pace and rental rules
+              affect the total time.
+            </p>
+
+            <h3>Typical Bicycle Rental Costs</h3>
+
+            <div class="cw-price-table">
+              <div class="cw-price-row">
+                <span>Single bicycle</span>
+                <strong>About ¥45 / 3 hours</strong>
+              </div>
+              <div class="cw-price-row">
+                <span>Tandem bicycle</span>
+                <strong>About ¥90 / 3 hours</strong>
+              </div>
+              <div class="cw-price-row">
+                <span>Refundable deposit</span>
+                <strong>May be required</strong>
+              </div>
+            </div>
+
+            <p class="cw-small-note cw-note-light">
+              Rental prices, deposits, overtime fees, return locations,
+              and eligibility rules can change. Confirm them at the
+              rental station before paying.
+            </p>
+          </div>
+
+          <aside class="cw-cycling-sidebar">
+            <span class="cw-sidebar-label">BEFORE YOU RIDE</span>
+            <h3>Practical Cycling Tips</h3>
+
+            <ul>
+              <li>Check your bicycle and brakes before setting off.</li>
+              <li>Keep to the right and ride at a safe speed.</li>
+              <li>Watch for uneven bricks and pedestrians.</li>
+              <li>Carry water and protect yourself from the sun.</li>
+              <li>Confirm where and when the bicycle must be returned.</li>
+              <li>Follow age, height, and safety restrictions.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITING OPTIONS -->
+    <section class="cw-section" id="visiting-options">
+      <div class="cw-container">
+        <div class="cw-section-heading">
+          <span class="cw-section-label">CHOOSE YOUR EXPERIENCE</span>
+          <h2>Three Ways to Explore the City Wall</h2>
+        </div>
+
+        <div class="cw-option-grid">
+          {visitOptions.map((option, index) => (
+            <article class="cw-option-card">
+              <span class="cw-option-number">
+                OPTION 0{index + 1}
+              </span>
+              <h3>{option.title}</h3>
+              <span class="cw-option-time">{option.time}</span>
+              <p>{option.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL TIPS -->
+    <section class="cw-section cw-section-soft" id="practical-tips">
+      <div class="cw-container cw-two-column">
+        <div class="cw-section-heading cw-heading-left">
+          <span class="cw-section-label">TRAVEL SMART</span>
+          <h2>Practical Tips for a Better Visit</h2>
+          <p>
+            A little preparation makes the wall easier and more
+            comfortable to explore.
+          </p>
+        </div>
+
+        <div class="cw-tips-panel">
+          {practicalTips.map((tip, index) => (
+            <div class="cw-tip-item">
+              <span class="cw-tip-number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p>{tip}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- TOUR CTA -->
+    <section class="cw-section">
+      <div class="cw-container">
+        <div class="cw-tour-cta">
+          <div>
+            <span class="cw-section-label">EXPLORE XI'AN WITH CONTEXT</span>
+            <h2>Make the City Wall Part of Your Xi'an Journey</h2>
+            <p>
+              Combine the City Wall with historic neighborhoods,
+              cultural landmarks, and local experiences in a
+              thoughtfully planned itinerary.
+            </p>
+          </div>
+
+          <div class="cw-cta-actions">
+            <a href="/city-wall-tours/" class="cw-button cw-button-primary">
+              Explore City Wall Tours
+            </a>
+            <a href="/private-custom-tours/" class="cw-text-link">
+              Plan a Private Xi'an Trip →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="cw-section cw-section-soft" id="faq">
+      <div class="cw-container cw-faq-container">
+        <div class="cw-section-heading">
+          <span class="cw-section-label">COMMON QUESTIONS</span>
+          <h2>Xi'an City Wall FAQ</h2>
+        </div>
+
+        <div class="cw-faq-list">
+          {faqs.map((faq) => (
+            <details class="cw-faq-item">
+              <summary>{faq.question}</summary>
+              <div class="cw-faq-answer">
+                <p>{faq.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED ARTICLES -->
+    <div class="cw-related-section" id="related-articles">
+      <div class="cw-container">
+        <RelatedArticles
+          relatedPillar="xian-city-wall-guide"
+          title="More Xi'an City Wall Guides"
+        />
+      </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <section class="cw-final-cta">
+      <div class="cw-container">
+        <span class="cw-section-label">DISCOVER THE HEART OF XI'AN</span>
+        <h2>Explore Xi'an Beyond the City Wall</h2>
+        <p>
+          From ancient fortifications to remarkable heritage sites,
+          discover the stories that make Xi’an one of China’s
+          most fascinating historic cities.
+        </p>
+        <a href="/travel-guide/" class="cw-button cw-button-primary">
+          Browse Xi'an Travel Guides
+        </a>
+      </div>
+    </section>
+
+  </main>
+</BaseLayout>
+
+<style>
+  .cw-guide {
+    --cw-terracotta: #9d4935;
+    --cw-terracotta-dark: #763527;
+    --cw-gold: #c59a58;
+    --cw-cream: #f7f2e9;
+    --cw-paper: #fffdf9;
+    --cw-ink: #302820;
+    --cw-muted: #766b60;
+    --cw-border: #e7ddd0;
+    color: var(--cw-ink);
+    background: var(--cw-paper);
+  }
+
+  .cw-container {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .cw-section {
+    padding: 88px 0;
+  }
+
+  .cw-section-soft {
+    background: var(--cw-cream);
+  }
+
+  .cw-hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(197,154,88,.18), transparent 30%),
+      linear-gradient(135deg, #3c2b22, #6d392b 58%, #8f4a35);
+    color: #fffaf2;
+    padding: 28px 0 76px;
+  }
+
+  .cw-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: rgba(255,250,242,.72);
+    font-size: 13px;
+    margin-bottom: 58px;
+  }
+
+  .cw-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cw-breadcrumb a:hover {
+    color: white;
+  }
+
+  .cw-hero-content {
+    max-width: 780px;
+  }
+
+  .cw-eyebrow,
+  .cw-section-label {
+    display: inline-block;
+    color: var(--cw-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .cw-hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    margin: 0 0 18px;
+    color: #fffaf2;
+  }
+
+  .cw-hero-subtitle {
+    font-size: clamp(19px, 2.5vw, 27px);
+    color: #e8c99c;
+    margin: 0 0 22px;
+  }
+
+  .cw-hero-description {
+    max-width: 700px;
+    color: rgba(255,250,242,.85);
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .cw-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .cw-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 23px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform .2s, background .2s;
+  }
+
+  .cw-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .cw-button-primary {
+    background: var(--cw-gold);
+    color: #30251c;
+  }
+
+  .cw-button-primary:hover {
+    background: #d6b174;
+  }
+
+  .cw-button-outline {
+    border: 1px solid rgba(255,255,255,.45);
+    color: white;
+  }
+
+  .cw-button-outline:hover {
+    background: rgba(255,255,255,.08);
+  }
+
+  .cw-hero-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 760px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    margin-top: 58px;
+    padding-top: 24px;
+  }
+
+  .cw-note-icon {
+    color: var(--cw-gold);
+    font-size: 22px;
+  }
+
+  .cw-hero-note p {
+    margin: 0;
+    color: rgba(255,250,242,.76);
+    line-height: 1.7;
+  }
+
+  .cw-intro {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px;
+  }
+
+  .cw-section-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .cw-heading-left {
+    text-align: left;
+    margin: 0;
+  }
+
+  .cw-section-heading h2,
+  .cw-intro h2,
+  .cw-tour-cta h2,
+  .cw-final-cta h2 {
+    color: #392c23;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    margin: 0 0 18px;
+  }
+
+  .cw-section-heading > p {
+    color: var(--cw-muted);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .cw-intro-text p,
+  .cw-prose p {
+    color: var(--cw-muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0 0 20px;
+  }
+
+  .cw-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .cw-highlight-card {
+    background: white;
+    border: 1px solid var(--cw-border);
+    border-radius: 8px;
+    padding: 28px 24px;
+  }
+
+  .cw-highlight-number {
+    display: block;
+    color: var(--cw-terracotta);
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .cw-highlight-card h3,
+  .cw-gate-card h3,
+  .cw-visitor-card h3,
+  .cw-option-card h3 {
+    margin: 0 0 12px;
+    color: #3a2b22;
+    font-size: 19px;
+  }
+
+  .cw-highlight-card p,
+  .cw-gate-card p,
+  .cw-visitor-card p,
+  .cw-option-card p {
+    color: var(--cw-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .cw-two-column {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .cw-prose h3 {
+    font-size: 21px;
+    color: #3a2b22;
+    margin: 32px 0 16px;
+  }
+
+  .cw-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cw-check-list li {
+    position: relative;
+    padding: 12px 0 12px 27px;
+    border-bottom: 1px solid var(--cw-border);
+    color: var(--cw-muted);
+    line-height: 1.7;
+  }
+
+  .cw-check-list li::before {
+    content: "✓";
+    color: var(--cw-terracotta);
+    position: absolute;
+    left: 0;
+    font-weight: 800;
+  }
+
+  .cw-gate-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .cw-gate-card {
+    position: relative;
+    background: white;
+    padding: 30px 24px;
+    border: 1px solid var(--cw-border);
+    border-radius: 8px;
+  }
+
+  .cw-card-index {
+    display: block;
+    color: #c9b49b;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .cw-chinese-name {
+    display: block;
+    color: var(--cw-terracotta);
+    font-size: 13px;
+    margin: -4px 0 15px;
+  }
+
+  .cw-info-callout {
+    border-left: 4px solid var(--cw-gold);
+    background: #fdf8ef;
+    padding: 23px 28px;
+    margin-top: 30px;
+  }
+
+  .cw-info-callout strong {
+    display: block;
+    color: #49372a;
+    margin-bottom: 8px;
+  }
+
+  .cw-info-callout p {
+    color: var(--cw-muted);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .cw-visitor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cw-visitor-card {
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--cw-border);
+    border-radius: 8px;
+  }
+
+  .cw-visitor-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--cw-terracotta);
+    background: var(--cw-cream);
+    border-radius: 50%;
+    font-size: 22px;
+    margin-bottom: 22px;
+  }
+
+  .cw-small-note {
+    font-size: 12px !important;
+    margin-top: 16px !important;
+  }
+
+  .cw-cycling-layout {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 28px;
+  }
+
+  .cw-cycling-main {
+    background: #fffaf2;
+    border-radius: 8px;
+    padding: 40px;
+    color: var(--cw-ink);
+  }
+
+  .cw-cycling-main h3 {
+    font-size: 23px;
+    margin: 0 0 18px;
+  }
+
+  .cw-cycling-main p {
+    color: var(--cw-muted);
+    line-height: 1.85;
+    margin: 0 0 20px;
+  }
+
+  .cw-price-table {
+    border: 1px solid var(--cw-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 25px 0;
+  }
+
+  .cw-price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 20px;
+    background: white;
+    border-bottom: 1px solid var(--cw-border);
+    font-size: 14px;
+  }
+
+  .cw-price-row:last-child {
+    border-bottom: 0;
+  }
+
+  .cw-price-row strong {
+    color: var(--cw-terracotta);
+    text-align: right;
+  }
+
+  .cw-note-light {
+    color: #8a7969 !important;
+  }
+
+  .cw-cycling-sidebar {
+    padding: 35px;
+    background: #4b3328;
+    border-radius: 8px;
+    color: #fffaf2;
+  }
+
+  .cw-sidebar-label {
+    color: var(--cw-gold);
+    font-size: 11px;
+    letter-spacing: .15em;
+    font-weight: 800;
+  }
+
+  .cw-cycling-sidebar h3 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 18px 0 24px;
+  }
+
+  .cw-cycling-sidebar ul {
+    padding-left: 18px;
+    margin: 0;
+  }
+
+  .cw-cycling-sidebar li {
+    color: rgba(255,250,242,.78);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .cw-section-dark {
+    background: #33251e;
+  }
+
+  .cw-heading-light h2 {
+    color: #fffaf2;
+  }
+
+  .cw-heading-light > p {
+    color: rgba(255,250,242,.68);
+  }
+
+  .cw-heading-light .cw-section-label {
+    color: var(--cw-gold);
+  }
+
+  .cw-option-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cw-option-card {
+    padding: 34px;
+    background: white;
+    border: 1px solid var(--cw-border);
+    border-radius: 8px;
+  }
+
+  .cw-option-number {
+    display: block;
+    color: var(--cw-gold);
+    font-size: 11px;
+    letter-spacing: .13em;
+    font-weight: 800;
+    margin-bottom: 22px;
+  }
+
+  .cw-option-time {
+    display: block;
+    color: var(--cw-terracotta);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .cw-tips-panel {
+    border-top: 1px solid var(--cw-border);
+  }
+
+  .cw-tip-item {
+    display: flex;
+    gap: 22px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--cw-border);
+  }
+
+  .cw-tip-number {
+    color: var(--cw-terracotta);
+    font-weight: 800;
+    font-size: 13px;
+    padding-top: 3px;
+  }
+
+  .cw-tip-item p {
+    margin: 0;
+    color: var(--cw-muted);
+    line-height: 1.8;
+  }
+
+  .cw-tour-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: #f2e5d2;
+    border-radius: 10px;
+    padding: 55px;
+  }
+
+  .cw-tour-cta > div:first-child {
+    max-width: 650px;
+  }
+
+  .cw-tour-cta p,
+  .cw-final-cta p {
+    color: var(--cw-muted);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .cw-cta-actions {
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .cw-text-link {
+    color: var(--cw-terracotta);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .cw-text-link:hover {
+    text-decoration: underline;
+  }
+
+  .cw-faq-container {
+    max-width: 850px;
+  }
+
+  .cw-faq-list {
+    border-top: 1px solid var(--cw-border);
+  }
+
+  .cw-faq-item {
+    border-bottom: 1px solid var(--cw-border);
+    padding: 0;
+  }
+
+  .cw-faq-item summary {
+    position: relative;
+    cursor: pointer;
+    list-style: none;
+    padding: 24px 42px 24px 0;
+    font-weight: 700;
+    color: #3a2b22;
+    line-height: 1.6;
+  }
+
+  .cw-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cw-faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 5px;
+    top: 20px;
+    color: var(--cw-terracotta);
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .cw-faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .cw-faq-answer {
+    padding: 0 25px 22px 0;
+  }
+
+  .cw-faq-answer p {
+    color: var(--cw-muted);
+    line-height: 1.85;
+    margin: 0;
+  }
+
+  .cw-related-section {
+    padding: 70px 0;
+    background: #fffdf9;
+  }
+
+  .cw-final-cta {
+    text-align: center;
+    padding: 85px 0;
+    background: #efe3d1;
+  }
+
+  .cw-final-cta .cw-container {
+    max-width: 780px;
+  }
+
+  .cw-final-cta p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+  }
+
+  @media (max-width: 900px) {
+    .cw-highlight-grid,
+    .cw-gate-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cw-intro,
+    .cw-two-column {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .cw-visitor-grid,
+    .cw-option-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cw-cycling-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .cw-tour-cta {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 38px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cw-section {
+      padding: 58px 0;
+    }
+
+    .cw-container {
+      width: min(100% - 30px, 1120px);
+    }
+
+    .cw-hero {
+      padding-bottom: 55px;
+    }
+
+    .cw-breadcrumb {
+      margin-bottom: 38px;
+    }
+
+    .cw-hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .cw-button {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .cw-highlight-grid,
+    .cw-gate-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cw-highlight-card,
+    .cw-gate-card,
+    .cw-visitor-card,
+    .cw-option-card {
+      padding: 25px;
+    }
+
+    .cw-cycling-main,
+    .cw-cycling-sidebar {
+      padding: 25px;
+    }
+
+    .cw-price-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cw-price-row strong {
+      text-align: left;
+    }
+
+    .cw-tour-cta {
+      padding: 28px 23px;
+    }
+  }
+</style>

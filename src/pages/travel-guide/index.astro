@@ -1,0 +1,1367 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageTitle = "Xi'an Travel Guide | Attractions, Tips & Itineraries";
+const pageDescription =
+  "Plan your visit with a complete Xi'an travel guide covering attractions, transportation, local food, itineraries, and practical advice for international travelers.";
+
+const guideCategories = [
+  {
+    number: "01",
+    title: "Top Attractions",
+    description:
+      "Discover Xi'an's most important historical landmarks, from the Terracotta Army to the ancient City Wall and the Giant Wild Goose Pagoda.",
+    links: [
+      {
+        title: "Terracotta Army Guide",
+        description: "What to see, ticket information and visiting tips.",
+        url: "/terracotta-army-guide/",
+      },
+      {
+        title: "Xi'an City Wall Guide",
+        description: "Explore the historic wall, gates and cycling options.",
+        url: "/xian-city-wall-guide/",
+      },
+    ],
+    image: "/images/terracotta-army-feature.webp",
+    imageAlt: "Terracotta Warriors in the archaeological museum near Xi'an",
+  },
+  {
+    number: "02",
+    title: "Itineraries & Trip Planning",
+    description:
+      "Choose a practical itinerary based on how many days you have, what interests you and how much time you want to spend exploring.",
+    links: [
+      {
+        title: "Xi'an Itinerary",
+        description: "Ideas for planning one, two or more days in Xi'an.",
+        url: "/xian-itinerary/",
+      },
+      {
+        title: "Plan Your Trip",
+        description: "Get help organizing a personalized visit.",
+        url: "/plan-your-trip/",
+      },
+    ],
+    image: "/images/xian-private-tour.webp",
+    imageAlt: "Travelers exploring Xi'an on a private guided trip",
+  },
+  {
+    number: "03",
+    title: "Transportation",
+    description:
+      "Understand how to reach Xi'an, get around the city and travel between major attractions using available transport options.",
+    links: [
+      {
+        title: "Xi'an Transport Guide",
+        description: "Airport transfers, trains, metro and local transport.",
+        url: "/xian-transport-guide/",
+      },
+    ],
+    image: "/images/xian-city-wall-tour.webp",
+    imageAlt: "Historic Xi'an City Wall and surrounding city area",
+  },
+  {
+    number: "04",
+    title: "Food & Local Culture",
+    description:
+      "Get to know Xi'an through its distinctive food culture, traditional neighborhoods and local experiences.",
+    links: [
+      {
+        title: "Xi'an Food Tours",
+        description: "Explore local dishes and food experiences.",
+        url: "/food-tours/",
+      },
+    ],
+    image: "/images/xian-food-culture.webp",
+    imageAlt: "Traditional food and local culinary culture in Xi'an",
+  },
+  {
+    number: "05",
+    title: "Accommodation & Seasons",
+    description:
+      "Choose a convenient area to stay and understand how the weather and seasons can affect your sightseeing plans.",
+    links: [
+      {
+        title: "Where to Stay in Xi'an",
+        description: "Compare areas and accommodation locations.",
+        url: "/where-to-stay-in-xian/",
+      },
+      {
+        title: "Best Time to Visit Xi'an",
+        description: "Understand seasonal weather and travel conditions.",
+        url: "/best-time-to-visit-xian/",
+      },
+    ],
+    image: "/images/giant-wild-goose-pagoda.webp",
+    imageAlt: "Giant Wild Goose Pagoda, one of Xi'an's best-known landmarks",
+  },
+  {
+    number: "06",
+    title: "Practical Travel Tips",
+    description:
+      "Prepare for everyday travel details, including useful information for international visitors and answers to common questions.",
+    links: [
+      {
+        title: "Xi'an Travel Tips & FAQ",
+        description: "Practical advice and answers before your visit.",
+        url: "/xian-travel-tips/",
+      },
+    ],
+    image: "/images/xian-food-tour.webp",
+    imageAlt: "Local dining experience in Xi'an",
+  },
+];
+
+const quickLinks = [
+  {
+    title: "First-time visitors",
+    description: "Start with the main attractions and essential planning information.",
+    url: "/xian-itinerary/",
+  },
+  {
+    title: "Traveling with limited time",
+    description: "Prioritize the landmarks that matter most to your visit.",
+    url: "/terracotta-army-guide/",
+  },
+  {
+    title: "Planning transport",
+    description: "Learn how to reach attractions and move around the city.",
+    url: "/xian-transport-guide/",
+  },
+  {
+    title: "Looking for local experiences",
+    description: "Explore Xi'an's food, culture and private tour options.",
+    url: "/private-custom-tours/",
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <div class="travel-guide-page">
+
+    <!-- Hero -->
+    <section class="guide-hero">
+      <div class="guide-hero-overlay"></div>
+      <div class="guide-container guide-hero-content">
+        <div class="guide-breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Travel Guide</span>
+        </div>
+
+        <span class="guide-eyebrow">DISCOVER THE ANCIENT CAPITAL</span>
+
+        <h1>Xi'an Travel Guide</h1>
+
+        <p class="guide-hero-subtitle">
+          Attractions, Local Experiences, Itineraries & Practical Travel Tips
+        </p>
+
+        <p class="guide-hero-description">
+          Planning a visit to Xi'an? Explore the city's most important
+          historical sites, discover its food culture, understand local
+          transportation and find practical advice to make your trip easier.
+        </p>
+
+        <div class="guide-hero-actions">
+          <a href="#guide-categories" class="guide-btn guide-btn-primary">
+            Explore Travel Guides
+          </a>
+          <a href="/xian-itinerary/" class="guide-btn guide-btn-outline">
+            Plan Your Itinerary
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="guide-intro section-spacing">
+      <div class="guide-container guide-intro-grid">
+        <div class="guide-intro-text">
+          <span class="guide-eyebrow guide-eyebrow-dark">
+            YOUR GUIDE TO XI'AN
+          </span>
+
+          <h2>Everything You Need to Know Before Visiting Xi'an</h2>
+
+          <p>
+            Xi'an is one of China's most historically significant cities.
+            Once the starting point of the Silk Road and the capital of
+            several major dynasties, it is best known for the Terracotta Army,
+            its ancient city wall and its rich cultural heritage.
+          </p>
+
+          <p>
+            But there is more to visiting Xi'an than seeing its famous
+            landmarks. Knowing where to stay, how to get around, what to eat
+            and how to organize your sightseeing can make a real difference
+            to your experience.
+          </p>
+
+          <p>
+            This Xi'an travel guide brings together the essential information
+            international travelers need, with dedicated guides to help you
+            explore each part of the city in more detail.
+          </p>
+
+          <a href="/xian-travel-tips/" class="guide-text-link">
+            Read practical travel tips <span>→</span>
+          </a>
+
+          <!-- Additional custom trip CTA -->
+          <div class="guide-intro-cta">
+            <p>
+              If you'd rather have someone help organize your visit:
+            </p>
+            <a href="/plan-your-trip/" class="guide-btn guide-btn-primary">
+              Plan Your Custom Trip
+            </a>
+          </div>
+        </div>
+
+        <div class="guide-intro-image">
+          <img
+            src="/images/giant-wild-goose-pagoda.webp"
+            alt="Giant Wild Goose Pagoda in Xi'an, China"
+            loading="lazy"
+          />
+          <div class="guide-image-caption">
+            <span>XI'AN, CHINA</span>
+            <strong>A city shaped by more than 3,000 years of history</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section class="guide-quick-start">
+      <div class="guide-container">
+        <div class="guide-section-heading guide-heading-center">
+          <span class="guide-eyebrow guide-eyebrow-dark">START HERE</span>
+          <h2>What Do You Need to Plan?</h2>
+          <p>
+            Find the information most relevant to your trip.
+          </p>
+        </div>
+
+        <div class="guide-quick-grid">
+          {quickLinks.map((item, index) => (
+            <a href={item.url} class="guide-quick-card">
+              <span class="guide-quick-number">
+                0{index + 1}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <span class="guide-card-arrow">Explore guide →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide categories -->
+    <section class="guide-categories section-spacing" id="guide-categories">
+      <div class="guide-container">
+        <div class="guide-section-heading">
+          <span class="guide-eyebrow guide-eyebrow-dark">
+            EXPLORE XI'AN
+          </span>
+          <h2>Explore Our Xi'an Travel Guides</h2>
+          <p>
+            Browse the main topics to prepare for your visit, from famous
+            attractions and sightseeing routes to food, transportation
+            and practical travel advice.
+          </p>
+        </div>
+
+        <div class="guide-category-grid">
+          {guideCategories.map((category) => (
+            <article class="guide-category-card">
+              <a href={category.links[0].url} class="guide-category-image">
+                <img
+                  src={category.image}
+                  alt={category.imageAlt}
+                  loading="lazy"
+                />
+                <span class="guide-category-number">{category.number}</span>
+              </a>
+
+              <div class="guide-category-content">
+                <h3>{category.title}</h3>
+                <p>{category.description}</p>
+
+                <div class="guide-category-links">
+                  {category.links.map((link) => (
+                    <a href={link.url} class="guide-sub-link">
+                      <span>
+                        <strong>{link.title}</strong>
+                        <small>{link.description}</small>
+                      </span>
+                      <span class="guide-link-arrow">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="guide-highlights">
+      <div class="guide-container guide-highlights-grid">
+        <div class="guide-highlights-content">
+          <span class="guide-eyebrow">THE ESSENTIAL XI'AN EXPERIENCE</span>
+          <h2>Don't Miss the City's Most Memorable Places</h2>
+          <p>
+            For many international visitors, the Terracotta Army is the
+            starting point of a Xi'an trip. The ancient City Wall, historic
+            pagodas, traditional neighborhoods and local food offer a
+            broader picture of the city.
+          </p>
+          <p>
+            The best route depends on your available time and interests.
+            Explore the individual attraction guides before deciding how
+            to organize your visit.
+          </p>
+          <a href="/tours/" class="guide-btn guide-btn-light">
+            Explore Xi'an Tours
+          </a>
+        </div>
+
+        <div class="guide-highlights-list">
+          <a href="/terracotta-army-guide/" class="guide-highlight-item">
+            <span>01</span>
+            <div>
+              <strong>The Terracotta Army</strong>
+              <small>Discover the world-famous Qin Dynasty archaeological site.</small>
+            </div>
+            <b>→</b>
+          </a>
+
+          <a href="/xian-city-wall-guide/" class="guide-highlight-item">
+            <span>02</span>
+            <div>
+              <strong>The Ancient City Wall</strong>
+              <small>Walk or cycle along one of China's best-preserved city walls.</small>
+            </div>
+            <b>→</b>
+          </a>
+
+          <a href="/food-tours/" class="guide-highlight-item">
+            <span>03</span>
+            <div>
+              <strong>Xi'an Food Culture</strong>
+              <small>Discover noodles, roujiamo and local Muslim Quarter food.</small>
+            </div>
+            <b>→</b>
+          </a>
+
+          <a href="/xian-itinerary/" class="guide-highlight-item">
+            <span>04</span>
+            <div>
+              <strong>Build Your Itinerary</strong>
+              <small>Bring the city's highlights together in a practical schedule.</small>
+            </div>
+            <b>→</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom trip -->
+    <section class="guide-custom section-spacing">
+      <div class="guide-container guide-custom-grid">
+        <div class="guide-custom-image">
+          <img
+            src="/images/xian-private-tour.webp"
+            alt="Private sightseeing experience in Xi'an"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="guide-custom-content">
+          <span class="guide-eyebrow guide-eyebrow-dark">
+            TRAVEL AT YOUR OWN PACE
+          </span>
+          <h2>Want a More Personalized Way to Explore Xi'an?</h2>
+          <p>
+            Not every traveler wants to follow the same sightseeing schedule.
+            You may prefer to spend more time at the Terracotta Army, focus
+            on history, explore local food or combine several attractions
+            in a way that suits your interests.
+          </p>
+          <p>
+            A private and custom trip can help bring these preferences
+            together. Share your travel dates, group size and interests
+            to discuss a suitable itinerary.
+          </p>
+          <div class="guide-custom-actions">
+            <a href="/private-custom-tours/" class="guide-btn guide-btn-primary">
+              Explore Private Tours
+            </a>
+            <a href="/plan-your-trip/" class="guide-text-link">
+              Plan Your Trip <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="guide-faq section-spacing">
+      <div class="guide-container guide-faq-grid">
+        <div class="guide-faq-intro">
+          <span class="guide-eyebrow guide-eyebrow-dark">
+            BEFORE YOU VISIT
+          </span>
+          <h2>Xi'an Travel Guide: Frequently Asked Questions</h2>
+          <p>
+            Here are some common questions international travelers ask
+            when preparing for a visit to Xi'an.
+          </p>
+          <a href="/xian-travel-tips/" class="guide-text-link">
+            More travel tips and FAQs <span>→</span>
+          </a>
+        </div>
+
+        <div class="guide-faq-list">
+          <details>
+            <summary>How many days should I spend in Xi'an?</summary>
+            <p>
+              Two to three days is a useful starting point for many first-time
+              visitors. This can allow time for the Terracotta Army, the
+              ancient City Wall and several central attractions. If you
+              prefer a slower pace or want to explore more cultural
+              experiences, consider staying longer.
+            </p>
+          </details>
+
+          <details>
+            <summary>What are the must-see attractions in Xi'an?</summary>
+            <p>
+              The Terracotta Army and the ancient City Wall are two of the
+              city's best-known attractions. Other popular places include
+              the Giant Wild Goose Pagoda, the Bell Tower, the Drum Tower
+              and the Muslim Quarter.
+            </p>
+          </details>
+
+          <details>
+            <summary>What is the best time to visit Xi'an?</summary>
+            <p>
+              Spring and autumn are often comfortable seasons for sightseeing,
+              although conditions vary from year to year. Summer can be hot,
+              while winter is colder and may offer a different atmosphere.
+              Check the seasonal guide before choosing your travel dates.
+            </p>
+            <a href="/best-time-to-visit-xian/" class="guide-faq-link">
+              Read the best time to visit guide →
+            </a>
+          </details>
+
+          <details>
+            <summary>Is Xi'an easy for international travelers to explore?</summary>
+            <p>
+              Major attractions and transport services are accessible to
+              independent travelers, but language differences, booking
+              procedures and payment arrangements may require preparation.
+              Reviewing transport and practical travel guides before
+              arrival can make the experience smoother.
+            </p>
+          </details>
+
+          <details>
+            <summary>How do I get from the city center to the Terracotta Army?</summary>
+            <p>
+              The Terracotta Army is located outside central Xi'an in
+              Lintong District. Travelers can consider public transport,
+              taxis or a pre-arranged private transfer. Allow sufficient
+              time for the journey when planning your sightseeing day.
+            </p>
+            <a href="/xian-transport-guide/" class="guide-faq-link">
+              Read the Xi'an transport guide →
+            </a>
+          </details>
+
+          <details>
+            <summary>Can I arrange a private tour in Xi'an?</summary>
+            <p>
+              Yes. You can explore private tour options based on your
+              interests, schedule and group requirements. Discuss the
+              itinerary, services and costs before confirming your plans.
+            </p>
+            <a href="/private-custom-tours/" class="guide-faq-link">
+              Explore private and custom tours →
+            </a>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="guide-final-cta">
+      <div class="guide-container guide-final-content">
+        <span class="guide-eyebrow">YOUR XI'AN JOURNEY STARTS HERE</span>
+        <h2>Ready to Plan Your Visit to Xi'an?</h2>
+        <p>
+          Use our travel guides to prepare your visit, or tell us what
+          you would like to experience and discuss a personalized trip.
+        </p>
+        <div class="guide-final-actions">
+          <a href="/plan-your-trip/" class="guide-btn guide-btn-primary">
+            Start Planning Your Trip
+          </a>
+          <a href="/tours/" class="guide-btn guide-btn-outline">
+            Browse Xi'an Tours
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  .travel-guide-page {
+    color: #3b2a21;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .guide-container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .section-spacing {
+    padding: 90px 0;
+  }
+
+  .guide-hero {
+    min-height: 610px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+      url("/images/xian-private-tour.webp")
+      center 48% / cover no-repeat;
+    color: #fff;
+  }
+
+  .guide-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(29, 23, 19, 0.88) 0%,
+      rgba(29, 23, 19, 0.70) 48%,
+      rgba(29, 23, 19, 0.28) 100%
+    );
+  }
+
+  .guide-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 90px 0;
+  }
+
+  .guide-breadcrumb {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    margin-bottom: 42px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+  }
+
+  .guide-breadcrumb a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .guide-breadcrumb a:hover {
+    color: #e5bd7d;
+  }
+
+  .guide-eyebrow {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: #e5bd7d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+
+  .guide-eyebrow-dark {
+    color: #9b6542;
+  }
+
+  .guide-hero h1 {
+    max-width: 800px;
+    margin: 0 0 15px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  .guide-hero-subtitle {
+    margin: 0 0 22px;
+    color: #f1d6ad;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 2.4vw, 25px);
+  }
+
+  .guide-hero-description {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .guide-hero-actions,
+  .guide-final-actions,
+  .guide-custom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .guide-btn {
+    display: inline-flex;
+    min-height: 49px;
+    padding: 13px 24px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+  }
+
+  .guide-btn-primary {
+    background: #8c3a2d;
+    color: #fff;
+  }
+
+  .guide-btn-primary:hover {
+    background: #6f2c23;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .guide-btn-outline {
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #fff;
+  }
+
+  .guide-btn-outline:hover {
+    background: #fff;
+    color: #3b2a21;
+  }
+
+  .guide-btn-light {
+    background: #f3dfbd;
+    color: #3b2a21;
+  }
+
+  .guide-btn-light:hover {
+    background: #fff;
+    color: #3b2a21;
+  }
+
+  .guide-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .guide-intro-text h2,
+  .guide-section-heading h2,
+  .guide-custom-content h2,
+  .guide-faq-intro h2 {
+    margin: 0 0 22px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .guide-intro-text p,
+  .guide-custom-content p,
+  .guide-faq-intro p {
+    margin: 0 0 17px;
+    color: #6e6258;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .guide-intro-image {
+    position: relative;
+    min-height: 410px;
+  }
+
+  .guide-intro-image img {
+    display: block;
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+  }
+
+  .guide-image-caption {
+    position: absolute;
+    right: -20px;
+    bottom: 24px;
+    width: min(310px, 85%);
+    padding: 23px 25px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .guide-image-caption span {
+    display: block;
+    margin-bottom: 8px;
+    color: #9b6542;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .guide-image-caption strong {
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .guide-text-link {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    margin-top: 8px;
+    color: #8c3a2d;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .guide-text-link:hover {
+    color: #bd9257;
+  }
+
+  .guide-text-link span {
+    transition: transform 0.2s ease;
+  }
+
+  .guide-text-link:hover span {
+    transform: translateX(4px);
+  }
+
+  /* Intro custom trip CTA */
+  .guide-intro-cta {
+    margin-top: 25px;
+  }
+
+  .guide-intro-cta p {
+    margin-bottom: 10px;
+    color: #6e6258;
+    font-size: 14px;
+  }
+
+  .guide-intro-cta .guide-btn {
+    margin-top: 0;
+  }
+
+  .guide-quick-start {
+    padding: 78px 0 85px;
+    background: #f8f4ec;
+  }
+
+  .guide-section-heading {
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  .guide-heading-center {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .guide-section-heading h2 {
+    margin-bottom: 14px;
+  }
+
+  .guide-section-heading p {
+    margin: 0;
+    color: #74675d;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .guide-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .guide-quick-card {
+    display: flex;
+    min-height: 225px;
+    flex-direction: column;
+    padding: 27px 24px;
+    border: 1px solid #e9dfd1;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .guide-quick-card:hover {
+    border-color: #bd9257;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(66, 46, 29, 0.08);
+  }
+
+  .guide-quick-number {
+    margin-bottom: 20px;
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+  }
+
+  .guide-quick-card h3 {
+    margin: 0 0 10px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .guide-quick-card p {
+    margin: 0 0 18px;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .guide-card-arrow {
+    margin-top: auto;
+    color: #8c3a2d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .guide-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .guide-category-card {
+    overflow: hidden;
+    border: 1px solid #eee7de;
+    background: #fff;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .guide-category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(59, 42, 33, 0.09);
+  }
+
+  .guide-category-image {
+    position: relative;
+    display: block;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .guide-category-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .guide-category-card:hover .guide-category-image img {
+    transform: scale(1.045);
+  }
+
+  .guide-category-number {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 12px;
+    background: #8c3a2d;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+  }
+
+  .guide-category-content {
+    padding: 25px 24px 23px;
+  }
+
+  .guide-category-content h3 {
+    margin: 0 0 12px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  .guide-category-content > p {
+    min-height: 78px;
+    margin: 0 0 20px;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .guide-category-links {
+    border-top: 1px solid #eee7de;
+  }
+
+  .guide-sub-link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee7de;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .guide-sub-link:last-child {
+    border-bottom: 0;
+  }
+
+  .guide-sub-link strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #8c3a2d;
+    font-size: 13px;
+  }
+
+  .guide-sub-link small {
+    display: block;
+    color: #84776d;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .guide-link-arrow {
+    flex-shrink: 0;
+    color: #bd9257;
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .guide-sub-link:hover .guide-link-arrow {
+    transform: translateX(4px);
+  }
+
+  .guide-highlights {
+    padding: 85px 0;
+    background: #3b2a21;
+    color: #fff;
+  }
+
+  .guide-highlights-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .guide-highlights-content .guide-eyebrow {
+    color: #e5bd7d;
+  }
+
+  .guide-highlights-content h2 {
+    margin: 0 0 22px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(31px, 3.5vw, 43px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .guide-highlights-content p {
+    margin: 0 0 17px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .guide-highlights-content .guide-btn {
+    margin-top: 15px;
+  }
+
+  .guide-highlights-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .guide-highlight-item {
+    display: grid;
+    grid-template-columns: 42px 1fr 20px;
+    gap: 16px;
+    align-items: center;
+    padding: 23px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .guide-highlight-item > span {
+    color: #d7ad72;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+  }
+
+  .guide-highlight-item strong {
+    display: block;
+    margin-bottom: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .guide-highlight-item small {
+    display: block;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .guide-highlight-item b {
+    color: #d7ad72;
+    font-size: 18px;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+
+  .guide-highlight-item:hover b {
+    transform: translateX(4px);
+  }
+
+  .guide-custom {
+    background: #fbf9f5;
+  }
+
+  .guide-custom-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .guide-custom-image {
+    height: 420px;
+    overflow: hidden;
+  }
+
+  .guide-custom-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .guide-custom-content h2 {
+    margin-bottom: 20px;
+  }
+
+  .guide-custom-content p {
+    margin-bottom: 16px;
+  }
+
+  .guide-custom-actions {
+    margin-top: 27px;
+  }
+
+  .guide-faq-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 75px;
+    align-items: start;
+  }
+
+  .guide-faq-intro {
+    position: sticky;
+    top: 30px;
+  }
+
+  .guide-faq-intro h2 {
+    font-size: clamp(29px, 3vw, 37px);
+  }
+
+  .guide-faq-list details {
+    padding: 21px 0;
+    border-bottom: 1px solid #e9e1d7;
+  }
+
+  .guide-faq-list details:first-child {
+    border-top: 1px solid #e9e1d7;
+  }
+
+  .guide-faq-list summary {
+    position: relative;
+    padding-right: 35px;
+    color: #3b2a21;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .guide-faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guide-faq-list summary::after {
+    content: "+";
+    position: absolute;
+    top: -2px;
+    right: 4px;
+    color: #8c3a2d;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+  }
+
+  .guide-faq-list details[open] summary::after {
+    content: "−";
+  }
+
+  .guide-faq-list details p {
+    margin: 14px 30px 0 0;
+    color: #74675d;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .guide-faq-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #8c3a2d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .guide-final-cta {
+    position: relative;
+    padding: 85px 0;
+    background:
+      linear-gradient(rgba(43, 30, 23, 0.87), rgba(43, 30, 23, 0.87)),
+      url("/images/xian-city-wall-tour.webp") center / cover no-repeat;
+    color: #fff;
+    text-align: center;
+  }
+
+  .guide-final-content {
+    max-width: 760px;
+  }
+
+  .guide-final-content .guide-eyebrow {
+    color: #e5bd7d;
+  }
+
+  .guide-final-content h2 {
+    margin: 0 0 17px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .guide-final-content > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .guide-final-actions {
+    justify-content: center;
+  }
+
+  @media (max-width: 900px) {
+    .guide-intro-grid,
+    .guide-highlights-grid,
+    .guide-custom-grid,
+    .guide-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    .guide-quick-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .guide-category-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .guide-highlights-grid {
+      gap: 35px;
+    }
+
+    .guide-faq-intro {
+      position: static;
+    }
+
+    .guide-intro-image {
+      max-width: 650px;
+    }
+
+    .guide-custom-image {
+      height: 380px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .guide-container {
+      width: min(100% - 36px, 1160px);
+    }
+
+    .section-spacing {
+      padding: 65px 0;
+    }
+
+    .guide-hero {
+      min-height: 580px;
+      background-position: 58% center;
+    }
+
+    .guide-hero-content {
+      padding: 65px 0;
+    }
+
+    .guide-breadcrumb {
+      margin-bottom: 35px;
+    }
+
+    .guide-hero h1 {
+      font-size: 43px;
+    }
+
+    .guide-hero-subtitle {
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    .guide-hero-description {
+      font-size: 14px;
+    }
+
+    .guide-hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .guide-hero-actions .guide-btn {
+      width: 100%;
+    }
+
+    .guide-intro-text h2,
+    .guide-section-heading h2,
+    .guide-custom-content h2,
+    .guide-faq-intro h2 {
+      font-size: 31px;
+    }
+
+    .guide-intro-image {
+      min-height: 320px;
+    }
+
+    .guide-intro-image img {
+      height: 320px;
+    }
+
+    .guide-image-caption {
+      right: 10px;
+      bottom: 12px;
+      padding: 17px;
+    }
+
+    .guide-quick-start,
+    .guide-highlights,
+    .guide-final-cta {
+      padding: 65px 0;
+    }
+
+    .guide-quick-grid,
+    .guide-category-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .guide-quick-card {
+      min-height: auto;
+    }
+
+    .guide-category-image {
+      height: 220px;
+    }
+
+    .guide-category-content > p {
+      min-height: auto;
+    }
+
+    .guide-custom-image {
+      height: 290px;
+    }
+
+    .guide-custom-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .guide-custom-actions .guide-btn {
+      width: 100%;
+    }
+
+    .guide-highlight-item {
+      grid-template-columns: 32px 1fr 18px;
+      gap: 10px;
+    }
+
+    .guide-highlight-item strong {
+      font-size: 16px;
+    }
+
+    .guide-faq-list summary {
+      font-size: 16px;
+    }
+
+    .guide-final-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .guide-final-actions .guide-btn {
+      width: 100%;
+    }
+  }
+</style>

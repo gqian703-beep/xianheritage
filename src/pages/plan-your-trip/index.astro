@@ -1,0 +1,1064 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle = "Plan Your Xi'an Trip | Custom Itinerary & Travel Quote";
+
+const pageDescription =
+  "Start planning your Xi'an trip with personalized travel support. Share your dates and interests to request a suitable itinerary and travel quote.";
+
+const email = "gqian703@gmail.com";
+const whatsappNumber = "8615116130656";
+const whatsappDisplay = "+86 151 1613 0656";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="plan-page">
+
+    <!-- Hero -->
+    <section class="plan-hero">
+      <div class="plan-container">
+        <span class="eyebrow">YOUR XI'AN JOURNEY STARTS HERE</span>
+        <h1>Plan Your Trip to Xi'an</h1>
+        <p>
+          Tell us a little about your travel plans. Whether you are interested
+          in ancient history, cultural experiences, local food, or a private
+          sightseeing itinerary, we can discuss arrangements that suit your trip.
+        </p>
+
+        <a href="#trip-enquiry" class="plan-button plan-button-primary">
+          Start Planning Your Trip
+        </a>
+
+        <div class="hero-note">
+          Personalized travel enquiries · Flexible itinerary discussions · Direct contact
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="plan-section">
+      <div class="plan-container intro-grid">
+        <div>
+          <span class="eyebrow">PLAN WITH CONFIDENCE</span>
+          <h2>A Xi'an Trip That Matches Your Interests</h2>
+        </div>
+
+        <div class="intro-content">
+          <p>
+            Xi'an is one of China's most fascinating historic destinations.
+            From the Terracotta Army and ancient city walls to traditional
+            neighborhoods and local food, there is plenty to discover.
+          </p>
+          <p>
+            Every traveler has different priorities. Some prefer a focused
+            visit to the major historical sites, while others want more time
+            for culture, food, and experiences beyond the usual sightseeing route.
+          </p>
+          <p>
+            Share your preferences with us, and we can discuss a suitable
+            travel plan and possible local arrangements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Interests -->
+    <section class="plan-section plan-section-alt">
+      <div class="plan-container">
+        <div class="section-heading">
+          <span class="eyebrow">DISCOVER XI'AN</span>
+          <h2>What Would You Like to Experience?</h2>
+          <p>
+            Choose the experiences that interest you. You can select more
+            than one in the enquiry form below.
+          </p>
+        </div>
+
+        <div class="interest-grid">
+          <article class="interest-card">
+            <span class="interest-number">01</span>
+            <h3>Ancient History</h3>
+            <p>
+              Explore the Terracotta Army, ancient landmarks, and the history
+              of China's former imperial capital.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="interest-number">02</span>
+            <h3>Heritage & Culture</h3>
+            <p>
+              Discover Xi'an's city wall, historic neighborhoods, traditional
+              architecture, and cultural heritage.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="interest-number">03</span>
+            <h3>Local Food</h3>
+            <p>
+              Experience local specialties, traditional snacks, and the
+              distinctive food culture of Shaanxi.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="interest-number">04</span>
+            <h3>Flexible Sightseeing</h3>
+            <p>
+              Arrange your sightseeing pace around your schedule, interests,
+              and travel companions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry Form -->
+    <section class="plan-section enquiry-section" id="trip-enquiry">
+      <div class="plan-container enquiry-layout">
+
+        <div class="enquiry-intro">
+          <span class="eyebrow">TRIP ENQUIRY</span>
+          <h2>Tell Us About Your Xi'an Trip</h2>
+          <p>
+            Complete the form with the details you already know. You do not
+            need to have your entire itinerary decided before contacting us.
+          </p>
+
+          <div class="enquiry-tip">
+            <strong>A helpful starting point</strong>
+            <p>
+              Your expected travel dates, group size, and main interests
+              will help us understand what kind of trip you have in mind.
+            </p>
+          </div>
+
+          <div class="direct-contact">
+            <h3>Prefer to contact us directly?</h3>
+            <p>Email: <a href={`mailto:${email}`}>{email}</a></p>
+            <p>
+              WhatsApp:
+              <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">
+                {whatsappDisplay}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="enquiry-form-card">
+          <form id="trip-enquiry-form">
+
+            <div class="form-heading">
+              <h3>Your Travel Details</h3>
+              <p>Fields marked with * are required.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="traveler-name">Your Name *</label>
+                <input
+                  id="traveler-name"
+                  name="name"
+                  type="text"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="traveler-email">Email Address</label>
+                <input
+                  id="traveler-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="arrival-date">Expected Arrival Date</label>
+                <input
+                  id="arrival-date"
+                  name="arrivalDate"
+                  type="date"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="trip-duration">How Long Will You Stay?</label>
+                <select id="trip-duration" name="duration">
+                  <option value="">Please select</option>
+                  <option value="1 day">1 day</option>
+                  <option value="2 days">2 days</option>
+                  <option value="3 days">3 days</option>
+                  <option value="4 days">4 days</option>
+                  <option value="5–7 days">5–7 days</option>
+                  <option value="More than 7 days">More than 7 days</option>
+                  <option value="Not decided yet">Not decided yet</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="adults">Number of Adults</label>
+                <select id="adults" name="adults">
+                  <option value="">Please select</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6 or more">6 or more</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="children">Number of Children</label>
+                <select id="children" name="children">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4 or more">4 or more</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label>What Interests You? (Select all that apply)</label>
+                <div class="interest-options">
+                  <label class="check-option">
+                    <input type="checkbox" name="interests" value="Terracotta Army and ancient history" />
+                    <span>Terracotta Army & Ancient History</span>
+                  </label>
+
+                  <label class="check-option">
+                    <input type="checkbox" name="interests" value="Xi'an City Wall and heritage" />
+                    <span>City Wall & Heritage</span>
+                  </label>
+
+                  <label class="check-option">
+                    <input type="checkbox" name="interests" value="Local food and markets" />
+                    <span>Local Food & Markets</span>
+                  </label>
+
+                  <label class="check-option">
+                    <input type="checkbox" name="interests" value="Culture and local experiences" />
+                    <span>Culture & Local Experiences</span>
+                  </label>
+
+                  <label class="check-option">
+                    <input type="checkbox" name="interests" value="Private sightseeing" />
+                    <span>Private Sightseeing</span>
+                  </label>
+
+                  <label class="check-option">
+                    <input type="checkbox" name="interests" value="Family-friendly activities" />
+                    <span>Family-friendly Activities</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="travel-style">Preferred Travel Style</label>
+                <select id="travel-style" name="travelStyle">
+                  <option value="">Please select</option>
+                  <option value="Private tour">Private tour</option>
+                  <option value="Small group experience">Small group experience</option>
+                  <option value="Independent sightseeing with local support">Independent sightseeing with local support</option>
+                  <option value="Still exploring options">Still exploring options</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="budget">Approximate Budget per Person</label>
+                <select id="budget" name="budget">
+                  <option value="">Not decided yet</option>
+                  <option value="Under USD 100">Under USD 100</option>
+                  <option value="USD 100–200">USD 100–200</option>
+                  <option value="USD 200–400">USD 200–400</option>
+                  <option value="USD 400–600">USD 400–600</option>
+                  <option value="Over USD 600">Over USD 600</option>
+                  <option value="Prefer to discuss">Prefer to discuss</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="extra-requirements">Additional Questions or Requirements</label>
+                <textarea
+                  id="extra-requirements"
+                  name="requirements"
+                  rows="5"
+                  placeholder="Tell us more about your plans, questions, or any special requirements..."
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="plan-button submit-button">
+              Continue to WhatsApp
+            </button>
+
+            <p class="form-privacy-note">
+              When you continue, the information you entered will be included
+              in a WhatsApp message to Xi'an Heritage Tour. WhatsApp will open
+              so you can review and send the message yourself. Your enquiry
+              is not submitted until you press Send in WhatsApp.
+            </p>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="plan-section">
+      <div class="plan-container">
+        <div class="section-heading">
+          <span class="eyebrow">WHAT HAPPENS NEXT</span>
+          <h2>From Enquiry to Travel Planning</h2>
+        </div>
+
+        <div class="process-grid">
+          <article>
+            <span>01</span>
+            <h3>Share Your Requirements</h3>
+            <p>
+              Tell us when you plan to visit, who is traveling, and what
+              you would like to experience.
+            </p>
+          </article>
+
+          <article>
+            <span>02</span>
+            <h3>Discuss Your Options</h3>
+            <p>
+              We can discuss suitable itinerary ideas and possible local
+              travel arrangements.
+            </p>
+          </article>
+
+          <article>
+            <span>03</span>
+            <h3>Review the Details</h3>
+            <p>
+              Review the proposed arrangements and relevant details before
+              making your travel decisions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Helpful Guides -->
+    <section class="plan-section plan-section-alt">
+      <div class="plan-container">
+        <div class="section-heading">
+          <span class="eyebrow">TRAVEL INSPIRATION</span>
+          <h2>Not Sure Where to Start?</h2>
+          <p>
+            Explore these practical guides before deciding on your itinerary.
+          </p>
+        </div>
+
+        <div class="guide-grid">
+          <a href="/xian-itinerary/">
+            <strong>Xi'an Itinerary Guide</strong>
+            <span>Compare one-day to four-day travel plans →</span>
+          </a>
+
+          <a href="/terracotta-army-guide/">
+            <strong>Terracotta Army Guide</strong>
+            <span>Plan a visit to Xi'an's famous archaeological site →</span>
+          </a>
+
+          <a href="/xian-city-wall-guide/">
+            <strong>Xi'an City Wall Guide</strong>
+            <span>Discover the history and visitor options →</span>
+          </a>
+
+          <a href="/best-time-to-visit-xian/">
+            <strong>Best Time to Visit Xi'an</strong>
+            <span>Compare seasons and weather conditions →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="plan-section">
+      <div class="plan-container faq-container">
+        <div class="section-heading">
+          <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Planning Your Xi'an Trip</h2>
+        </div>
+
+        <details>
+          <summary>Is it possible to request a customized itinerary?</summary>
+          <p>
+            Yes. Share your travel dates, group size, interests, and preferred
+            travel style. We can discuss possible itinerary arrangements
+            based on your requirements.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do I need to know my exact travel dates?</summary>
+          <p>
+            No. If your dates are not confirmed, you can still contact us
+            with an approximate travel period and update the details later.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I ask about private tours?</summary>
+          <p>
+            Yes. Select private tour in the form or mention it in your
+            message so we can understand what kind of arrangements you
+            are interested in.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I send my enquiry?</summary>
+          <p>
+            Complete the form and select Continue to WhatsApp. Your details
+            will be prepared as a message. Review it in WhatsApp and press
+            Send to submit your enquiry.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does submitting this form confirm a booking?</summary>
+          <p>
+            No. This form is for travel enquiries and planning discussions.
+            Any services, prices, availability, and arrangements need to
+            be discussed and confirmed separately.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="plan-final">
+      <div class="plan-container">
+        <span class="eyebrow">YOUR JOURNEY BEGINS WITH A CONVERSATION</span>
+        <h2>Ready to Explore Xi'an?</h2>
+        <p>
+          Tell us what you have in mind. We look forward to hearing about
+          your travel plans.
+        </p>
+        <div class="final-actions">
+          <a
+            class="plan-button final-whatsapp"
+            href={`https://wa.me/${whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp
+          </a>
+          <a class="plan-button final-email" href={`mailto:${email}`}>
+            Email Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <RelatedArticles
+      relatedPillar="plan-your-trip"
+      title="More Xi'an Travel Planning Guides"
+    />
+
+  </main>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector('#trip-enquiry-form');
+
+  if (form instanceof HTMLFormElement) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const formData = new FormData(form);
+
+      const getValue = (key: string) => {
+        const value = formData.get(key);
+        return value ? String(value) : 'Not specified';
+      };
+
+      const interests = formData.getAll('interests');
+
+      const interestText = interests.length
+        ? interests.map((item) => String(item)).join(', ')
+        : 'Not specified';
+
+      const message = [
+        "Hello Xi'an Heritage Tour, I would like to enquire about planning a trip to Xi'an.",
+        '',
+        'TRAVEL DETAILS',
+        `Name: ${getValue('name')}`,
+        `Email: ${getValue('email')}`,
+        `Expected arrival date: ${getValue('arrivalDate')}`,
+        `Trip duration: ${getValue('duration')}`,
+        `Adults: ${getValue('adults')}`,
+        `Children: ${getValue('children')}`,
+        '',
+        'INTERESTS',
+        interestText,
+        '',
+        `Preferred travel style: ${getValue('travelStyle')}`,
+        `Approximate budget per person: ${getValue('budget')}`,
+        '',
+        'ADDITIONAL REQUIREMENTS',
+        getValue('requirements')
+      ].join('\n');
+
+      const whatsappUrl =
+        `https://wa.me/8615116130656?text=${encodeURIComponent(message)}`;
+
+      window.location.href = whatsappUrl;
+    });
+  }
+</script>
+
+<style>
+  .plan-page {
+    color: #38291f;
+  }
+
+  .plan-container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #9a4b32;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .plan-hero {
+    padding: 100px 20px 90px;
+    text-align: center;
+    background: linear-gradient(135deg, #f5eadb, #ead4b9);
+    border-bottom: 1px solid #dfc5a5;
+  }
+
+  .plan-hero h1 {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    color: #572d20;
+    font-size: clamp(36px, 5vw, 55px);
+    line-height: 1.15;
+  }
+
+  .plan-hero > .plan-container > p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #6b5546;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .plan-button {
+    display: inline-flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .plan-button-primary {
+    margin-top: 30px;
+    color: #fff;
+    background: #8e3e2b;
+  }
+
+  .plan-button-primary:hover,
+  .submit-button:hover {
+    background: #6f2d20;
+    transform: translateY(-2px);
+  }
+
+  .hero-note {
+    margin-top: 22px;
+    color: #806b59;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .plan-section {
+    padding: 78px 0;
+  }
+
+  .plan-section-alt {
+    background: #faf6f0;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 60px;
+  }
+
+  .intro-grid h2,
+  .enquiry-intro h2 {
+    margin: 0;
+    color: #572d20;
+    font-size: clamp(28px, 3.5vw, 38px);
+    line-height: 1.3;
+  }
+
+  .intro-content p {
+    margin: 0 0 17px;
+    color: #746254;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .section-heading {
+    max-width: 760px;
+    margin: 0 auto 38px;
+    text-align: center;
+  }
+
+  .section-heading h2 {
+    margin: 0 0 14px;
+    color: #572d20;
+    font-size: clamp(27px, 3.5vw, 36px);
+    line-height: 1.3;
+  }
+
+  .section-heading p {
+    margin: 0;
+    color: #746254;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .interest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .interest-card {
+    padding: 27px 22px;
+    border: 1px solid #e9ded0;
+    background: #fff;
+  }
+
+  .interest-number {
+    color: #a65b3d;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .interest-card h3 {
+    margin: 17px 0 10px;
+    color: #572d20;
+    font-size: 18px;
+  }
+
+  .interest-card p {
+    margin: 0;
+    color: #746254;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .enquiry-section {
+    background: #f6efe5;
+  }
+
+  .enquiry-layout {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    align-items: start;
+    gap: 45px;
+  }
+
+  .enquiry-intro > p {
+    margin: 20px 0;
+    color: #746254;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .enquiry-tip {
+    margin: 30px 0;
+    padding: 23px;
+    border-left: 3px solid #a65b3d;
+    background: #fffaf4;
+  }
+
+  .enquiry-tip strong {
+    color: #572d20;
+    font-size: 15px;
+  }
+
+  .enquiry-tip p {
+    margin: 9px 0 0;
+    color: #746254;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .direct-contact {
+    padding-top: 22px;
+    border-top: 1px solid #e2d3c1;
+  }
+
+  .direct-contact h3 {
+    margin: 0 0 14px;
+    color: #572d20;
+    font-size: 18px;
+  }
+
+  .direct-contact p {
+    margin: 9px 0;
+    color: #746254;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .direct-contact a {
+    color: #8e3e2b;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .enquiry-form-card {
+    padding: 35px;
+    border: 1px solid #e7dbcc;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(74, 48, 31, 0.06);
+  }
+
+  .form-heading {
+    margin-bottom: 25px;
+  }
+
+  .form-heading h3 {
+    margin: 0 0 7px;
+    color: #572d20;
+    font-size: 23px;
+  }
+
+  .form-heading p {
+    margin: 0;
+    color: #887564;
+    font-size: 12px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 17px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .form-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .form-field > label {
+    color: #51372a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    min-height: 45px;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #ded4c8;
+    border-radius: 4px;
+    outline: none;
+    color: #49382d;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: #a65b3d;
+    box-shadow: 0 0 0 2px rgba(166, 91, 61, 0.1);
+  }
+
+  .interest-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #e9ded0;
+    border-radius: 4px;
+    background: #fdfbf8;
+  }
+
+  .check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #655244;
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+  }
+
+  .check-option input {
+    width: 15px;
+    min-height: 15px;
+    height: 15px;
+    margin: 2px 0 0;
+    accent-color: #8e3e2b;
+  }
+
+  .submit-button {
+    width: 100%;
+    margin-top: 27px;
+    color: #fff;
+    background: #8e3e2b;
+  }
+
+  .form-privacy-note {
+    margin: 14px 0 0;
+    color: #897967;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .form-status {
+    margin: 10px 0 0;
+    color: #8e3e2b;
+    font-size: 13px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .process-grid article {
+    padding: 27px 24px;
+    border-top: 2px solid #b77a52;
+    background: #faf6f0;
+  }
+
+  .process-grid article > span {
+    color: #a65b3d;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .process-grid h3 {
+    margin: 16px 0 10px;
+    color: #572d20;
+    font-size: 18px;
+  }
+
+  .process-grid p {
+    margin: 0;
+    color: #746254;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .guide-grid a {
+    display: grid;
+    gap: 8px;
+    padding: 22px 24px;
+    border: 1px solid #e9ded0;
+    border-radius: 5px;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .guide-grid a:hover {
+    border-color: #b77a52;
+    transform: translateY(-2px);
+  }
+
+  .guide-grid strong {
+    color: #572d20;
+    font-size: 16px;
+  }
+
+  .guide-grid span {
+    color: #806d5c;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .faq-container {
+    max-width: 850px;
+  }
+
+  .faq-container details {
+    padding: 20px 0;
+    border-bottom: 1px solid #e8ddd0;
+  }
+
+  .faq-container summary {
+    color: #572d20;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .faq-container details p {
+    margin: 13px 0 0;
+    color: #746254;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .plan-final {
+    padding: 78px 20px;
+    text-align: center;
+    background: #633629;
+  }
+
+  .plan-final .eyebrow {
+    color: #e7c49c;
+  }
+
+  .plan-final h2 {
+    margin: 0 0 15px;
+    color: #fff8ee;
+    font-size: clamp(29px, 4vw, 39px);
+  }
+
+  .plan-final p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #ead9c8;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .final-whatsapp {
+    color: #633629;
+    background: #f6e8d5;
+  }
+
+  .final-whatsapp:hover {
+    background: #fff;
+  }
+
+  .final-email {
+    color: #fff;
+    border-color: #e6c9a9;
+    background: transparent;
+  }
+
+  .final-email:hover {
+    color: #633629;
+    background: #f6e8d5;
+  }
+
+  @media (max-width: 850px) {
+    .interest-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .enquiry-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .intro-grid {
+      gap: 25px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .plan-hero {
+      padding: 72px 0;
+    }
+
+    .plan-section {
+      padding: 58px 0;
+    }
+
+    .intro-grid,
+    .interest-grid,
+    .process-grid,
+    .guide-grid,
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-field-full {
+      grid-column: auto;
+    }
+
+    .enquiry-form-card {
+      padding: 23px 18px;
+    }
+
+    .interest-options {
+      grid-template-columns: 1fr;
+    }
+
+    .final-actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .final-actions .plan-button {
+      width: 100%;
+    }
+  }
+</style>

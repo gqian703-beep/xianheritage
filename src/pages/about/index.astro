@@ -1,0 +1,830 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle = "About Xi'an Heritage Tour | Our Story & Mission";
+
+const pageDescription =
+  "Learn about Xi'an Heritage Tour, our mission, and how we help international visitors plan meaningful trips through local travel partners and personalized itineraries.";
+
+const coreValues = [
+  {
+    number: '01',
+    title: 'A Focus on Xi’an',
+    text: 'Our content and travel planning approach are centered on Xi’an, a city where ancient history, living traditions, and modern life come together.'
+  },
+  {
+    number: '02',
+    title: 'Travel with Purpose',
+    text: 'We encourage visitors to look beyond a checklist of attractions and consider the history, culture, food, and experiences that make a journey meaningful.'
+  },
+  {
+    number: '03',
+    title: 'Clear Information',
+    text: 'We aim to provide practical travel information and explain proposed arrangements clearly, so visitors can make informed decisions before booking.'
+  },
+  {
+    number: '04',
+    title: 'Local Connections',
+    text: 'We help international visitors explore suitable travel arrangements through local travel partners, with specific providers and services discussed before confirmation.'
+  }
+];
+
+const planningSteps = [
+  {
+    number: '01',
+    title: 'Tell Us About Your Trip',
+    text: 'Share your travel dates, group size, interests, and the experiences you hope to enjoy in Xi’an.'
+  },
+  {
+    number: '02',
+    title: 'Explore Suitable Options',
+    text: 'We help you consider itinerary ideas and potential arrangements based on your preferences and travel plans.'
+  },
+  {
+    number: '03',
+    title: 'Review the Details',
+    text: 'Discuss the proposed itinerary, service provider, inclusions, costs, and other important details before deciding whether to proceed.'
+  }
+];
+
+const faqs = [
+  {
+    question: 'What is Xi’an Heritage Tour?',
+    answer: 'Xi’an Heritage Tour is a travel-planning and information platform focused on helping international visitors explore Xi’an and consider travel arrangements with local travel partners.'
+  },
+  {
+    question: 'Are you a local travel agency?',
+    answer: 'Our website serves as a travel-planning and enquiry point. We help visitors explore options and connect with local travel partners. The specific service provider and operating arrangements should be confirmed before booking.'
+  },
+  {
+    question: 'Who is Xi’an Heritage Tour for?',
+    answer: 'Our website is designed for international visitors interested in Xi’an’s history, cultural attractions, local food, private sightseeing, and personalized travel planning.'
+  },
+  {
+    question: 'Can you help plan a personalized itinerary?',
+    answer: 'You can share your travel dates, interests, group size, and preferences through our trip planning page. We can then discuss suitable itinerary ideas and potential local arrangements.'
+  },
+  {
+    question: 'Do I have to book after making an enquiry?',
+    answer: 'No. An enquiry is an opportunity to discuss your plans and understand the available options. You can review the details before deciding whether to proceed.'
+  },
+  {
+    question: 'How can I contact Xi’an Heritage Tour?',
+    answer: 'Start by visiting our Plan Your Trip page and sharing the basic details of your visit. You can use the enquiry process to ask questions and discuss your travel requirements.'
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="about-page">
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="about-container">
+        <div class="about-hero-content">
+          <span class="about-eyebrow">ABOUT XI'AN HERITAGE TOUR</span>
+          <h1>Discover Xi'an Beyond the Famous Landmarks</h1>
+          <p class="about-hero-subtitle">
+            Our Story, Mission &amp; Approach to Travel Planning
+          </p>
+          <p class="about-hero-description">
+            We help international visitors explore the history, culture,
+            and character of Xi'an through practical travel information,
+            thoughtful itinerary planning, and connections with local
+            travel partners.
+          </p>
+          <div class="about-hero-actions">
+            <a href="/plan-your-trip/" class="about-btn about-btn-primary">
+              Plan Your Xi'an Trip
+            </a>
+            <a href="/why-choose-us/" class="about-btn about-btn-outline">
+              Why Choose Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand introduction -->
+    <section class="about-intro about-section">
+      <div class="about-container about-narrow">
+        <span class="about-kicker">WHO WE ARE</span>
+        <h2>A Travel Platform Dedicated to Xi'an</h2>
+        <p>
+          Xi'an is one of China's most historically significant cities.
+          From the Terracotta Army and the ancient city wall to its food
+          traditions and historic neighborhoods, the city offers visitors
+          many ways to connect with China's past and present.
+        </p>
+        <p>
+          Xi'an Heritage Tour was created around a simple idea:
+          international visitors should be able to find useful information,
+          understand their travel options, and plan a visit that reflects
+          their own interests.
+        </p>
+        <p>
+          We bring together destination information, practical planning
+          guidance, and enquiries about local travel arrangements.
+          Our role is to help visitors explore suitable options and
+          communicate their requirements before making a decision.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="about-mission about-section">
+      <div class="about-container">
+        <div class="about-mission-content">
+          <div class="about-mission-label">
+            <span class="about-kicker">OUR MISSION</span>
+            <span class="about-mission-line"></span>
+          </div>
+          <h2>Make Xi'an Easier to Explore, Understand, and Experience</h2>
+          <p>
+            We want to make planning a visit to Xi'an more approachable
+            for travelers from around the world. That means sharing
+            useful information, helping visitors think through their
+            itinerary, and making it easier to discuss local travel options.
+          </p>
+          <p>
+            Whether you are interested in ancient history, cultural
+            experiences, local food, or a private sightseeing itinerary,
+            we want to help you begin with a clearer understanding
+            of what your trip could look like.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core values -->
+    <section class="about-values about-section">
+      <div class="about-container">
+        <div class="about-section-heading">
+          <span class="about-kicker">WHAT GUIDES US</span>
+          <h2>Our Core Values</h2>
+          <p>
+            These principles shape the information we share and
+            the way we approach travel planning.
+          </p>
+        </div>
+
+        <div class="about-values-grid">
+          {coreValues.map((item) => (
+            <article class="about-value-card">
+              <span class="about-value-number">{item.number}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Destination focus -->
+    <section class="about-destination about-section">
+      <div class="about-container">
+        <div class="about-section-heading">
+          <span class="about-kicker">THE CITY WE INTRODUCE</span>
+          <h2>Explore the Many Sides of Xi'an</h2>
+          <p>
+            A visit to Xi'an can include much more than its best-known
+            historical attractions. Explore the themes that make
+            the city worth discovering.
+          </p>
+        </div>
+
+        <div class="about-destination-grid">
+          <article class="about-destination-card">
+            <span class="about-destination-number">01</span>
+            <h3>Ancient History</h3>
+            <p>
+              Discover the Qin Dynasty legacy, the Terracotta Army,
+              and the stories behind Xi'an's long history as an imperial capital.
+            </p>
+            <a href="/terracotta-army-guide/">Discover the Terracotta Army →</a>
+          </article>
+
+          <article class="about-destination-card">
+            <span class="about-destination-number">02</span>
+            <h3>Architecture &amp; Heritage</h3>
+            <p>
+              Explore the city wall, historic landmarks, and the
+              architectural heritage that gives Xi'an its distinctive character.
+            </p>
+            <a href="/xian-city-wall-guide/">Explore the City Wall →</a>
+          </article>
+
+          <article class="about-destination-card">
+            <span class="about-destination-number">03</span>
+            <h3>Food &amp; Local Culture</h3>
+            <p>
+              Learn about local food traditions, historic streets,
+              and the cultural influences that shape everyday life in Xi'an.
+            </p>
+            <a href="/travel-guide/">Read the Travel Guide →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we help -->
+    <section class="about-process about-section">
+      <div class="about-container">
+        <div class="about-section-heading">
+          <span class="about-kicker">HOW WE HELP</span>
+          <h2>From Travel Ideas to a Clearer Plan</h2>
+          <p>
+            Every visitor has different needs. Our enquiry process
+            gives you an opportunity to discuss your trip before
+            deciding on any travel arrangements.
+          </p>
+        </div>
+
+        <div class="about-process-grid">
+          {planningSteps.map((step) => (
+            <article class="about-process-card">
+              <span class="about-process-number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- What to expect -->
+    <section class="about-expectations about-section">
+      <div class="about-container about-expectations-layout">
+        <div class="about-expectations-heading">
+          <span class="about-kicker">A CLEAR WAY FORWARD</span>
+          <h2>Know What to Expect Before You Decide</h2>
+        </div>
+        <div class="about-expectations-text">
+          <p>
+            We believe travel planning should begin with clear
+            communication. When discussing a potential arrangement,
+            you should have the opportunity to understand what is included,
+            who will provide the service, and what costs or conditions apply.
+          </p>
+          <p>
+            The final itinerary, availability, service provider,
+            transportation arrangements, and booking terms depend on
+            the specific proposal. These details should be reviewed
+            and confirmed before you make a booking decision.
+          </p>
+          <a href="/why-choose-us/" class="about-text-link">
+            Learn more about our approach →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="about-faq about-section">
+      <div class="about-container about-narrow">
+        <div class="about-section-heading">
+          <span class="about-kicker">COMMON QUESTIONS</span>
+          <h2>About Xi'an Heritage Tour FAQ</h2>
+        </div>
+
+        <div class="about-faq-list">
+          {faqs.map((faq) => (
+            <details class="about-faq-item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <div class="about-container">
+        <div class="about-cta-content">
+          <span class="about-kicker">LET'S PLAN YOUR VISIT</span>
+          <h2>Make Your Xi'an Trip Your Own</h2>
+          <p>
+            Tell us when you plan to visit and what you would like
+            to experience. Start a conversation about your itinerary
+            and explore possible travel arrangements.
+          </p>
+          <a href="/plan-your-trip/" class="about-btn about-cta-btn">
+            Start Planning Your Trip
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Articles -->
+    <section class="about-related about-section">
+      <div class="about-container">
+        <RelatedArticles
+          relatedPillar="about"
+          title="More Xi'an Travel Guides"
+        />
+      </div>
+    </section>
+
+  </main>
+</BaseLayout>
+
+<style>
+  .about-page {
+    --about-terracotta: #963f2d;
+    --about-brick: #713326;
+    --about-gold: #bd9555;
+    --about-cream: #f8f4ec;
+    --about-paper: #fffdf9;
+    --about-brown: #382c25;
+    --about-muted: #756a60;
+    color: var(--about-brown);
+    background: var(--about-paper);
+  }
+
+  .about-container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .about-narrow {
+    width: min(790px, calc(100% - 40px));
+  }
+
+  .about-section {
+    padding: 82px 0;
+  }
+
+  .about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 0 110px;
+    color: #fffaf1;
+    background:
+      radial-gradient(ellipse at 85% 15%, rgba(190, 145, 82, .22), transparent 38%),
+      linear-gradient(120deg, #48251f 0%, #713326 58%, #8d4632 100%);
+  }
+
+  .about-hero::after {
+    content: "";
+    position: absolute;
+    right: -100px;
+    bottom: -190px;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(226, 192, 139, .2);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 35px rgba(226, 192, 139, .035),
+      0 0 0 70px rgba(226, 192, 139, .025);
+    pointer-events: none;
+  }
+
+  .about-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .about-eyebrow,
+  .about-kicker {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--about-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+  }
+
+  .about-hero h1 {
+    margin: 0 0 16px;
+    color: #fffaf1;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 5.8vw, 64px);
+    font-weight: 500;
+    line-height: 1.14;
+  }
+
+  .about-hero-subtitle {
+    margin: 0 0 22px;
+    color: #e5c99e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(20px, 3vw, 27px);
+  }
+
+  .about-hero-description {
+    max-width: 680px;
+    margin: 0;
+    color: rgba(255, 250, 241, .86);
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .about-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .about-btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .about-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .about-btn-primary {
+    color: #38271e;
+    background: #d7b77e;
+  }
+
+  .about-btn-primary:hover,
+  .about-cta-btn:hover {
+    color: #38271e;
+    background: #e5c99e;
+  }
+
+  .about-btn-outline {
+    border-color: rgba(255, 250, 241, .55);
+    color: #fffaf1;
+    background: transparent;
+  }
+
+  .about-btn-outline:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+  }
+
+  .about-intro {
+    background: var(--about-paper);
+  }
+
+  .about-intro h2,
+  .about-section-heading h2,
+  .about-mission h2,
+  .about-expectations h2 {
+    margin: 0 0 20px;
+    color: var(--about-brick);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(29px, 4vw, 39px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .about-intro p,
+  .about-mission p,
+  .about-expectations-text p {
+    color: var(--about-muted);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .about-mission {
+    position: relative;
+    overflow: hidden;
+    color: #fffaf1;
+    background:
+      radial-gradient(ellipse at 90% 15%, rgba(190, 145, 82, .18), transparent 38%),
+      linear-gradient(120deg, #48251f, #713326);
+  }
+
+  .about-mission-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-mission h2 {
+    color: #fffaf1;
+    font-size: clamp(32px, 4.5vw, 45px);
+  }
+
+  .about-mission p {
+    color: rgba(255, 250, 241, .84);
+  }
+
+  .about-mission-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .about-mission-label .about-kicker {
+    margin-bottom: 20px;
+  }
+
+  .about-mission-line {
+    width: 42px;
+    height: 1px;
+    margin-bottom: 20px;
+    background: var(--about-gold);
+  }
+
+  .about-values {
+    background: var(--about-cream);
+  }
+
+  .about-section-heading {
+    max-width: 720px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .about-section-heading p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .about-value-card {
+    padding: 30px;
+    border: 1px solid #e9dfd1;
+    border-top: 3px solid var(--about-gold);
+    background: var(--about-paper);
+  }
+
+  .about-value-number,
+  .about-destination-number {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--about-gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+  }
+
+  .about-value-card h3,
+  .about-destination-card h3,
+  .about-process-card h3 {
+    margin: 0 0 12px;
+    color: var(--about-brick);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .about-value-card p,
+  .about-destination-card p,
+  .about-process-card p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .about-destination {
+    background: var(--about-paper);
+  }
+
+  .about-destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .about-destination-card {
+    padding: 30px 26px;
+    border: 1px solid #e9dfd1;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .about-destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(65, 43, 31, .07);
+  }
+
+  .about-destination-card p {
+    min-height: 105px;
+    margin-bottom: 20px;
+  }
+
+  .about-destination-card a,
+  .about-text-link {
+    color: var(--about-terracotta);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .about-destination-card a:hover,
+  .about-text-link:hover {
+    text-decoration: underline;
+  }
+
+  .about-process {
+    background: var(--about-cream);
+  }
+
+  .about-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .about-process-card {
+    padding: 30px 26px;
+    border: 1px solid #e9dfd1;
+    background: var(--about-paper);
+  }
+
+  .about-process-number {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    color: #fffaf1;
+    background: var(--about-terracotta);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+  }
+
+  .about-expectations {
+    background: var(--about-paper);
+  }
+
+  .about-expectations-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .about-expectations-heading h2 {
+    margin-bottom: 0;
+  }
+
+  .about-expectations-text p:first-child {
+    margin-top: 0;
+  }
+
+  .about-text-link {
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .about-faq {
+    background: var(--about-cream);
+  }
+
+  .about-faq-list {
+    border-top: 1px solid #dfd2c0;
+  }
+
+  .about-faq-item {
+    border-bottom: 1px solid #dfd2c0;
+  }
+
+  .about-faq-item summary {
+    position: relative;
+    padding: 21px 38px 21px 0;
+    color: var(--about-brick);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .about-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .about-faq-item summary::after {
+    content: "+";
+    position: absolute;
+    top: 18px;
+    right: 4px;
+    color: var(--about-terracotta);
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .about-faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .about-faq-item p {
+    margin: 0;
+    padding: 0 35px 22px 0;
+    color: var(--about-muted);
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .about-cta {
+    padding: 78px 0;
+    color: #fffaf1;
+    background:
+      radial-gradient(ellipse at 90% 10%, rgba(190, 145, 82, .2), transparent 38%),
+      linear-gradient(120deg, #48251f, #713326);
+  }
+
+  .about-cta-content {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-cta h2 {
+    margin: 0 0 18px;
+    color: #fffaf1;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(29px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .about-cta p {
+    margin: 0 auto 28px;
+    color: rgba(255, 250, 241, .84);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .about-cta-btn {
+    color: #38271e;
+    background: #d7b77e;
+  }
+
+  .about-related {
+    background: var(--about-paper);
+  }
+
+  @media (max-width: 800px) {
+    .about-section {
+      padding: 64px 0;
+    }
+
+    .about-hero {
+      padding: 80px 0;
+    }
+
+    .about-destination-grid,
+    .about-process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-destination-card p {
+      min-height: 0;
+    }
+
+    .about-expectations-layout {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-container,
+    .about-narrow {
+      width: min(100% - 32px, 1120px);
+    }
+
+    .about-hero {
+      padding: 68px 0;
+    }
+
+    .about-hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .about-btn {
+      width: 100%;
+    }
+
+    .about-values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-value-card {
+      padding: 25px 22px;
+    }
+  }
+</style>

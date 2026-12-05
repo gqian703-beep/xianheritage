@@ -1,0 +1,1946 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle =
+  "Terracotta Army Guide | History, Tickets & Visiting Tips";
+
+const pageDescription =
+  "Learn everything you need to know about the Terracotta Army in Xi'an, including its history, ticket information, transportation, and practical visiting tips.";
+
+const quickNavigation = [
+  { label: "History", target: "#history" },
+  { label: "What to See", target: "#what-to-see" },
+  { label: "Tickets", target: "#tickets" },
+  { label: "Transportation", target: "#transportation" },
+  { label: "Visiting Tips", target: "#visiting-tips" },
+  { label: "FAQs", target: "#faq" },
+];
+
+const mainHighlights = [
+  {
+    number: "01",
+    title: "Pit 1",
+    subtitle: "The largest excavation pit",
+    description:
+      "Pit 1 is the largest and most famous of the three main pits. It contains long rows of terracotta warriors and horses arranged in military formation.",
+  },
+  {
+    number: "02",
+    title: "Pit 2",
+    subtitle: "A variety of military units",
+    description:
+      "Pit 2 contains different types of military formations, including archers, cavalry and chariot-related figures. It offers a closer look at the diversity of the underground army.",
+  },
+  {
+    number: "03",
+    title: "Pit 3",
+    subtitle: "A smaller command-related structure",
+    description:
+      "Pit 3 is much smaller than the other two pits and is generally interpreted as having a command or headquarters role within the military arrangement.",
+  },
+];
+
+const visitSteps = [
+  {
+    number: "01",
+    title: "Check the latest admission information",
+    description:
+      "Confirm the current opening arrangements, ticket availability, admission requirements and any reservation procedures before your visit.",
+  },
+  {
+    number: "02",
+    title: "Allow enough time for the museum",
+    description:
+      "Do not plan the Terracotta Army as a very short stop. Leave time to explore the main excavation halls, exhibitions and the surrounding museum facilities.",
+  },
+  {
+    number: "03",
+    title: "Explore the three main pits",
+    description:
+      "Start with Pit 1, then visit Pits 2 and 3 to understand the different formations and the wider archaeological discovery.",
+  },
+  {
+    number: "04",
+    title: "Consider the wider mausoleum area",
+    description:
+      "The Terracotta Army is part of the wider Mausoleum of the First Qin Emperor archaeological landscape. Check which additional areas are accessible during your travel dates.",
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <div class="terracotta-guide-page">
+
+    <!-- HERO -->
+    <section class="tg-hero">
+      <div class="tg-hero-overlay"></div>
+
+      <div class="tg-container tg-hero-content">
+        <nav class="tg-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/travel-guide/">Travel Guide</a>
+          <span>/</span>
+          <span>Terracotta Army Guide</span>
+        </nav>
+
+        <span class="tg-eyebrow">EXPLORE ANCIENT CHINA</span>
+
+        <h1>Terracotta Army Guide</h1>
+
+        <p class="tg-hero-subtitle">
+          History, Archaeological Discoveries & Practical Visiting Information
+        </p>
+
+        <p class="tg-hero-description">
+          Discover the story behind China's world-famous Terracotta Army.
+          Learn about its history, explore the main excavation pits,
+          understand ticket arrangements and prepare for your visit
+          to this remarkable archaeological site near Xi'an.
+        </p>
+
+        <div class="tg-hero-actions">
+          <a href="#what-to-see" class="tg-btn tg-btn-primary">
+            Explore the Terracotta Army
+          </a>
+          <a href="#visiting-tips" class="tg-btn tg-btn-outline">
+            Visiting Tips
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="tg-intro tg-section">
+      <div class="tg-container tg-intro-grid">
+        <div class="tg-intro-content">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            AN EXTRAORDINARY ARCHAEOLOGICAL DISCOVERY
+          </span>
+
+          <h2>What Is the Terracotta Army?</h2>
+
+          <p>
+            The Terracotta Army is one of the most important archaeological
+            discoveries of the 20th century. Located near Xi'an in Shaanxi
+            Province, it forms part of the mausoleum complex of Qin Shi Huang,
+            the First Emperor of China.
+          </p>
+
+          <p>
+            Thousands of life-size terracotta warriors, horses and other
+            figures were created to accompany the emperor in the afterlife.
+            The figures were arranged in military formations and buried
+            underground more than two thousand years ago.
+          </p>
+
+          <p>
+            The site was discovered in 1974 when local farmers were digging
+            a well. Subsequent archaeological excavations revealed several
+            large underground pits containing an extraordinary collection
+            of ancient sculptures and military formations.
+          </p>
+
+          <p>
+            Today, the Terracotta Army offers visitors a remarkable
+            opportunity to understand the military organization, craftsmanship
+            and imperial ambitions of the Qin Dynasty.
+          </p>
+
+          <div class="tg-intro-links">
+            <a href="#history" class="tg-text-link">
+              Learn about its history <span>→</span>
+            </a>
+
+            <a href="#what-to-see" class="tg-text-link">
+              See what to explore <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="tg-intro-image">
+          <img
+            src="/images/terracotta-army-feature.webp"
+            alt="Rows of life-size Terracotta Warriors inside the archaeological excavation hall"
+            loading="lazy"
+          />
+
+          <div class="tg-image-caption">
+            <span>QIN DYNASTY</span>
+            <strong>An extraordinary army preserved underground for centuries</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+    <section class="tg-navigation">
+      <div class="tg-container">
+        <div class="tg-navigation-heading">
+          <span class="tg-eyebrow tg-eyebrow-dark">EXPLORE THIS GUIDE</span>
+          <h2>Find the Information You Need</h2>
+        </div>
+
+        <div class="tg-navigation-grid">
+          {quickNavigation.map((item, index) => (
+            <a href={item.target} class="tg-navigation-item">
+              <span>0{index + 1}</span>
+              <strong>{item.label}</strong>
+              <b>→</b>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="tg-history tg-section" id="history">
+      <div class="tg-container">
+        <div class="tg-section-heading">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            THE STORY BEHIND THE WARRIORS
+          </span>
+
+          <h2>History of the Terracotta Army</h2>
+
+          <p>
+            To understand the Terracotta Army, it helps to look at the
+            emperor who commissioned it and the world in which it was created.
+          </p>
+        </div>
+
+        <div class="tg-history-grid">
+          <div class="tg-history-image">
+            <img
+              src="/images/terracotta-army-tour.webp"
+              alt="Terracotta Warriors displayed in the museum near Xi'an"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="tg-history-content">
+            <div class="tg-timeline-item">
+              <span class="tg-timeline-date">259 BC</span>
+              <div>
+                <h3>Birth of Ying Zheng</h3>
+                <p>
+                  Ying Zheng, who later became Qin Shi Huang, was born
+                  during the Warring States period.
+                </p>
+              </div>
+            </div>
+
+            <div class="tg-timeline-item">
+              <span class="tg-timeline-date">221 BC</span>
+              <div>
+                <h3>Unification of China</h3>
+                <p>
+                  Qin Shi Huang unified several competing states and
+                  established the Qin Dynasty, becoming the First Emperor
+                  of a unified China.
+                </p>
+              </div>
+            </div>
+
+            <div class="tg-timeline-item">
+              <span class="tg-timeline-date">210 BC</span>
+              <div>
+                <h3>Death of the First Emperor</h3>
+                <p>
+                  Qin Shi Huang died, and his vast mausoleum project
+                  became one of the most remarkable burial complexes
+                  in Chinese history.
+                </p>
+              </div>
+            </div>
+
+            <div class="tg-timeline-item">
+              <span class="tg-timeline-date">1974 AD</span>
+              <div>
+                <h3>Discovery of the Terracotta Army</h3>
+                <p>
+                  Local farmers discovered fragments of terracotta figures
+                  while digging a well, leading to major archaeological
+                  excavations.
+                </p>
+              </div>
+            </div>
+
+            <div class="tg-timeline-item">
+              <span class="tg-timeline-date">Today</span>
+              <div>
+                <h3>A World-Famous Archaeological Site</h3>
+                <p>
+                  The site continues to attract visitors and researchers
+                  from around the world, with archaeological study
+                  and conservation work ongoing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-history-note">
+          <strong>Why was the Terracotta Army created?</strong>
+          <p>
+            The figures are generally understood as part of the First
+            Emperor's funerary complex, intended to provide protection
+            and military power in the afterlife. Their scale and detail
+            also reflect the power and resources of the Qin Empire.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT TO SEE -->
+    <section class="tg-pits tg-section" id="what-to-see">
+      <div class="tg-container">
+        <div class="tg-section-heading tg-heading-center">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            INSIDE THE ARCHAEOLOGICAL SITE
+          </span>
+
+          <h2>What to See at the Terracotta Army Museum</h2>
+
+          <p>
+            The three main excavation pits reveal different aspects of
+            the underground army. Each has its own layout and archaeological
+            significance.
+          </p>
+        </div>
+
+        <div class="tg-pits-image">
+          <img
+            src="/images/terracotta-army-feature.webp"
+            alt="Panoramic view of the Terracotta Army excavation pit"
+            loading="lazy"
+          />
+          <div class="tg-pits-image-label">
+            The main excavation hall at the Terracotta Army Museum
+          </div>
+        </div>
+
+        <div class="tg-pit-grid">
+          {mainHighlights.map((item) => (
+            <article class="tg-pit-card">
+              <span class="tg-pit-number">{item.number}</span>
+              <h3>{item.title}</h3>
+              <span class="tg-pit-subtitle">{item.subtitle}</span>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="tg-exhibition-note">
+          <div>
+            <span class="tg-eyebrow tg-eyebrow-dark">
+              BEYOND THE THREE PITS
+            </span>
+            <h3>Look Beyond the Main Excavation Halls</h3>
+            <p>
+              Depending on current access arrangements, visitors may also
+              be able to explore exhibition areas and displays of
+              archaeological finds, including figures and bronze objects
+              associated with the mausoleum complex.
+            </p>
+          </div>
+
+          <a href="#visiting-tips" class="tg-text-link">
+            How to plan your visit <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKETS -->
+    <section class="tg-tickets tg-section" id="tickets">
+      <div class="tg-container tg-tickets-grid">
+        <div class="tg-tickets-content">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            BEFORE YOU ARRIVE
+          </span>
+
+          <h2>Terracotta Army Tickets & Admission Information</h2>
+
+          <p>
+            Admission arrangements for the Terracotta Army Museum can
+            change according to season, visitor demand and site management
+            requirements. Check the latest official information before
+            choosing your visit date.
+          </p>
+
+          <p>
+            In particular, international visitors should pay attention
+            to reservation requirements, identity-document information
+            and the conditions stated during the booking process.
+          </p>
+
+          <div class="tg-ticket-checklist">
+            <div>
+              <span>01</span>
+              <p>Check the latest admission price and ticket categories.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <p>Confirm whether advance reservation is required.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <p>Check which passport or identity details are needed.</p>
+            </div>
+            <div>
+              <span>04</span>
+              <p>Confirm the applicable entry time and visitor rules.</p>
+            </div>
+          </div>
+
+          <p class="tg-ticket-reminder">
+            Important: Ticket prices, opening arrangements and reservation
+            policies may be updated. Do not rely on old screenshots or
+            outdated travel articles when preparing your visit.
+          </p>
+        </div>
+
+        <div class="tg-ticket-panel">
+          <div class="tg-ticket-panel-top">
+            <span>VISITOR CHECKLIST</span>
+            <h3>Before Booking Your Ticket</h3>
+          </div>
+
+          <div class="tg-ticket-panel-item">
+            <span class="tg-check-icon">✓</span>
+            <div>
+              <strong>Travel date</strong>
+              <small>Choose your intended visiting date.</small>
+            </div>
+          </div>
+
+          <div class="tg-ticket-panel-item">
+            <span class="tg-check-icon">✓</span>
+            <div>
+              <strong>Visitor details</strong>
+              <small>Prepare the identity information required for booking.</small>
+            </div>
+          </div>
+
+          <div class="tg-ticket-panel-item">
+            <span class="tg-check-icon">✓</span>
+            <div>
+              <strong>Admission arrangements</strong>
+              <small>Confirm the latest ticket and entry requirements.</small>
+            </div>
+          </div>
+
+          <div class="tg-ticket-panel-item">
+            <span class="tg-check-icon">✓</span>
+            <div>
+              <strong>Journey planning</strong>
+              <small>Allow enough time for transport and sightseeing.</small>
+            </div>
+          </div>
+
+          <div class="tg-ticket-panel-footer">
+            Always verify current admission information through
+            the official museum or authorized booking channels.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPORTATION -->
+    <section class="tg-transport tg-section" id="transportation">
+      <div class="tg-container">
+        <div class="tg-section-heading">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            GETTING TO THE MUSEUM
+          </span>
+
+          <h2>How to Get to the Terracotta Army from Xi'an</h2>
+
+          <p>
+            The Terracotta Army is located in Lintong District, outside
+            central Xi'an. Your best transport option depends on your
+            starting point, budget and preferred level of convenience.
+          </p>
+        </div>
+
+        <div class="tg-transport-grid">
+          <article class="tg-transport-card">
+            <div class="tg-transport-icon">01</div>
+            <h3>Public Transportation</h3>
+            <p>
+              Public transport can be a practical choice for independent
+              travelers. Check the latest metro connections, bus routes,
+              transfer points and service schedules before departure.
+            </p>
+            <span class="tg-transport-tag">Independent travel</span>
+          </article>
+
+          <article class="tg-transport-card">
+            <div class="tg-transport-icon">02</div>
+            <h3>Taxi or Ride-Hailing</h3>
+            <p>
+              A taxi or ride-hailing service can provide a more direct
+              journey from your hotel or another location in Xi'an.
+              Allow for traffic conditions, especially during busy periods.
+            </p>
+            <span class="tg-transport-tag">Flexible journey</span>
+          </article>
+
+          <article class="tg-transport-card">
+            <div class="tg-transport-icon">03</div>
+            <h3>Private Transfer</h3>
+            <p>
+              A pre-arranged private transfer may be more convenient
+              for families, small groups or travelers who prefer
+              a planned pickup and return journey.
+            </p>
+            <span class="tg-transport-tag">Added convenience</span>
+          </article>
+        </div>
+
+        <div class="tg-transport-bottom">
+          <div>
+            <strong>Planning your journey from the city?</strong>
+            <p>
+              Read our broader guide to transport options in Xi'an
+              before choosing how to reach the museum.
+            </p>
+          </div>
+
+          <a href="/xian-transport-guide/" class="tg-btn tg-btn-secondary">
+            Read Xi'an Transport Guide
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITING TIPS -->
+    <section class="tg-visiting tg-section" id="visiting-tips">
+      <div class="tg-container">
+        <div class="tg-section-heading tg-heading-center">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            MAKE THE MOST OF YOUR VISIT
+          </span>
+
+          <h2>Practical Tips for Visiting the Terracotta Army</h2>
+
+          <p>
+            A little preparation can make your visit more comfortable
+            and help you understand the archaeological site more clearly.
+          </p>
+        </div>
+
+        <div class="tg-visit-grid">
+          <div class="tg-visit-image">
+            <img
+              src="/images/terracotta-army-tour.webp"
+              alt="Terracotta Warriors viewed inside the museum"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="tg-visit-steps">
+            {visitSteps.map((step) => (
+              <div class="tg-visit-step">
+                <span>{step.number}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="tg-practical-grid">
+          <article>
+            <h3>Wear Comfortable Shoes</h3>
+            <p>
+              The museum involves walking between large exhibition
+              and excavation areas. Comfortable footwear is helpful.
+            </p>
+          </article>
+
+          <article>
+            <h3>Prepare for Busy Periods</h3>
+            <p>
+              Visitor numbers can increase during public holidays,
+              school breaks and popular travel seasons. Plan ahead
+              and check admission arrangements.
+            </p>
+          </article>
+
+          <article>
+            <h3>Allow Time for Learning</h3>
+            <p>
+              The figures are more than impressive sculptures.
+              Understanding their military arrangement and archaeological
+              context adds depth to the visit.
+            </p>
+          </article>
+
+          <article>
+            <h3>Check Photography Rules</h3>
+            <p>
+              Follow the museum's current photography and visitor
+              instructions in each exhibition area.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED ARTICLES: automatically loaded from the articles collection -->
+    <div class="tg-related tg-section" id="related-articles">
+      <div class="tg-container">
+        <RelatedArticles
+          relatedPillar="terracotta-army-guide"
+          title="More Terracotta Army Articles"
+          limit={3}
+        />
+      </div>
+    </div>
+
+    <!-- COMMERCIAL CONNECTION -->
+    <section class="tg-tour-cta">
+      <div class="tg-container tg-tour-cta-grid">
+        <div class="tg-tour-cta-content">
+          <span class="tg-eyebrow">EXPLORE WITH A PERSONALIZED PLAN</span>
+
+          <h2>Want Help Visiting the Terracotta Army?</h2>
+
+          <p>
+            If you prefer not to organize every detail yourself,
+            explore our Terracotta Army tour options. You can discuss
+            your travel date, group size, transport preferences and
+            sightseeing plans before confirming a service.
+          </p>
+
+          <a href="/terracotta-army-tours/" class="tg-btn tg-btn-primary">
+            Explore Terracotta Army Tours
+          </a>
+        </div>
+
+        <div class="tg-tour-cta-image">
+          <img
+            src="/images/xian-private-tour.webp"
+            alt="Private sightseeing experience in Xi'an"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tg-faq tg-section" id="faq">
+      <div class="tg-container tg-faq-grid">
+        <div class="tg-faq-intro">
+          <span class="tg-eyebrow tg-eyebrow-dark">
+            COMMON QUESTIONS
+          </span>
+
+          <h2>Terracotta Army FAQs</h2>
+
+          <p>
+            Quick answers to common questions about the history,
+            location and practical arrangements for visiting the site.
+          </p>
+
+          <a href="/xian-travel-tips/" class="tg-text-link">
+            More Xi'an travel tips <span>→</span>
+          </a>
+        </div>
+
+        <div class="tg-faq-list">
+          <details>
+            <summary>Where is the Terracotta Army located?</summary>
+            <p>
+              The Terracotta Army is located in Lintong District,
+              approximately 35 to 40 kilometers northeast of central
+              Xi'an. Actual travel time depends on your starting point
+              and traffic conditions.
+            </p>
+          </details>
+
+          <details>
+            <summary>Who built the Terracotta Army?</summary>
+            <p>
+              The Terracotta Army was created for the mausoleum of
+              Qin Shi Huang, the First Emperor of China. Its construction
+              involved large numbers of workers and artisans during
+              the Qin Dynasty.
+            </p>
+          </details>
+
+          <details>
+            <summary>When was the Terracotta Army discovered?</summary>
+            <p>
+              The Terracotta Army was discovered in 1974 when local
+              farmers were digging a well near the mausoleum complex.
+              The discovery led to extensive archaeological excavations.
+            </p>
+          </details>
+
+          <details>
+            <summary>How many main pits are there?</summary>
+            <p>
+              The museum's three principal excavation pits are commonly
+              referred to as Pit 1, Pit 2 and Pit 3. Each contains
+              different military formations and archaeological features.
+            </p>
+          </details>
+
+          <details>
+            <summary>How long should I spend visiting the Terracotta Army?</summary>
+            <p>
+              Many visitors allow around half a day for the museum,
+              including time for the main pits and exhibition areas.
+              Your visit may take longer if you prefer a detailed
+              exploration or visit additional areas.
+            </p>
+          </details>
+
+          <details>
+            <summary>Do I need to book Terracotta Army tickets in advance?</summary>
+            <p>
+              Reservation requirements may change. Check the latest
+              official admission information for your intended date
+              and follow the current booking instructions.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I visit the Terracotta Army independently?</summary>
+            <p>
+              Yes. Independent visitors can arrange their own transport
+              and admission. However, you should prepare for the journey,
+              booking procedures and any language or payment requirements.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is the Terracotta Army the same as Qin Shi Huang's mausoleum?</summary>
+            <p>
+              Not exactly. The Terracotta Army is part of the wider
+              mausoleum complex of Qin Shi Huang. The emperor's burial
+              mound and other archaeological areas are also part of
+              this larger historical landscape.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="tg-final-cta">
+      <div class="tg-container tg-final-content">
+        <span class="tg-eyebrow">CONTINUE EXPLORING XI'AN</span>
+
+        <h2>Make the Most of Your Xi'an Visit</h2>
+
+        <p>
+          Continue exploring Xi'an's historic attractions, plan your
+          itinerary or find a suitable way to experience the Terracotta Army.
+        </p>
+
+        <div class="tg-final-actions">
+          <a href="/xian-itinerary/" class="tg-btn tg-btn-primary">
+            Explore Xi'an Itineraries
+          </a>
+
+          <a href="/terracotta-army-tours/" class="tg-btn tg-btn-outline">
+            View Terracotta Army Tours
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  .terracotta-guide-page {
+    color: #3b2a21;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .tg-container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .tg-section {
+    padding: 88px 0;
+  }
+
+  /* Shared typography */
+
+  .tg-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #e5bd7d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+  }
+
+  .tg-eyebrow-dark {
+    color: #9b6542;
+  }
+
+  .tg-section-heading {
+    max-width: 760px;
+    margin-bottom: 42px;
+  }
+
+  .tg-section-heading h2,
+  .tg-intro-content h2,
+  .tg-tickets-content h2,
+  .tg-faq-intro h2 {
+    margin: 0 0 18px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .tg-section-heading > p {
+    margin: 0;
+    color: #74675d;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .tg-heading-center {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  /* Buttons */
+
+  .tg-btn {
+    display: inline-flex;
+    min-height: 49px;
+    padding: 13px 23px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+  }
+
+  .tg-btn-primary {
+    background: #8c3a2d;
+    color: #fff;
+  }
+
+  .tg-btn-primary:hover {
+    background: #6f2c23;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .tg-btn-outline {
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #fff;
+  }
+
+  .tg-btn-outline:hover {
+    background: #fff;
+    color: #3b2a21;
+  }
+
+  .tg-btn-secondary {
+    background: #3b2a21;
+    color: #fff;
+  }
+
+  .tg-btn-secondary:hover {
+    background: #8c3a2d;
+    color: #fff;
+  }
+
+  /* Hero */
+
+  .tg-hero {
+    position: relative;
+    display: flex;
+    min-height: 610px;
+    align-items: center;
+    background:
+      url("/images/terracotta-army-feature.webp")
+      center 45% / cover no-repeat;
+    color: #fff;
+  }
+
+  .tg-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(30, 23, 19, 0.88) 0%,
+      rgba(30, 23, 19, 0.70) 53%,
+      rgba(30, 23, 19, 0.25) 100%
+    );
+  }
+
+  .tg-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 85px 0;
+  }
+
+  .tg-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 42px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+  }
+
+  .tg-breadcrumb a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .tg-breadcrumb a:hover {
+    color: #e5bd7d;
+  }
+
+  .tg-hero h1 {
+    max-width: 850px;
+    margin: 0 0 18px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(43px, 6vw, 70px);
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  .tg-hero-subtitle {
+    margin: 0 0 20px;
+    color: #f0d5ac;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 2.3vw, 25px);
+    line-height: 1.5;
+  }
+
+  .tg-hero-description {
+    max-width: 680px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .tg-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  /* Intro */
+
+  .tg-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .tg-intro-content p,
+  .tg-tickets-content > p {
+    margin: 0 0 16px;
+    color: #6e6258;
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .tg-intro-image {
+    position: relative;
+    min-height: 430px;
+  }
+
+  .tg-intro-image img {
+    display: block;
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+  }
+
+  .tg-image-caption {
+    position: absolute;
+    right: -18px;
+    bottom: 22px;
+    width: min(300px, 85%);
+    padding: 22px 24px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .tg-image-caption span {
+    display: block;
+    margin-bottom: 8px;
+    color: #9b6542;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .tg-image-caption strong {
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .tg-intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 23px;
+  }
+
+  .tg-text-link {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: #8c3a2d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tg-text-link:hover {
+    color: #bd9257;
+  }
+
+  /* Quick navigation */
+
+  .tg-navigation {
+    padding: 55px 0;
+    background: #f8f4ec;
+  }
+
+  .tg-navigation-heading {
+    margin-bottom: 25px;
+  }
+
+  .tg-navigation-heading h2 {
+    margin: 0;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 500;
+  }
+
+  .tg-navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  .tg-navigation-item {
+    display: flex;
+    min-height: 120px;
+    flex-direction: column;
+    padding: 18px 16px;
+    border: 1px solid #e8ddce;
+    background: #fff;
+    color: #3b2a21;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .tg-navigation-item:hover {
+    border-color: #bd9257;
+    transform: translateY(-3px);
+  }
+
+  .tg-navigation-item > span {
+    margin-bottom: 14px;
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+  }
+
+  .tg-navigation-item strong {
+    font-size: 13px;
+  }
+
+  .tg-navigation-item b {
+    align-self: flex-end;
+    margin-top: auto;
+    color: #8c3a2d;
+    font-weight: 400;
+  }
+
+  /* History */
+
+  .tg-history {
+    background: #fff;
+  }
+
+  .tg-history-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .tg-history-image {
+    position: sticky;
+    top: 30px;
+  }
+
+  .tg-history-image img {
+    display: block;
+    width: 100%;
+    min-height: 460px;
+    object-fit: cover;
+  }
+
+  .tg-history-content {
+    border-top: 1px solid #e9e1d7;
+  }
+
+  .tg-timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid #e9e1d7;
+  }
+
+  .tg-timeline-date {
+    color: #9b6542;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .tg-timeline-item h3 {
+    margin: 0 0 8px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .tg-timeline-item p {
+    margin: 0;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .tg-history-note {
+    margin-top: 42px;
+    padding: 26px 30px;
+    border-left: 4px solid #bd9257;
+    background: #f8f4ec;
+  }
+
+  .tg-history-note strong {
+    display: block;
+    margin-bottom: 9px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .tg-history-note p {
+    margin: 0;
+    color: #74675d;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* What to see */
+
+  .tg-pits {
+    background: #fbf9f5;
+  }
+
+  .tg-pits-image {
+    position: relative;
+    height: 390px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .tg-pits-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .tg-pits-image-label {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 13px 20px;
+    background: rgba(59, 42, 33, 0.88);
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .tg-pit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .tg-pit-card {
+    padding: 30px 26px;
+    border: 1px solid #e9dfd1;
+    background: #fff;
+  }
+
+  .tg-pit-number {
+    display: block;
+    margin-bottom: 20px;
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+  }
+
+  .tg-pit-card h3 {
+    margin: 0 0 7px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .tg-pit-subtitle {
+    display: block;
+    margin-bottom: 17px;
+    color: #9b6542;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tg-pit-card p {
+    margin: 0;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .tg-exhibition-note {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding: 30px;
+    background: #efe7da;
+  }
+
+  .tg-exhibition-note h3 {
+    margin: 0 0 10px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .tg-exhibition-note p {
+    max-width: 700px;
+    margin: 0;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .tg-exhibition-note .tg-text-link {
+    flex-shrink: 0;
+  }
+
+  /* Tickets */
+
+  .tg-tickets {
+    background: #fff;
+  }
+
+  .tg-tickets-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  .tg-ticket-checklist {
+    margin: 26px 0;
+    border-top: 1px solid #e9e1d7;
+  }
+
+  .tg-ticket-checklist > div {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #e9e1d7;
+  }
+
+  .tg-ticket-checklist span {
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+  }
+
+  .tg-ticket-checklist p {
+    margin: 0;
+    color: #6e6258;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tg-ticket-reminder {
+    padding: 17px 20px;
+    border-left: 3px solid #bd9257;
+    background: #f8f4ec;
+    color: #74675d;
+    font-size: 12px !important;
+    line-height: 1.8 !important;
+  }
+
+  .tg-ticket-panel {
+    padding: 32px;
+    background: #3b2a21;
+    color: #fff;
+  }
+
+  .tg-ticket-panel-top {
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .tg-ticket-panel-top > span {
+    color: #e5bd7d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .tg-ticket-panel-top h3 {
+    margin: 10px 0 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .tg-ticket-panel-item {
+    display: flex;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .tg-check-icon {
+    display: flex;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7ad72;
+    border-radius: 50%;
+    color: #e5bd7d;
+    font-size: 12px;
+  }
+
+  .tg-ticket-panel-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  .tg-ticket-panel-item small {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .tg-ticket-panel-footer {
+    padding-top: 20px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* Transportation */
+
+  .tg-transport {
+    background: #f8f4ec;
+  }
+
+  .tg-transport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .tg-transport-card {
+    padding: 30px 26px;
+    border: 1px solid #e7ddcf;
+    background: #fff;
+  }
+
+  .tg-transport-icon {
+    margin-bottom: 22px;
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+  }
+
+  .tg-transport-card h3 {
+    margin: 0 0 13px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+  }
+
+  .tg-transport-card p {
+    min-height: 125px;
+    margin: 0 0 20px;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .tg-transport-tag {
+    display: inline-block;
+    padding: 7px 11px;
+    background: #f3eadc;
+    color: #8c5c3d;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .tg-transport-bottom {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding: 25px 28px;
+    background: #fff;
+  }
+
+  .tg-transport-bottom strong {
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+  }
+
+  .tg-transport-bottom p {
+    margin: 7px 0 0;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tg-transport-bottom .tg-btn {
+    flex-shrink: 0;
+  }
+
+  /* Visiting tips */
+
+  .tg-visiting {
+    background: #fff;
+  }
+
+  .tg-visit-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 55px;
+    align-items: center;
+  }
+
+  .tg-visit-image {
+    height: 430px;
+    overflow: hidden;
+  }
+
+  .tg-visit-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tg-visit-steps {
+    border-top: 1px solid #e9e1d7;
+  }
+
+  .tg-visit-step {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 16px;
+    padding: 19px 0;
+    border-bottom: 1px solid #e9e1d7;
+  }
+
+  .tg-visit-step > span {
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+  }
+
+  .tg-visit-step h3 {
+    margin: 0 0 7px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .tg-visit-step p {
+    margin: 0;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .tg-practical-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 42px;
+  }
+
+  .tg-practical-grid article {
+    padding: 22px;
+    background: #f8f4ec;
+  }
+
+  .tg-practical-grid h3 {
+    margin: 0 0 10px;
+    color: #3b2a21;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .tg-practical-grid p {
+    margin: 0;
+    color: #74675d;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* Related articles wrapper */
+
+  .tg-related {
+    background: #fbf9f5;
+  }
+
+  /* Commercial CTA */
+
+  .tg-tour-cta {
+    padding: 75px 0;
+    background: #3b2a21;
+  }
+
+  .tg-tour-cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 65px;
+    align-items: center;
+  }
+
+  .tg-tour-cta-content .tg-eyebrow {
+    color: #e5bd7d;
+  }
+
+  .tg-tour-cta-content h2 {
+    margin: 0 0 19px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .tg-tour-cta-content p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.77);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .tg-tour-cta-content .tg-btn {
+    margin-top: 27px;
+  }
+
+  .tg-tour-cta-image {
+    height: 310px;
+    overflow: hidden;
+  }
+
+  .tg-tour-cta-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* FAQ */
+
+  .tg-faq-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 75px;
+    align-items: start;
+  }
+
+  .tg-faq-intro {
+    position: sticky;
+    top: 30px;
+  }
+
+  .tg-faq-intro p {
+    margin: 0 0 20px;
+    color: #74675d;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .tg-faq-list {
+    border-top: 1px solid #e9e1d7;
+  }
+
+  .tg-faq-list details {
+    padding: 20px 0;
+    border-bottom: 1px solid #e9e1d7;
+  }
+
+  .tg-faq-list summary {
+    position: relative;
+    padding-right: 35px;
+    color: #3b2a21;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .tg-faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tg-faq-list summary::after {
+    content: "+";
+    position: absolute;
+    top: -3px;
+    right: 4px;
+    color: #8c3a2d;
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+  }
+
+  .tg-faq-list details[open] summary::after {
+    content: "−";
+  }
+
+  .tg-faq-list details p {
+    margin: 13px 30px 0 0;
+    color: #74675d;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  /* Final CTA */
+
+  .tg-final-cta {
+    padding: 85px 0;
+    background:
+      linear-gradient(
+        rgba(43, 30, 23, 0.88),
+        rgba(43, 30, 23, 0.88)
+      ),
+      url("/images/terracotta-army-tour.webp") center / cover no-repeat;
+    text-align: center;
+  }
+
+  .tg-final-content {
+    max-width: 760px;
+  }
+
+  .tg-final-content .tg-eyebrow {
+    color: #e5bd7d;
+  }
+
+  .tg-final-content h2 {
+    margin: 0 0 17px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(31px, 4vw, 45px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .tg-final-content > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .tg-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 950px) {
+    .tg-navigation-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tg-intro-grid,
+    .tg-history-grid,
+    .tg-tickets-grid,
+    .tg-visit-grid,
+    .tg-tour-cta-grid,
+    .tg-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .tg-history-image,
+    .tg-faq-intro {
+      position: static;
+    }
+
+    .tg-history-image img {
+      min-height: 350px;
+      max-height: 430px;
+    }
+
+    .tg-pit-grid,
+    .tg-transport-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tg-practical-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tg-tour-cta-image {
+      max-width: 650px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tg-container {
+      width: min(100% - 36px, 1160px);
+    }
+
+    .tg-section {
+      padding: 62px 0;
+    }
+
+    .tg-hero {
+      min-height: 590px;
+      background-position: 55% center;
+    }
+
+    .tg-hero-content {
+      padding: 65px 0;
+    }
+
+    .tg-breadcrumb {
+      margin-bottom: 32px;
+      font-size: 11px;
+    }
+
+    .tg-hero h1 {
+      font-size: 43px;
+    }
+
+    .tg-hero-subtitle {
+      font-size: 19px;
+    }
+
+    .tg-hero-description {
+      font-size: 14px;
+    }
+
+    .tg-hero-actions {
+      flex-direction: column;
+    }
+
+    .tg-hero-actions .tg-btn {
+      width: 100%;
+    }
+
+    .tg-section-heading h2,
+    .tg-intro-content h2,
+    .tg-tickets-content h2,
+    .tg-faq-intro h2 {
+      font-size: 31px;
+    }
+
+    .tg-intro-image {
+      min-height: 320px;
+    }
+
+    .tg-intro-image img {
+      height: 320px;
+    }
+
+    .tg-image-caption {
+      right: 10px;
+      bottom: 12px;
+      padding: 17px;
+    }
+
+    .tg-intro-links {
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tg-navigation {
+      padding: 48px 0;
+    }
+
+    .tg-navigation-heading h2 {
+      font-size: 25px;
+    }
+
+    .tg-navigation-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tg-navigation-item {
+      min-height: 105px;
+      padding: 15px;
+    }
+
+    .tg-history-grid {
+      gap: 30px;
+    }
+
+    .tg-history-image img {
+      min-height: 280px;
+    }
+
+    .tg-timeline-item {
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+    }
+
+    .tg-timeline-date {
+      font-size: 14px;
+    }
+
+    .tg-timeline-item h3 {
+      font-size: 17px;
+    }
+
+    .tg-history-note {
+      padding: 22px;
+    }
+
+    .tg-pits-image {
+      height: 260px;
+    }
+
+    .tg-pit-grid,
+    .tg-transport-grid,
+    .tg-practical-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tg-pit-card {
+      padding: 25px;
+    }
+
+    .tg-exhibition-note {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 23px;
+    }
+
+    .tg-ticket-panel {
+      padding: 25px 22px;
+    }
+
+    .tg-transport-card p {
+      min-height: auto;
+    }
+
+    .tg-transport-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .tg-transport-bottom .tg-btn {
+      width: 100%;
+    }
+
+    .tg-visit-image {
+      height: 290px;
+    }
+
+    .tg-visit-step {
+      grid-template-columns: 35px 1fr;
+      gap: 10px;
+    }
+
+    .tg-tour-cta {
+      padding: 60px 0;
+    }
+
+    .tg-tour-cta-image {
+      height: 260px;
+    }
+
+    .tg-faq-list summary {
+      font-size: 16px;
+    }
+
+    .tg-final-cta {
+      padding: 65px 0;
+    }
+
+    .tg-final-actions {
+      flex-direction: column;
+    }
+
+    .tg-final-actions .tg-btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,1673 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageTitle =
+  "Private Xi'an Tours | Customized Heritage Trips";
+
+const pageDescription =
+  "Plan a private Xi'an trip based on your interests, schedule, and budget. Combine historic attractions, local food, and cultural experiences in one personalized itinerary.";
+
+const tourExperiences = [
+  {
+    number: "01",
+    category: "HISTORY & HERITAGE",
+    title: "Discover Xi'an's Ancient History",
+    description:
+      "Explore the Terracotta Army, ancient city landmarks and important historical sites. Build a day around the places that interest you most, with time to understand their history and cultural significance.",
+    image: "/images/terracotta-army-tour.webp",
+    alt: "Terracotta Warriors displayed in the excavation pits in Xi'an",
+    link: "/terracotta-army-tours/"
+  },
+  {
+    number: "02",
+    category: "CITY EXPLORATION",
+    title: "Experience the Ancient City",
+    description:
+      "Walk or cycle along the historic City Wall, explore traditional neighborhoods and discover how old Xi'an connects with the modern city. Adjust the route and pace to suit your schedule.",
+    image: "/images/xian-city-wall-tour.webp",
+    alt: "Historic Xi'an City Wall and its ancient architecture",
+    link: "/city-wall-tours/"
+  },
+  {
+    number: "03",
+    category: "LOCAL FOOD",
+    title: "Taste Local Xi'an Food",
+    description:
+      "Explore local food streets and discover the flavors of Shaanxi cuisine. Include traditional noodles, roujiamo, local snacks and other food experiences based on your interests.",
+    image: "/images/xian-food-tour.webp",
+    alt: "Traditional Xi'an street food and local Shaanxi dishes",
+    link: "/food-tours/"
+  },
+  {
+    number: "04",
+    category: "CULTURE & LOCAL LIFE",
+    title: "Explore Local Culture",
+    description:
+      "Add cultural experiences, traditional neighborhoods and local activities to your itinerary. Choose experiences that help you understand Xi'an beyond its most famous attractions.",
+    image: "/images/xian-cultural-experience.webp",
+    alt: "Traditional Chinese cultural experience in Xi'an",
+    link: "/travel-guide/"
+  }
+];
+
+const benefits = [
+  {
+    number: "01",
+    title: "A Schedule That Fits Your Trip",
+    description:
+      "Plan around your arrival time, departure time and the number of days you have in Xi'an. You do not have to follow a fixed group-tour timetable."
+  },
+  {
+    number: "02",
+    title: "Experiences Based on Your Interests",
+    description:
+      "Focus on archaeology, history, local food, architecture or everyday culture. Combine different interests in one itinerary."
+  },
+  {
+    number: "03",
+    title: "Arrangements for Your Group",
+    description:
+      "Discuss your group size, starting point, preferred pace and practical needs before deciding on the most suitable arrangements."
+  },
+  {
+    number: "04",
+    title: "Clear Plans Before Confirmation",
+    description:
+      "Review the proposed itinerary, service arrangements and costs before you decide whether to proceed."
+  }
+];
+
+const planningSteps = [
+  {
+    number: "01",
+    title: "Tell Us About Your Trip",
+    description:
+      "Share your travel dates, number of visitors, hotel or starting point, interests and approximate budget."
+  },
+  {
+    number: "02",
+    title: "Discuss Your Itinerary",
+    description:
+      "Talk through the attractions, food experiences, transportation and local assistance you would like to include."
+  },
+  {
+    number: "03",
+    title: "Review the Arrangements",
+    description:
+      "Review the suggested itinerary, included services and costs. You can ask questions and discuss adjustments before confirming."
+  }
+];
+
+const faqs = [
+  {
+    question: "What is included in a private Xi'an tour?",
+    answer:
+      "The arrangements depend on the itinerary you discuss. A private Xi'an tour may include sightseeing planning, local guide arrangements, transportation assistance and selected cultural or food experiences. The proposed services and costs should be clarified before confirmation."
+  },
+  {
+    question: "Can I customize my Xi'an itinerary?",
+    answer:
+      "Yes. You can discuss the attractions, activities and experiences you want to include. Your itinerary can be planned around your available time, interests, group size and preferred travel pace rather than following a fixed sightseeing schedule."
+  },
+  {
+    question: "Can I combine the Terracotta Army with city attractions?",
+    answer:
+      "Yes. You can discuss combining the Terracotta Army with attractions in central Xi'an, such as the Ancient City Wall or other historical sites. The best combination depends on travel time, opening arrangements and how much time you want to spend at each location."
+  },
+  {
+    question: "Can I include local food experiences in a private tour?",
+    answer:
+      "Yes. Local food can be part of your itinerary. You can discuss visiting the Muslim Quarter, trying traditional Shaanxi dishes or exploring other local food areas. Mention any dietary preferences or restrictions when making your enquiry."
+  },
+  {
+    question: "Is a private guide or transportation available?",
+    answer:
+      "You can enquire about local guide arrangements and transportation assistance. Availability and service details depend on your travel date and requested itinerary. Include your preferred starting point and group size so the arrangements can be discussed."
+  },
+  {
+    question: "How much does a private Xi'an tour cost?",
+    answer:
+      "The cost depends on the number of visitors, itinerary, duration, transportation requirements and services requested. Share your approximate budget and travel plans to discuss suitable arrangements. The proposed services and costs should be reviewed before confirmation."
+  },
+  {
+    question: "How far in advance should I arrange a private tour?",
+    answer:
+      "It is sensible to enquire as early as possible, especially if you are travelling during a busy holiday period or have specific guide and transportation requirements. If your travel date is approaching, you can still send an enquiry to discuss availability."
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <div class="pc-page">
+
+    <!-- Hero -->
+    <section class="pc-hero">
+      <div class="pc-hero-image"></div>
+      <div class="pc-hero-overlay"></div>
+
+      <div class="pc-container pc-hero-inner">
+        <nav class="pc-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/tours/">Tours</a>
+          <span>/</span>
+          <span aria-current="page">Private &amp; Custom Tours</span>
+        </nav>
+
+        <div class="pc-hero-content">
+          <span class="pc-eyebrow">
+            YOUR JOURNEY, YOUR WAY
+          </span>
+
+          <h1>
+            Private Xi'an Tours
+            <em>Designed Around Your Journey</em>
+          </h1>
+
+          <p class="pc-hero-description">
+            Discover Xi'an at your own pace with a personalized itinerary.
+            Combine ancient landmarks, local food and cultural experiences
+            based on your interests, schedule and budget.
+          </p>
+
+          <div class="pc-hero-actions">
+            <a class="pc-button pc-button-gold" href="/plan-your-trip/">
+              Plan Your Private Tour
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a class="pc-button pc-button-outline" href="#custom-experiences">
+              Explore Experiences
+            </a>
+          </div>
+
+          <div class="pc-hero-note">
+            <span>PERSONALIZED ITINERARIES</span>
+            <i></i>
+            <span>FLEXIBLE SCHEDULES</span>
+            <i></i>
+            <span>LOCAL TRAVEL SUPPORT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="pc-intro pc-section">
+      <div class="pc-container pc-intro-grid">
+        <div class="pc-intro-heading">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            TRAVEL AT YOUR OWN PACE
+          </span>
+
+          <h2>
+            More Than a Standard Tour.
+            <em>A Journey Made for You.</em>
+          </h2>
+        </div>
+
+        <div class="pc-intro-copy">
+          <p>
+            Xi'an has a remarkable range of experiences, from the world-famous
+            Terracotta Army and its ancient City Wall to traditional food
+            streets and cultural landmarks. With limited time, deciding how
+            to combine these places can be challenging.
+          </p>
+
+          <p>
+            A private and customized trip gives you more flexibility to
+            organize your visit around what matters to you. Instead of
+            following a fixed group itinerary, you can discuss the places
+            you want to see, the time available and the type of local
+            experiences you prefer.
+          </p>
+
+          <p>
+            Whether you are visiting for one day or staying longer, the
+            itinerary can be discussed according to your travel priorities
+            and practical requirements.
+          </p>
+
+          <a class="pc-text-link" href="/plan-your-trip/">
+            Start Planning Your Xi'an Trip
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiences -->
+    <section class="pc-experiences pc-section" id="custom-experiences">
+      <div class="pc-container">
+        <div class="pc-section-heading">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            BUILD YOUR OWN EXPERIENCE
+          </span>
+
+          <h2>
+            What Would You Like to
+            <em>Discover in Xi'an?</em>
+          </h2>
+
+          <p>
+            Combine different sides of the city to create a trip that
+            reflects your interests, from ancient history to local life.
+          </p>
+        </div>
+
+        <div class="pc-experience-grid">
+          {tourExperiences.map((item) => (
+            <article class="pc-experience-card">
+              <a class="pc-experience-image" href={item.link}>
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                />
+                <span class="pc-image-number">{item.number}</span>
+              </a>
+
+              <div class="pc-experience-content">
+                <span class="pc-card-category">{item.category}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <a class="pc-text-link" href={item.link}>
+                  Explore This Experience
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Private tour image and benefits -->
+    <section class="pc-benefits pc-section">
+      <div class="pc-container pc-benefits-grid">
+        <div class="pc-benefits-image">
+          <img
+            src="/images/xian-private-tour-guide.webp"
+            alt="A local guide accompanying visitors during a private Xi'an sightseeing experience"
+            loading="lazy"
+          />
+
+          <div class="pc-image-caption">
+            <span>PERSONALIZED TRAVEL PLANNING</span>
+            <strong>Explore Xi'an on Your Terms</strong>
+          </div>
+        </div>
+
+        <div class="pc-benefits-content">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            WHY CHOOSE A PRIVATE EXPERIENCE
+          </span>
+
+          <h2>
+            A More Flexible Way
+            <em>to Explore Xi'an</em>
+          </h2>
+
+          <p class="pc-benefits-lead">
+            A customized itinerary gives you the opportunity to make better
+            use of your time and focus on the experiences that matter most
+            to you.
+          </p>
+
+          <div class="pc-benefit-list">
+            {benefits.map((item) => (
+              <article class="pc-benefit-item">
+                <span>{item.number}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <a class="pc-button pc-button-dark" href="/plan-your-trip/">
+            Discuss Your Travel Plans
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample itinerary combinations -->
+    <section class="pc-itinerary pc-section">
+      <div class="pc-container">
+        <div class="pc-section-heading">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            IDEAS FOR YOUR JOURNEY
+          </span>
+
+          <h2>
+            Different Ways to
+            <em>Experience Xi'an</em>
+          </h2>
+
+          <p>
+            These combinations can help you think about your trip.
+            The final schedule should be adjusted to your travel dates,
+            interests and available time.
+          </p>
+        </div>
+
+        <div class="pc-itinerary-grid">
+          <article class="pc-itinerary-card">
+            <div class="pc-itinerary-top">
+              <span>OPTION 01</span>
+              <small>FOR FIRST-TIME VISITORS</small>
+            </div>
+
+            <h3>Xi'an Highlights</h3>
+
+            <p>
+              Focus on the city's best-known historical attractions
+              and get an introduction to its imperial heritage.
+            </p>
+
+            <ul>
+              <li>Terracotta Army</li>
+              <li>Ancient City Wall</li>
+              <li>Central Xi'an landmarks</li>
+            </ul>
+
+            <a href="/terracotta-army-tours/" class="pc-text-link">
+              Explore Terracotta Army Tours
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="pc-itinerary-card pc-itinerary-featured">
+            <div class="pc-itinerary-top">
+              <span>OPTION 02</span>
+              <small>FOR FOOD &amp; CULTURE LOVERS</small>
+            </div>
+
+            <h3>Food &amp; Local Culture</h3>
+
+            <p>
+              Discover local flavors and explore the neighborhoods
+              that give Xi'an its distinctive character.
+            </p>
+
+            <ul>
+              <li>Muslim Quarter food exploration</li>
+              <li>Traditional Shaanxi cuisine</li>
+              <li>Historic streets and local culture</li>
+            </ul>
+
+            <a href="/food-tours/" class="pc-text-link">
+              Explore Xi'an Food Tours
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="pc-itinerary-card">
+            <div class="pc-itinerary-top">
+              <span>OPTION 03</span>
+              <small>FOR A RELAXED CITY VISIT</small>
+            </div>
+
+            <h3>History &amp; City Life</h3>
+
+            <p>
+              Balance historic sightseeing with time to enjoy the
+              atmosphere of the old city and its surrounding areas.
+            </p>
+
+            <ul>
+              <li>Ancient City Wall</li>
+              <li>Historic city neighborhoods</li>
+              <li>Local food and flexible free time</li>
+            </ul>
+
+            <a href="/city-wall-tours/" class="pc-text-link">
+              Explore City Wall Tours
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="pc-itinerary-note">
+          <p>
+            Have a different combination in mind?
+            Your itinerary does not need to follow these examples.
+          </p>
+          <a href="/plan-your-trip/" class="pc-text-link">
+            Discuss Your Own Itinerary
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who is it for -->
+    <section class="pc-travelers pc-section">
+      <div class="pc-container pc-travelers-grid">
+        <div class="pc-travelers-heading">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            WHO IS IT FOR?
+          </span>
+
+          <h2>
+            Private Travel for
+            <em>Different Types of Visitors</em>
+          </h2>
+
+          <p>
+            Every traveler has different priorities. Your arrangements
+            can be discussed according to who is travelling and what
+            you want to experience.
+          </p>
+
+          <a href="/plan-your-trip/" class="pc-text-link">
+            Tell Us About Your Group
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="pc-traveler-list">
+          <article class="pc-traveler-item">
+            <span class="pc-traveler-icon">01</span>
+            <div>
+              <h3>Couples &amp; Independent Travelers</h3>
+              <p>
+                Enjoy a more personal schedule and focus on the places
+                and experiences that interest you.
+              </p>
+            </div>
+          </article>
+
+          <article class="pc-traveler-item">
+            <span class="pc-traveler-icon">02</span>
+            <div>
+              <h3>Families</h3>
+              <p>
+                Discuss a comfortable sightseeing pace, suitable stops
+                and arrangements for family members of different ages.
+              </p>
+            </div>
+          </article>
+
+          <article class="pc-traveler-item">
+            <span class="pc-traveler-icon">03</span>
+            <div>
+              <h3>Friends &amp; Small Groups</h3>
+              <p>
+                Organize a shared experience around your group's
+                preferred attractions, food interests and schedule.
+              </p>
+            </div>
+          </article>
+
+          <article class="pc-traveler-item">
+            <span class="pc-traveler-icon">04</span>
+            <div>
+              <h3>Travelers with Limited Time</h3>
+              <p>
+                Prioritize the attractions that matter most and discuss
+                a realistic plan based on your arrival and departure times.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planning process -->
+    <section class="pc-process pc-section">
+      <div class="pc-container">
+        <div class="pc-section-heading">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            SIMPLE PLANNING PROCESS
+          </span>
+
+          <h2>
+            How to Arrange Your
+            <em>Private Xi'an Tour</em>
+          </h2>
+
+          <p>
+            Start with your travel requirements. We can discuss the
+            practical arrangements before you decide to proceed.
+          </p>
+        </div>
+
+        <div class="pc-process-grid">
+          {planningSteps.map((step) => (
+            <article class="pc-process-card">
+              <span class="pc-process-number">{step.number}</span>
+              <div class="pc-process-line"></div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="pc-process-cta">
+          <div>
+            <span class="pc-eyebrow">READY TO START?</span>
+            <h3>Let's Discuss Your Xi'an Journey</h3>
+            <p>
+              Tell us when you are visiting, who is travelling and
+              what you would like to experience.
+            </p>
+          </div>
+
+          <a class="pc-button pc-button-gold" href="/plan-your-trip/">
+            Start Your Enquiry
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pc-faq pc-section">
+      <div class="pc-container pc-faq-grid">
+        <div class="pc-faq-heading">
+          <span class="pc-eyebrow pc-eyebrow-dark">
+            GOOD TO KNOW
+          </span>
+
+          <h2>
+            Private Xi'an Tours
+            <em>FAQs</em>
+          </h2>
+
+          <p>
+            Find answers to common questions about customized
+            itineraries, private guides and travel arrangements.
+          </p>
+
+          <a href="/xian-travel-tips/" class="pc-text-link">
+            Read More Xi'an Travel Tips
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="pc-faq-list">
+          {faqs.map((faq, index) => (
+            <details class="pc-faq-item" open={index === 0}>
+              <summary>
+                <span>{faq.question}</span>
+                <span class="pc-faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="pc-final-cta">
+      <div class="pc-final-overlay"></div>
+
+      <div class="pc-container pc-final-content">
+        <span class="pc-eyebrow">
+          YOUR XI'AN JOURNEY STARTS HERE
+        </span>
+
+        <h2>
+          Make Your Time in Xi'an
+          <em>Truly Your Own.</em>
+        </h2>
+
+        <p>
+          From ancient landmarks and local food to cultural experiences,
+          tell us what you would like to discover. Start a conversation
+          about a private itinerary that fits your trip.
+        </p>
+
+        <div class="pc-final-actions">
+          <a class="pc-button pc-button-gold" href="/plan-your-trip/">
+            Plan Your Private Xi'an Tour
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a class="pc-button pc-button-outline" href="/tours/">
+            Explore All Xi'an Tours
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .pc-page {
+    color: #332a23;
+    background: #fbf9f5;
+    overflow: hidden;
+  }
+
+  .pc-container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .pc-section {
+    padding: 100px 0;
+  }
+
+  .pc-eyebrow {
+    display: inline-block;
+    color: #dfbb83;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.8;
+  }
+
+  .pc-eyebrow-dark {
+    color: #9b6741;
+  }
+
+  /* Hero */
+
+  .pc-hero {
+    position: relative;
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background: #33241d;
+  }
+
+  .pc-hero-image,
+  .pc-hero-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pc-hero-image {
+    background-image: url("/images/xian-private-tour-hero.webp");
+    background-size: cover;
+    background-position: center 48%;
+  }
+
+  .pc-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(32, 23, 18, 0.9) 0%,
+      rgba(38, 27, 20, 0.72) 48%,
+      rgba(38, 27, 20, 0.25) 100%
+    );
+  }
+
+  .pc-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 55px;
+    padding-bottom: 65px;
+  }
+
+  .pc-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 65px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+  }
+
+  .pc-breadcrumb a {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+  }
+
+  .pc-breadcrumb a:hover {
+    color: #e5c28e;
+  }
+
+  .pc-breadcrumb [aria-current="page"] {
+    color: #e5c28e;
+  }
+
+  .pc-hero-content {
+    max-width: 800px;
+  }
+
+  .pc-hero h1 {
+    margin: 20px 0 24px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 6.2vw, 78px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .pc-hero h1 em {
+    display: block;
+    margin-top: 8px;
+    color: #e5c28e;
+    font-weight: 400;
+  }
+
+  .pc-hero-description {
+    max-width: 680px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.87);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .pc-hero-actions,
+  .pc-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .pc-button {
+    min-height: 55px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 25px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .pc-button-gold {
+    color: #fff;
+    background: #bd9257;
+    border-color: #bd9257;
+  }
+
+  .pc-button-gold:hover {
+    color: #fff;
+    background: #a77940;
+    border-color: #a77940;
+    transform: translateY(-2px);
+  }
+
+  .pc-button-outline {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.65);
+    background: transparent;
+  }
+
+  .pc-button-outline:hover {
+    color: #fff;
+    border-color: #e5c28e;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .pc-button-dark {
+    color: #fff;
+    background: #813a2e;
+    border-color: #813a2e;
+  }
+
+  .pc-button-dark:hover {
+    color: #fff;
+    background: #672d24;
+    border-color: #672d24;
+    transform: translateY(-2px);
+  }
+
+  .pc-hero-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 45px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .pc-hero-note i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #d5ad77;
+  }
+
+  /* Introduction */
+
+  .pc-intro {
+    background: #fbf9f5;
+  }
+
+  .pc-intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 85px;
+    align-items: start;
+  }
+
+  .pc-intro-heading h2,
+  .pc-section-heading h2,
+  .pc-benefits-content h2,
+  .pc-travelers-heading h2,
+  .pc-faq-heading h2 {
+    margin: 17px 0 0;
+    color: #382c24;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4.2vw, 52px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .pc-intro-heading h2 em,
+  .pc-section-heading h2 em,
+  .pc-benefits-content h2 em,
+  .pc-travelers-heading h2 em,
+  .pc-faq-heading h2 em {
+    color: #a66e42;
+    font-weight: 400;
+  }
+
+  .pc-intro-copy p {
+    margin: 0 0 18px;
+    color: #71685f;
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .pc-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #873b2e;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .pc-text-link:hover {
+    color: #bd9257;
+  }
+
+  /* Experiences */
+
+  .pc-experiences {
+    background: #efe8dc;
+  }
+
+  .pc-section-heading {
+    max-width: 760px;
+    margin: 0 auto 50px;
+    text-align: center;
+  }
+
+  .pc-section-heading h2 {
+    margin-top: 13px;
+  }
+
+  .pc-section-heading > p {
+    max-width: 650px;
+    margin: 17px auto 0;
+    color: #71685f;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .pc-experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .pc-experience-card {
+    min-width: 0;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(55, 38, 25, 0.06);
+  }
+
+  .pc-experience-image {
+    height: 280px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #d9cbbb;
+  }
+
+  .pc-experience-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .pc-experience-card:hover .pc-experience-image img {
+    transform: scale(1.045);
+  }
+
+  .pc-image-number {
+    position: absolute;
+    left: 20px;
+    bottom: 0;
+    padding: 12px 17px;
+    color: #fff;
+    background: #873b2e;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+
+  .pc-experience-content {
+    padding: 28px 30px 32px;
+  }
+
+  .pc-card-category {
+    color: #a8793f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .pc-experience-content h3 {
+    margin: 12px 0;
+    color: #392e26;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .pc-experience-content p {
+    min-height: 105px;
+    margin: 0 0 20px;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* Benefits */
+
+  .pc-benefits {
+    background: #fbf9f5;
+  }
+
+  .pc-benefits-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .pc-benefits-image {
+    min-height: 610px;
+    position: relative;
+    overflow: hidden;
+    background: #d9cbbb;
+  }
+
+  .pc-benefits-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .pc-image-caption {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 22px;
+    color: #fff;
+    background: rgba(40, 29, 22, 0.82);
+  }
+
+  .pc-image-caption span {
+    color: #e5c28e;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .pc-image-caption strong {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+  }
+
+  .pc-benefits-content h2 {
+    margin-bottom: 19px;
+  }
+
+  .pc-benefits-lead {
+    margin: 0 0 24px;
+    color: #71685f;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .pc-benefit-list {
+    margin-bottom: 27px;
+  }
+
+  .pc-benefit-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e7dfd4;
+  }
+
+  .pc-benefit-item > span {
+    color: #b88954;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+
+  .pc-benefit-item h3 {
+    margin: 0 0 7px;
+    color: #3b3028;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .pc-benefit-item p {
+    margin: 0;
+    color: #746c63;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  /* Itinerary ideas */
+
+  .pc-itinerary {
+    background: #efe8dc;
+  }
+
+  .pc-itinerary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .pc-itinerary-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 405px;
+    padding: 30px 27px;
+    background: #fbf9f5;
+    border-top: 3px solid #bd9257;
+  }
+
+  .pc-itinerary-featured {
+    background: #3b2b22;
+    border-top-color: #bd9257;
+  }
+
+  .pc-itinerary-top {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 25px;
+  }
+
+  .pc-itinerary-top span {
+    color: #a8793f;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+
+  .pc-itinerary-top small {
+    color: #82776c;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .pc-itinerary-featured .pc-itinerary-top span,
+  .pc-itinerary-featured .pc-itinerary-top small {
+    color: #e5c28e;
+  }
+
+  .pc-itinerary-card h3 {
+    margin: 0 0 13px;
+    color: #3b3028;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .pc-itinerary-featured h3 {
+    color: #fff;
+  }
+
+  .pc-itinerary-card > p {
+    min-height: 76px;
+    margin: 0 0 18px;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .pc-itinerary-featured > p {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .pc-itinerary-card ul {
+    display: grid;
+    gap: 11px;
+    margin: 0 0 25px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pc-itinerary-card li {
+    position: relative;
+    padding-left: 17px;
+    color: #61584f;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .pc-itinerary-card li::before {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #bd9257;
+    content: "";
+  }
+
+  .pc-itinerary-featured li {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .pc-itinerary-card .pc-text-link {
+    margin-top: auto;
+  }
+
+  .pc-itinerary-featured .pc-text-link {
+    color: #e5c28e;
+  }
+
+  .pc-itinerary-note {
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .pc-itinerary-note p {
+    margin: 0 0 12px;
+    color: #71685f;
+    font-size: 13px;
+  }
+
+  /* Types of travelers */
+
+  .pc-travelers {
+    background: #fbf9f5;
+  }
+
+  .pc-travelers-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 85px;
+    align-items: start;
+  }
+
+  .pc-travelers-heading h2 {
+    margin-bottom: 20px;
+  }
+
+  .pc-travelers-heading > p {
+    margin: 0 0 23px;
+    color: #71685f;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .pc-traveler-list {
+    border-top: 1px solid #e6ddd1;
+  }
+
+  .pc-traveler-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 18px;
+    padding: 23px 0;
+    border-bottom: 1px solid #e6ddd1;
+  }
+
+  .pc-traveler-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7bd98;
+    border-radius: 50%;
+    color: #a8793f;
+    font-family: Georgia, serif;
+    font-size: 14px;
+  }
+
+  .pc-traveler-item h3 {
+    margin: 0 0 7px;
+    color: #3c3028;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+  }
+
+  .pc-traveler-item p {
+    margin: 0;
+    color: #71685f;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  /* Process */
+
+  .pc-process {
+    background: #f1eadf;
+  }
+
+  .pc-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .pc-process-card {
+    padding: 28px;
+    background: #fbf9f5;
+  }
+
+  .pc-process-number {
+    color: #b88954;
+    font-family: Georgia, serif;
+    font-size: 32px;
+  }
+
+  .pc-process-line {
+    width: 42px;
+    height: 2px;
+    margin: 18px 0 22px;
+    background: #bd9257;
+  }
+
+  .pc-process-card h3 {
+    margin: 0 0 12px;
+    color: #3c3028;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+  }
+
+  .pc-process-card p {
+    margin: 0;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .pc-process-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 35px;
+    padding: 36px;
+    color: #fff;
+    background: #3b2b22;
+  }
+
+  .pc-process-cta .pc-eyebrow {
+    color: #e5c28e;
+  }
+
+  .pc-process-cta h3 {
+    margin: 9px 0;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+  }
+
+  .pc-process-cta p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .pc-process-cta .pc-button {
+    flex-shrink: 0;
+  }
+
+  /* FAQ */
+
+  .pc-faq {
+    background: #fbf9f5;
+  }
+
+  .pc-faq-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .pc-faq-heading h2 {
+    margin-bottom: 18px;
+  }
+
+  .pc-faq-heading > p {
+    margin: 0 0 22px;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .pc-faq-list {
+    border-top: 1px solid #e6ddd1;
+  }
+
+  .pc-faq-item {
+    border-bottom: 1px solid #e6ddd1;
+  }
+
+  .pc-faq-item summary {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: #3b3028;
+    cursor: pointer;
+    list-style: none;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .pc-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pc-faq-icon {
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d8c6b2;
+    border-radius: 50%;
+    color: #8c3a2d;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .pc-faq-item[open] .pc-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .pc-faq-item > p {
+    margin: 0 45px 22px 0;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* Final CTA */
+
+  .pc-final-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 450px;
+    padding: 90px 0;
+    color: #fff;
+    text-align: center;
+    background-image: url("/images/xian-private-tour-hero.webp");
+    background-size: cover;
+    background-position: center 55%;
+  }
+
+  .pc-final-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(38, 25, 19, 0.86);
+  }
+
+  .pc-final-content {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+  }
+
+  .pc-final-content h2 {
+    margin: 18px 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .pc-final-content h2 em {
+    display: block;
+    color: #e5c28e;
+    font-weight: 400;
+  }
+
+  .pc-final-content > p {
+    max-width: 690px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .pc-final-actions {
+    justify-content: center;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 900px) {
+    .pc-section {
+      padding: 78px 0;
+    }
+
+    .pc-intro-grid,
+    .pc-benefits-grid,
+    .pc-travelers-grid,
+    .pc-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+
+    .pc-benefits-image {
+      min-height: 470px;
+    }
+
+    .pc-itinerary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pc-itinerary-card:last-child {
+      grid-column: 1 / -1;
+      min-height: auto;
+    }
+
+    .pc-faq-grid {
+      gap: 35px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .pc-container {
+      width: min(100% - 36px, 1160px);
+    }
+
+    .pc-section {
+      padding: 64px 0;
+    }
+
+    .pc-hero {
+      min-height: 680px;
+    }
+
+    .pc-hero-inner {
+      padding-top: 35px;
+      padding-bottom: 50px;
+    }
+
+    .pc-breadcrumb {
+      margin-bottom: 50px;
+      gap: 8px;
+      font-size: 10px;
+    }
+
+    .pc-hero h1 {
+      margin: 17px 0 20px;
+      font-size: clamp(42px, 11.5vw, 58px);
+      letter-spacing: -0.025em;
+    }
+
+    .pc-hero-description {
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .pc-hero-actions,
+    .pc-final-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 11px;
+    }
+
+    .pc-button {
+      width: 100%;
+      min-height: 53px;
+      padding: 0 16px;
+      font-size: 12px;
+    }
+
+    .pc-hero-note {
+      gap: 8px;
+      margin-top: 30px;
+      font-size: 8px;
+      line-height: 1.8;
+    }
+
+    .pc-intro-heading h2,
+    .pc-section-heading h2,
+    .pc-benefits-content h2,
+    .pc-travelers-heading h2,
+    .pc-faq-heading h2 {
+      font-size: 37px;
+    }
+
+    .pc-section-heading {
+      margin-bottom: 35px;
+    }
+
+    .pc-experience-grid,
+    .pc-itinerary-grid,
+    .pc-process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pc-experience-image {
+      height: 240px;
+    }
+
+    .pc-experience-content {
+      padding: 24px;
+    }
+
+    .pc-experience-content p {
+      min-height: auto;
+    }
+
+    .pc-itinerary-card,
+    .pc-itinerary-card:last-child {
+      min-height: auto;
+      grid-column: auto;
+      padding: 27px 24px;
+    }
+
+    .pc-itinerary-card > p {
+      min-height: auto;
+    }
+
+    .pc-benefits-image {
+      min-height: 360px;
+    }
+
+    .pc-benefit-item {
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+    }
+
+    .pc-traveler-item {
+      grid-template-columns: 43px 1fr;
+      gap: 12px;
+    }
+
+    .pc-traveler-icon {
+      width: 37px;
+      height: 37px;
+    }
+
+    .pc-process-card {
+      padding: 25px;
+    }
+
+    .pc-process-cta {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 27px 23px;
+    }
+
+    .pc-process-cta .pc-button {
+      width: 100%;
+    }
+
+    .pc-faq-item summary {
+      min-height: 64px;
+      font-size: 14px;
+    }
+
+    .pc-faq-item > p {
+      margin-right: 8px;
+      font-size: 12px;
+    }
+
+    .pc-final-cta {
+      min-height: 420px;
+      padding: 70px 0;
+    }
+
+    .pc-final-content h2 {
+      font-size: 39px;
+    }
+  }
+</style>

@@ -1,0 +1,1768 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle =
+  "Xi'an Itinerary Guide | 1, 2, 3 & 4 Day Travel Plans";
+
+const pageDescription =
+  "Find the best Xi'an itinerary for your trip. Compare 1-day, 2-day, 3-day, and 4-day travel plans covering major attractions and local experiences.";
+
+const itineraryOptions = [
+  {
+    days: '1 Day',
+    title: 'Xi’an Highlights',
+    description:
+      'A focused introduction to Xi’an for travelers with very limited time.',
+    highlights: [
+      'Terracotta Army',
+      'Muslim Quarter',
+      'Drum Tower and Bell Tower area',
+    ],
+    bestFor: 'Travelers passing through Xi’an or adding a short stop to a wider China trip.',
+  },
+  {
+    days: '2 Days',
+    title: 'The Essential Xi’an Trip',
+    description:
+      'The best starting point for first-time visitors who want to see the city’s major landmarks.',
+    highlights: [
+      'Terracotta Army',
+      'Ancient City Wall',
+      'Muslim Quarter',
+      'Bell Tower and Drum Tower',
+    ],
+    bestFor: 'First-time visitors who want a balance of history, city scenery, and local food.',
+  },
+  {
+    days: '3 Days',
+    title: 'History, Culture and Local Life',
+    description:
+      'More time for Xi’an’s imperial history, historic neighborhoods, and cultural attractions.',
+    highlights: [
+      'Terracotta Army',
+      'Ancient City Wall',
+      'Shaanxi History Museum',
+      'Big Wild Goose Pagoda',
+      'Muslim Quarter',
+    ],
+    bestFor: 'Travelers interested in history and culture who prefer a less rushed schedule.',
+  },
+  {
+    days: '4 Days',
+    title: 'A More Complete Xi’an Experience',
+    description:
+      'A relaxed itinerary with room for additional museums, historic sites, and local experiences.',
+    highlights: [
+      'Terracotta Army',
+      'Ancient City Wall',
+      'Shaanxi History Museum',
+      'Big Wild Goose Pagoda',
+      'Huaqing Palace',
+      'Local food and historic neighborhoods',
+    ],
+    bestFor: 'Travelers who want to explore beyond the most famous attractions.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How many days should I spend in Xi’an?',
+    answer:
+      'Two full days are a good starting point for most first-time visitors. Three days allow a more comfortable visit to the major historical attractions, while four days provide time for additional museums, cultural experiences, and a slower pace.',
+  },
+  {
+    question: 'Is one day enough to visit Xi’an?',
+    answer:
+      'One day is enough for a short introduction, but it requires careful planning. The Terracotta Army is outside the city center and takes a substantial part of the day. You will need to choose between several other attractions rather than trying to see everything.',
+  },
+  {
+    question: 'Is two days enough for the Terracotta Army and the City Wall?',
+    answer:
+      'Yes. A practical two-day plan is to visit the Terracotta Army on one day and explore the Ancient City Wall, central landmarks, and Muslim Quarter on the other. This avoids combining too many distant attractions in a single day.',
+  },
+  {
+    question: 'Should I visit the Terracotta Army before or after the city center?',
+    answer:
+      'For most visitors, it is easier to dedicate a separate day to the Terracotta Army. It is located in Lintong District, outside central Xi’an, so combining it with a full city-center sightseeing schedule can make the day tiring.',
+  },
+  {
+    question: 'Can I visit the Terracotta Army and Huaqing Palace on the same day?',
+    answer:
+      'Yes. They are both in the Lintong area and are commonly combined in one day. However, check the opening hours and ticket arrangements of both attractions before deciding how much time to spend at each.',
+  },
+  {
+    question: 'Do I need to book Xi’an attractions in advance?',
+    answer:
+      'Advance booking is recommended for major attractions, particularly the Terracotta Army and popular museums. Some attractions use real-name reservations and may have limited admission slots. Check the official booking requirements for your travel date.',
+  },
+  {
+    question: 'What is the best area to stay in Xi’an for sightseeing?',
+    answer:
+      'The area around the Bell Tower and the southern part of the city center is convenient for many first-time visitors. It provides access to central landmarks, restaurants, shopping, and metro connections. Your best location also depends on your planned visits and transport arrangements.',
+  },
+  {
+    question: 'Can I customize a Xi’an itinerary?',
+    answer:
+      'Yes. A private itinerary can be adjusted according to your arrival time, departure time, interests, travel pace, and preferred attractions. This is especially useful for families, older travelers, and visitors with only one or two days.',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="it-page">
+
+    <!-- HERO -->
+    <section class="it-hero">
+      <div class="it-container">
+        <div class="it-hero-content">
+          <div class="it-eyebrow">PLAN YOUR XI'AN TRIP</div>
+          <h1>Xi'an Itinerary Guide</h1>
+          <p class="it-hero-subtitle">
+            1, 2, 3 & 4 Day Travel Plans
+          </p>
+          <p class="it-hero-description">
+            How many days do you need in Xi'an? Discover practical travel
+            plans for exploring the Terracotta Army, the Ancient City Wall,
+            historic landmarks, museums, and local food — at a pace that
+            suits your trip.
+          </p>
+
+          <div class="it-hero-actions">
+            <a href="#choose-itinerary" class="it-btn it-btn-gold">
+              Find Your Itinerary
+            </a>
+            <a href="/private-custom-tours/" class="it-btn it-btn-outline">
+              Plan a Private Trip
+            </a>
+          </div>
+
+          <div class="it-hero-note">
+            Practical routes · Flexible travel pace · First-time visitor advice
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="it-section it-intro">
+      <div class="it-container it-intro-grid">
+        <div>
+          <div class="it-section-label">START PLANNING</div>
+          <h2>How Many Days Do You Need in Xi'an?</h2>
+        </div>
+
+        <div class="it-intro-copy">
+          <p>
+            Xi'an is one of China's most important historic cities. Its
+            attractions range from the world-famous Terracotta Army outside
+            the city center to the Ming Dynasty city wall, historic
+            neighborhoods, museums, temples, and lively food streets.
+          </p>
+          <p>
+            For most first-time visitors, <strong>2 to 3 days</strong> is a
+            sensible amount of time. Two days cover the essential highlights,
+            while three days allow you to explore the city's history and
+            culture without rushing through every stop.
+          </p>
+          <p>
+            If you have only one day, prioritize carefully. With four days,
+            you can add more museums, cultural sites, and time for local
+            experiences.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK ANSWER -->
+    <section class="it-quick-section">
+      <div class="it-container">
+        <div class="it-section-heading">
+          <div class="it-section-label">AT A GLANCE</div>
+          <h2>Choose the Right Length for Your Trip</h2>
+          <p>
+            Use this quick comparison before deciding which itinerary
+            fits your schedule.
+          </p>
+        </div>
+
+        <div class="it-quick-grid">
+          <a href="#one-day" class="it-quick-card">
+            <span class="it-quick-number">01</span>
+            <strong>1 Day</strong>
+            <span>Essential highlights</span>
+          </a>
+
+          <a href="#two-day" class="it-quick-card it-quick-featured">
+            <span class="it-quick-number">02</span>
+            <strong>2 Days</strong>
+            <span>Best for first-time visitors</span>
+          </a>
+
+          <a href="#three-day" class="it-quick-card">
+            <span class="it-quick-number">03</span>
+            <strong>3 Days</strong>
+            <span>History and culture</span>
+          </a>
+
+          <a href="#four-day" class="it-quick-card">
+            <span class="it-quick-number">04</span>
+            <strong>4 Days</strong>
+            <span>A more relaxed experience</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARY COMPARISON -->
+    <section class="it-section" id="choose-itinerary">
+      <div class="it-container">
+        <div class="it-section-heading">
+          <div class="it-section-label">COMPARE YOUR OPTIONS</div>
+          <h2>Which Xi'an Itinerary Is Best for You?</h2>
+          <p>
+            Every trip is different. Consider your available time,
+            sightseeing interests, and preferred pace.
+          </p>
+        </div>
+
+        <div class="it-option-grid">
+          {itineraryOptions.map((option, index) => (
+            <article class:list={['it-option-card', index === 1 && 'it-option-recommended']}>
+              <div class="it-option-top">
+                <span class="it-option-days">{option.days}</span>
+                {index === 1 && <span class="it-recommended">POPULAR CHOICE</span>}
+              </div>
+
+              <h3>{option.title}</h3>
+              <p class="it-option-description">{option.description}</p>
+
+              <div class="it-option-highlights">
+                <span class="it-mini-label">MAIN HIGHLIGHTS</span>
+                <ul>
+                  {option.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="it-option-best">
+                <span class="it-mini-label">BEST FOR</span>
+                <p>{option.bestFor}</p>
+              </div>
+
+              <a
+                href={['#one-day', '#two-day', '#three-day', '#four-day'][index]}
+                class="it-text-link"
+              >
+                Explore this itinerary →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ONE DAY -->
+    <section class="it-section it-section-alt" id="one-day">
+      <div class="it-container">
+        <div class="it-day-heading">
+          <div class="it-day-number">01</div>
+          <div>
+            <div class="it-section-label">SHORT STAY</div>
+            <h2>Xi'an 1 Day Itinerary</h2>
+            <p class="it-day-subtitle">
+              A practical introduction for travelers with limited time
+            </p>
+          </div>
+        </div>
+
+        <div class="it-day-intro">
+          <p>
+            If you have only one day in Xi'an, the key is to avoid trying
+            to visit every major attraction. The Terracotta Army is outside
+            the city center and deserves several hours, including transport.
+            Build the rest of your day around the time you have available.
+          </p>
+        </div>
+
+        <div class="it-schedule">
+          <article class="it-schedule-item">
+            <div class="it-schedule-time">Morning</div>
+            <div class="it-schedule-content">
+              <h3>Visit the Terracotta Army</h3>
+              <p>
+                Start with the Terracotta Army Museum in Lintong. Allow
+                enough time for the main excavation pits, museum displays,
+                and travel between the city and the site.
+              </p>
+              <span class="it-stop-tag">Main priority</span>
+            </div>
+          </article>
+
+          <article class="it-schedule-item">
+            <div class="it-schedule-time">Afternoon</div>
+            <div class="it-schedule-content">
+              <h3>Return to the City Center</h3>
+              <p>
+                After returning to central Xi'an, choose one or two nearby
+                landmarks. The Bell Tower area is a convenient place to
+                appreciate the historic center without adding a long
+                cross-city journey.
+              </p>
+              <span class="it-stop-tag">Central Xi'an</span>
+            </div>
+          </article>
+
+          <article class="it-schedule-item">
+            <div class="it-schedule-time">Evening</div>
+            <div class="it-schedule-content">
+              <h3>Explore the Muslim Quarter</h3>
+              <p>
+                Finish with local food and a walk through the historic
+                neighborhood around the Muslim Quarter. It is a lively
+                introduction to Xi'an's food culture.
+              </p>
+              <span class="it-stop-tag">Food and local life</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="it-advice">
+          <strong>Planning advice:</strong>
+          If the Terracotta Army is not your priority, you could spend
+          the day exploring the Ancient City Wall, central landmarks,
+          and museums instead. One day is not enough to cover both the
+          outlying archaeological site and every major city attraction
+          comfortably.
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO DAYS -->
+    <section class="it-section" id="two-day">
+      <div class="it-container">
+        <div class="it-day-heading">
+          <div class="it-day-number">02</div>
+          <div>
+            <div class="it-section-label">FIRST-TIME VISITORS</div>
+            <h2>Xi'an 2 Day Itinerary</h2>
+            <p class="it-day-subtitle">
+              The essential combination of imperial history and city life
+            </p>
+          </div>
+        </div>
+
+        <div class="it-day-intro">
+          <p>
+            A two-day Xi'an itinerary is a good choice for first-time
+            visitors. It separates the Terracotta Army from the main
+            city-center attractions, making the trip easier to manage.
+          </p>
+        </div>
+
+        <div class="it-two-day-grid">
+          <article class="it-day-card">
+            <div class="it-day-card-header">
+              <span>DAY 1</span>
+              <h3>The Terracotta Army and Lintong</h3>
+            </div>
+
+            <div class="it-day-card-body">
+              <div class="it-activity">
+                <span class="it-activity-period">Morning</span>
+                <h4>Terracotta Army Museum</h4>
+                <p>
+                  Explore the famous excavation pits and learn about
+                  the underground army created for China's First Emperor.
+                </p>
+              </div>
+
+              <div class="it-activity">
+                <span class="it-activity-period">Afternoon</span>
+                <h4>Continue Exploring Lintong</h4>
+                <p>
+                  Consider Huaqing Palace if you have enough time and
+                  interest. It is in the same broader area as the
+                  Terracotta Army.
+                </p>
+              </div>
+
+              <div class="it-activity">
+                <span class="it-activity-period">Evening</span>
+                <h4>Return to Central Xi'an</h4>
+                <p>
+                  Enjoy dinner in the city center and keep the evening
+                  relatively relaxed after a full sightseeing day.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="it-day-card">
+            <div class="it-day-card-header">
+              <span>DAY 2</span>
+              <h3>The Ancient City and Local Food</h3>
+            </div>
+
+            <div class="it-day-card-body">
+              <div class="it-activity">
+                <span class="it-activity-period">Morning</span>
+                <h4>Walk or Cycle the Ancient City Wall</h4>
+                <p>
+                  Explore the Ming Dynasty fortifications and enjoy
+                  views across the historic city. Cycling is an option
+                  for visitors who want to cover more of the wall.
+                </p>
+              </div>
+
+              <div class="it-activity">
+                <span class="it-activity-period">Afternoon</span>
+                <h4>Bell Tower and Drum Tower Area</h4>
+                <p>
+                  Discover the historic center, traditional streets,
+                  and the landmarks around the Bell Tower and Drum Tower.
+                </p>
+              </div>
+
+              <div class="it-activity">
+                <span class="it-activity-period">Evening</span>
+                <h4>Muslim Quarter and Local Cuisine</h4>
+                <p>
+                  Sample local specialties and explore the neighborhood's
+                  food streets and historic atmosphere.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="it-advice">
+          <strong>Why this plan works:</strong>
+          The Terracotta Army is separated from the central sightseeing
+          route. You avoid spending too much of one day traveling between
+          distant attractions.
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE DAYS -->
+    <section class="it-section it-section-alt" id="three-day">
+      <div class="it-container">
+        <div class="it-day-heading">
+          <div class="it-day-number">03</div>
+          <div>
+            <div class="it-section-label">HISTORY AND CULTURE</div>
+            <h2>Xi'an 3 Day Itinerary</h2>
+            <p class="it-day-subtitle">
+              A balanced plan for exploring more of the city's heritage
+            </p>
+          </div>
+        </div>
+
+        <div class="it-day-intro">
+          <p>
+            Three days give you more room to appreciate Xi'an beyond its
+            best-known attractions. You can combine the Terracotta Army
+            and City Wall with a museum visit, religious architecture,
+            and the city's historic neighborhoods.
+          </p>
+        </div>
+
+        <div class="it-three-day-list">
+          <article class="it-three-day-item">
+            <div class="it-three-day-label">DAY 1</div>
+            <div>
+              <h3>Terracotta Army and Huaqing Palace</h3>
+              <p>
+                Dedicate the first day to Lintong. Visit the Terracotta
+                Army and, depending on your schedule, add Huaqing Palace.
+                Allow adequate travel time in both directions.
+              </p>
+              <div class="it-inline-tags">
+                <span>Archaeology</span>
+                <span>Imperial history</span>
+                <span>Lintong</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="it-three-day-item">
+            <div class="it-three-day-label">DAY 2</div>
+            <div>
+              <h3>Ancient City Wall and Central Xi'an</h3>
+              <p>
+                Explore the Ancient City Wall in the morning. Continue
+                to the Bell Tower, Drum Tower, and Muslim Quarter.
+                Enjoy local food and the atmosphere of the old city.
+              </p>
+              <div class="it-inline-tags">
+                <span>City heritage</span>
+                <span>Architecture</span>
+                <span>Local food</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="it-three-day-item">
+            <div class="it-three-day-label">DAY 3</div>
+            <div>
+              <h3>Museums and the Big Wild Goose Pagoda</h3>
+              <p>
+                Spend part of the day at the Shaanxi History Museum,
+                subject to its reservation and admission arrangements.
+                Later, visit the Big Wild Goose Pagoda area to explore
+                another important part of Xi'an's Buddhist and Tang
+                Dynasty heritage.
+              </p>
+              <div class="it-inline-tags">
+                <span>Museum collections</span>
+                <span>Tang Dynasty</span>
+                <span>Buddhist heritage</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="it-advice">
+          <strong>Important:</strong>
+          Museum admission arrangements can change, and popular museums
+          may require advance reservations. Check official visitor
+          information before fixing your schedule.
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR DAYS -->
+    <section class="it-section" id="four-day">
+      <div class="it-container">
+        <div class="it-day-heading">
+          <div class="it-day-number">04</div>
+          <div>
+            <div class="it-section-label">SLOWER EXPLORATION</div>
+            <h2>Xi'an 4 Day Itinerary</h2>
+            <p class="it-day-subtitle">
+              More time for museums, cultural sites, and local experiences
+            </p>
+          </div>
+        </div>
+
+        <div class="it-day-intro">
+          <p>
+            Four days are ideal if you prefer a more relaxed pace or
+            have a strong interest in Chinese history. You can spread
+            out the major attractions and add sites that shorter trips
+            often have to leave out.
+          </p>
+        </div>
+
+        <div class="it-four-day-grid">
+          <article class="it-four-day-card">
+            <span class="it-four-day-number">DAY 1</span>
+            <h3>Terracotta Army and Lintong</h3>
+            <p>
+              Explore the Terracotta Army and consider adding Huaqing
+              Palace. Keep the day focused on the attractions outside
+              central Xi'an.
+            </p>
+          </article>
+
+          <article class="it-four-day-card">
+            <span class="it-four-day-number">DAY 2</span>
+            <h3>Ancient City Wall and Old City</h3>
+            <p>
+              Visit the Ancient City Wall, Bell Tower, Drum Tower,
+              and Muslim Quarter. Allow time to enjoy the historic
+              streets and local food.
+            </p>
+          </article>
+
+          <article class="it-four-day-card">
+            <span class="it-four-day-number">DAY 3</span>
+            <h3>Museums and Tang Dynasty Heritage</h3>
+            <p>
+              Visit the Shaanxi History Museum if reservations are
+              available, then explore the Big Wild Goose Pagoda area.
+            </p>
+          </article>
+
+          <article class="it-four-day-card">
+            <span class="it-four-day-number">DAY 4</span>
+            <h3>Choose Your Own Cultural Experience</h3>
+            <p>
+              Use the final day for another museum, a historic temple,
+              a local food experience, shopping, or a slower exploration
+              of neighborhoods you enjoyed.
+            </p>
+          </article>
+        </div>
+
+        <div class="it-advice">
+          <strong>Make the fourth day your flexible day:</strong>
+          Rather than adding too many attractions, choose an experience
+          that matches your interests. This also gives you room to adjust
+          for weather, reservation availability, or unexpected delays.
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE PLANNING -->
+    <section class="it-section it-section-alt">
+      <div class="it-container">
+        <div class="it-section-heading">
+          <div class="it-section-label">SMARTER TRIP PLANNING</div>
+          <h2>How to Organize Your Xi'an Sightseeing Route</h2>
+          <p>
+            Group attractions by location to reduce unnecessary travel
+            and make each day easier.
+          </p>
+        </div>
+
+        <div class="it-route-grid">
+          <article class="it-route-card">
+            <span class="it-route-index">01</span>
+            <h3>Lintong Area</h3>
+            <p>
+              The Terracotta Army and Huaqing Palace are outside central
+              Xi'an. They are commonly planned together as a separate
+              sightseeing day.
+            </p>
+          </article>
+
+          <article class="it-route-card">
+            <span class="it-route-index">02</span>
+            <h3>Central Historic Area</h3>
+            <p>
+              The Ancient City Wall, Bell Tower, Drum Tower, and Muslim
+              Quarter can be arranged into a central-city sightseeing
+              day, depending on your pace.
+            </p>
+          </article>
+
+          <article class="it-route-card">
+            <span class="it-route-index">03</span>
+            <h3>Southern Xi'an</h3>
+            <p>
+              The Shaanxi History Museum and Big Wild Goose Pagoda area
+              can form another sightseeing day. Check museum admission
+              arrangements before planning the route.
+            </p>
+          </article>
+        </div>
+
+        <div class="it-related-links">
+          <p>Continue planning with these practical guides:</p>
+          <div class="it-link-list">
+            <a href="/xian-city-wall-guide/">Xi'an City Wall Guide</a>
+            <a href="/terracotta-army-guide/">Terracotta Army Guide</a>
+            <a href="/xian-transport-guide/">Xi'an Transportation Guide</a>
+            <a href="/where-to-stay-in-xian/">Where to Stay in Xi'an</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL TIPS -->
+    <section class="it-section">
+      <div class="it-container">
+        <div class="it-section-heading">
+          <div class="it-section-label">BEFORE YOU GO</div>
+          <h2>Practical Tips for Planning Your Xi'an Itinerary</h2>
+        </div>
+
+        <div class="it-tips-grid">
+          <article class="it-tip-card">
+            <span class="it-tip-number">01</span>
+            <h3>Book Popular Attractions Ahead</h3>
+            <p>
+              Check official reservation requirements for the Terracotta
+              Army and popular museums. Some sites use real-name booking
+              and admission time slots.
+            </p>
+          </article>
+
+          <article class="it-tip-card">
+            <span class="it-tip-number">02</span>
+            <h3>Allow Enough Travel Time</h3>
+            <p>
+              Do not treat the Terracotta Army as a quick stop in the
+              city center. It is in Lintong, and transport can take a
+              meaningful part of your day.
+            </p>
+          </article>
+
+          <article class="it-tip-card">
+            <span class="it-tip-number">03</span>
+            <h3>Check Opening Hours</h3>
+            <p>
+              Opening times and admission arrangements can vary by
+              attraction and season. Confirm the latest official
+              information before your visit.
+            </p>
+          </article>
+
+          <article class="it-tip-card">
+            <span class="it-tip-number">04</span>
+            <h3>Choose Your Accommodation Carefully</h3>
+            <p>
+              Staying near the central historic area can make it easier
+              to reach restaurants, landmarks, and metro connections.
+            </p>
+          </article>
+
+          <article class="it-tip-card">
+            <span class="it-tip-number">05</span>
+            <h3>Keep Your Schedule Realistic</h3>
+            <p>
+              Avoid squeezing too many major attractions into one day.
+              Leave time for meals, transport, queues, and rest.
+            </p>
+          </article>
+
+          <article class="it-tip-card">
+            <span class="it-tip-number">06</span>
+            <h3>Consider a Private Guide</h3>
+            <p>
+              A local guide or private driver can help simplify transport
+              and provide historical context, particularly for a short
+              visit or a family trip.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="it-section it-section-alt" id="faq">
+      <div class="it-container it-faq-container">
+        <div class="it-section-heading">
+          <div class="it-section-label">COMMON QUESTIONS</div>
+          <h2>Xi'an Itinerary FAQ</h2>
+          <p>
+            Answers to common questions about choosing the right
+            length of stay and planning your sightseeing days.
+          </p>
+        </div>
+
+        <div class="it-faq-list">
+          {faqs.map((faq, index) => (
+            <details class="it-faq-item" open={index === 0}>
+              <summary>{faq.question}</summary>
+              <div class="it-faq-answer">
+                <p>{faq.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED ARTICLES -->
+    <section class="it-related-section" id="related-articles">
+      <div class="it-container">
+        <RelatedArticles
+          relatedPillar="xian-itinerary"
+          title="More Xi'an Itinerary Guides"
+        />
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="it-final-cta">
+      <div class="it-container">
+        <div class="it-final-inner">
+          <div class="it-section-label">YOUR XI'AN JOURNEY</div>
+          <h2>Need Help Planning Your Xi'an Trip?</h2>
+          <p>
+            Whether you have one day or four, we can help you organize
+            a practical itinerary around your interests, schedule,
+            and preferred travel pace.
+          </p>
+          <div class="it-final-actions">
+            <a href="/private-custom-tours/" class="it-btn it-btn-gold">
+              Explore Private & Custom Tours
+            </a>
+            <a href="/travel-guide/" class="it-btn it-btn-light">
+              More Xi'an Travel Guides
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</BaseLayout>
+
+<style>
+  .it-page {
+    --it-brown: #3c2b22;
+    --it-dark: #4b3027;
+    --it-brick: #854532;
+    --it-red: #9a5139;
+    --it-gold: #c59a58;
+    --it-cream: #f8f4ed;
+    --it-paper: #fffdf9;
+    --it-text: #44372f;
+    --it-muted: #75675d;
+    --it-border: #e8ded1;
+    color: var(--it-text);
+    background: var(--it-paper);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.75;
+  }
+
+  .it-page * {
+    box-sizing: border-box;
+  }
+
+  .it-container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .it-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 108px 0 100px;
+    color: #fffaf2;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(197,154,88,.2), transparent 30%),
+      radial-gradient(circle at 8% 100%, rgba(0,0,0,.2), transparent 38%),
+      linear-gradient(135deg, #382820, #6d392b 58%, #8f4a35);
+  }
+
+  .it-hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -150px;
+    bottom: -230px;
+    border: 1px solid rgba(229,190,126,.2);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 35px rgba(229,190,126,.035),
+      0 0 0 75px rgba(229,190,126,.025);
+    pointer-events: none;
+  }
+
+  .it-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 790px;
+  }
+
+  .it-eyebrow,
+  .it-section-label {
+    color: var(--it-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+  }
+
+  .it-hero h1 {
+    margin: 18px 0 8px;
+    color: #fffaf2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 66px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+  }
+
+  .it-hero-subtitle {
+    margin: 0 0 22px;
+    color: #e6c99b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 3vw, 30px);
+  }
+
+  .it-hero-description {
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255,250,242,.86);
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .it-hero-actions,
+  .it-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .it-btn {
+    display: inline-flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+  }
+
+  .it-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .it-btn-gold {
+    color: #382820;
+    background: #d4ad70;
+  }
+
+  .it-btn-gold:hover {
+    color: #382820;
+    background: #e2c18d;
+  }
+
+  .it-btn-outline {
+    color: #fffaf2;
+    border-color: rgba(255,255,255,.55);
+    background: transparent;
+  }
+
+  .it-btn-outline:hover {
+    color: #fff;
+    background: rgba(255,255,255,.1);
+  }
+
+  .it-hero-note {
+    margin-top: 26px;
+    color: rgba(255,250,242,.67);
+    font-size: 12px;
+    letter-spacing: .6px;
+  }
+
+  .it-section {
+    padding: 86px 0;
+    background: var(--it-paper);
+  }
+
+  .it-section-alt {
+    background: var(--it-cream);
+  }
+
+  .it-intro {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+
+  .it-intro-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 70px;
+    align-items: start;
+  }
+
+  .it-intro h2,
+  .it-section-heading h2,
+  .it-day-heading h2 {
+    margin: 12px 0 0;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(29px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .it-intro-copy p {
+    margin: 0 0 17px;
+    color: var(--it-muted);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .it-intro-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .it-intro-copy strong {
+    color: var(--it-brick);
+  }
+
+  .it-quick-section {
+    padding: 76px 0 82px;
+    background: #eee5d8;
+  }
+
+  .it-section-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .it-section-heading h2 {
+    margin-top: 12px;
+  }
+
+  .it-section-heading > p {
+    margin: 13px 0 0;
+    color: var(--it-muted);
+    font-size: 15px;
+  }
+
+  .it-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .it-quick-card {
+    display: flex;
+    min-height: 175px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px;
+    border: 1px solid rgba(133,69,50,.13);
+    background: var(--it-paper);
+    color: var(--it-text);
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .it-quick-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(60,43,34,.09);
+  }
+
+  .it-quick-featured {
+    border-color: var(--it-brick);
+    background: #fbf5ec;
+  }
+
+  .it-quick-number {
+    margin-bottom: 12px;
+    color: var(--it-gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+  }
+
+  .it-quick-card strong {
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  .it-quick-card > span:last-child {
+    margin-top: 5px;
+    color: var(--it-muted);
+    font-size: 13px;
+  }
+
+  .it-option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .it-option-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid var(--it-border);
+    background: #fff;
+  }
+
+  .it-option-recommended {
+    border-color: #b17b4d;
+    box-shadow: 0 8px 28px rgba(86,54,37,.07);
+  }
+
+  .it-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .it-option-days {
+    color: var(--it-brick);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .it-recommended {
+    padding: 5px 9px;
+    color: #76502e;
+    background: #f3e8d7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+  }
+
+  .it-option-card h3 {
+    margin: 0 0 9px;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .it-option-description {
+    margin: 0 0 22px;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-mini-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--it-brick);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .it-option-highlights ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .it-option-highlights li {
+    position: relative;
+    padding-left: 16px;
+    color: var(--it-text);
+    font-size: 13px;
+  }
+
+  .it-option-highlights li::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--it-gold);
+  }
+
+  .it-option-best {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid var(--it-border);
+  }
+
+  .it-option-best p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 13px;
+  }
+
+  .it-text-link {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 20px;
+    color: var(--it-brick);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .it-text-link:hover {
+    color: var(--it-brown);
+  }
+
+  .it-day-heading {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    margin-bottom: 28px;
+  }
+
+  .it-day-number {
+    display: flex;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d6b889;
+    color: var(--it-brick);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+  }
+
+  .it-day-heading h2 {
+    margin-top: 5px;
+  }
+
+  .it-day-subtitle {
+    margin: 6px 0 0;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-day-intro {
+    max-width: 850px;
+    margin: 0 0 30px;
+  }
+
+  .it-day-intro p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 15px;
+  }
+
+  .it-schedule {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .it-schedule-item {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 25px;
+    padding: 27px 0;
+    border-bottom: 1px solid var(--it-border);
+  }
+
+  .it-schedule-item:first-child {
+    border-top: 1px solid var(--it-border);
+  }
+
+  .it-schedule-time {
+    padding-top: 3px;
+    color: var(--it-brick);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+  }
+
+  .it-schedule-content h3 {
+    margin: 0 0 7px;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .it-schedule-content p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-stop-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 9px;
+    color: #795737;
+    background: #f0e3d0;
+    font-size: 11px;
+  }
+
+  .it-advice {
+    margin-top: 30px;
+    padding: 19px 23px;
+    border-left: 3px solid var(--it-gold);
+    background: rgba(255,255,255,.72);
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-advice strong {
+    color: var(--it-brown);
+  }
+
+  .it-two-day-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .it-day-card {
+    border: 1px solid var(--it-border);
+    background: #fff;
+  }
+
+  .it-day-card-header {
+    padding: 24px 27px;
+    color: #fffaf2;
+    background: linear-gradient(120deg, #573629, #88503b);
+  }
+
+  .it-day-card-header > span {
+    color: #e5c58f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .it-day-card-header h3 {
+    margin: 8px 0 0;
+    color: #fffaf2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  .it-day-card-body {
+    padding: 9px 27px 22px;
+  }
+
+  .it-activity {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--it-border);
+  }
+
+  .it-activity:last-child {
+    border-bottom: 0;
+  }
+
+  .it-activity-period {
+    color: var(--it-brick);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .it-activity h4 {
+    margin: 5px 0;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .it-activity p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 13px;
+  }
+
+  .it-three-day-list {
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  .it-three-day-item {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 28px;
+    padding: 27px 0;
+    border-top: 1px solid var(--it-border);
+  }
+
+  .it-three-day-item:last-child {
+    border-bottom: 1px solid var(--it-border);
+  }
+
+  .it-three-day-label {
+    color: var(--it-brick);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+  }
+
+  .it-three-day-item h3 {
+    margin: 0 0 7px;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .it-three-day-item p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-inline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .it-inline-tags span {
+    padding: 4px 9px;
+    color: #795737;
+    background: #f0e3d0;
+    font-size: 11px;
+  }
+
+  .it-four-day-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+  }
+
+  .it-four-day-card {
+    padding: 25px 27px;
+    border: 1px solid var(--it-border);
+    background: #fff;
+  }
+
+  .it-four-day-number {
+    color: var(--it-brick);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .it-four-day-card h3 {
+    margin: 10px 0 8px;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+  }
+
+  .it-four-day-card p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-route-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .it-route-card {
+    padding: 27px;
+    border: 1px solid var(--it-border);
+    background: #fff;
+  }
+
+  .it-route-index {
+    color: var(--it-gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 31px;
+  }
+
+  .it-route-card h3 {
+    margin: 12px 0 8px;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+  }
+
+  .it-route-card p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-related-links {
+    margin-top: 34px;
+    padding: 23px 26px;
+    border: 1px solid var(--it-border);
+    background: rgba(255,255,255,.65);
+  }
+
+  .it-related-links > p {
+    margin: 0 0 13px;
+    color: var(--it-brown);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .it-link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .it-link-list a {
+    color: var(--it-brick);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .it-link-list a:hover {
+    color: var(--it-brown);
+    text-decoration: underline;
+  }
+
+  .it-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .it-tip-card {
+    padding: 25px;
+    border: 1px solid var(--it-border);
+    background: #fff;
+  }
+
+  .it-tip-number {
+    color: var(--it-gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+  }
+
+  .it-tip-card h3 {
+    margin: 11px 0 8px;
+    color: var(--it-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .it-tip-card p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 13px;
+  }
+
+  .it-faq-container {
+    max-width: 900px;
+  }
+
+  .it-faq-list {
+    border-top: 1px solid var(--it-border);
+  }
+
+  .it-faq-item {
+    border-bottom: 1px solid var(--it-border);
+  }
+
+  .it-faq-item summary {
+    position: relative;
+    padding: 20px 42px 20px 4px;
+    color: var(--it-brown);
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 500;
+    list-style: none;
+  }
+
+  .it-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .it-faq-item summary::after {
+    content: "+";
+    position: absolute;
+    top: 17px;
+    right: 5px;
+    color: var(--it-brick);
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+  }
+
+  .it-faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .it-faq-answer {
+    padding: 0 35px 19px 4px;
+  }
+
+  .it-faq-answer p {
+    margin: 0;
+    color: var(--it-muted);
+    font-size: 14px;
+  }
+
+  .it-related-section {
+    padding: 65px 0;
+    background: var(--it-paper);
+  }
+
+  .it-final-cta {
+    padding: 78px 0;
+    color: #fffaf2;
+    background:
+      radial-gradient(circle at 90% 20%, rgba(197,154,88,.17), transparent 30%),
+      linear-gradient(125deg, #3c2b22, #78412f);
+  }
+
+  .it-final-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .it-final-inner h2 {
+    margin: 13px 0;
+    color: #fffaf2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(29px, 4vw, 41px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .it-final-inner > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(255,250,242,.8);
+    font-size: 15px;
+  }
+
+  .it-final-actions {
+    justify-content: center;
+  }
+
+  .it-btn-light {
+    color: #fffaf2;
+    border-color: rgba(255,255,255,.55);
+    background: transparent;
+  }
+
+  .it-btn-light:hover {
+    color: #fff;
+    background: rgba(255,255,255,.1);
+  }
+
+  @media (max-width: 900px) {
+    .it-intro-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .it-quick-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .it-route-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .it-tips-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .it-container {
+      width: min(100% - 36px, 1160px);
+    }
+
+    .it-hero {
+      padding: 76px 0 70px;
+    }
+
+    .it-hero h1 {
+      font-size: 42px;
+    }
+
+    .it-hero-description {
+      font-size: 15px;
+    }
+
+    .it-hero-actions,
+    .it-final-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .it-btn {
+      width: 100%;
+    }
+
+    .it-section {
+      padding: 62px 0;
+    }
+
+    .it-intro {
+      padding-top: 58px;
+      padding-bottom: 58px;
+    }
+
+    .it-section-heading {
+      margin-bottom: 30px;
+    }
+
+    .it-quick-grid {
+      gap: 10px;
+    }
+
+    .it-quick-card {
+      min-height: 145px;
+      padding: 17px;
+    }
+
+    .it-quick-card strong {
+      font-size: 20px;
+    }
+
+    .it-option-grid,
+    .it-two-day-grid,
+    .it-four-day-grid,
+    .it-tips-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .it-option-card {
+      padding: 23px;
+    }
+
+    .it-option-highlights ul {
+      grid-template-columns: 1fr;
+    }
+
+    .it-day-heading {
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .it-day-number {
+      width: 57px;
+      height: 57px;
+      flex-basis: 57px;
+      font-size: 24px;
+    }
+
+    .it-day-heading h2 {
+      font-size: 28px;
+    }
+
+    .it-schedule-item {
+      grid-template-columns: 1fr;
+      gap: 7px;
+      padding: 22px 0;
+    }
+
+    .it-three-day-item {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .it-day-card-header,
+    .it-day-card-body {
+      padding-left: 21px;
+      padding-right: 21px;
+    }
+
+    .it-related-links {
+      padding: 20px;
+    }
+
+    .it-link-list {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .it-faq-item summary {
+      font-size: 16px;
+    }
+
+    .it-final-cta {
+      padding: 62px 0;
+    }
+  }
+</style>

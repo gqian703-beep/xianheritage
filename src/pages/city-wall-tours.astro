@@ -1,0 +1,1099 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageTitle =
+  "Xi'an City Wall Tours | Biking & Ancient City Exploration";
+
+const pageDescription =
+  "Explore Xi'an's ancient City Wall by bike or on foot. Discover Ming Dynasty architecture and the city's historic landmarks with a flexible guided experience.";
+
+const experiences = [
+  {
+    number: "01",
+    title: "Explore by Bicycle",
+    description:
+      "Ride along the top of the ancient City Wall and enjoy a different perspective of Xi'an. Cycling is a popular way to cover more of the wall while taking in views of the historic city and its modern surroundings.",
+    image: "/images/xian-city-wall-bicycle.webp",
+    alt: "Visitors cycling along the historic Xi'an City Wall"
+  },
+  {
+    number: "02",
+    title: "Discover the Wall on Foot",
+    description:
+      "Take a slower walk along the fortifications, admire the brickwork and defensive structures, and stop at viewpoints for photographs. Walking is ideal for visitors who prefer a relaxed pace.",
+    image: "/images/xian-city-wall-walking.webp",
+    alt: "Visitors walking along the historic Xi'an City Wall"
+  },
+  {
+    number: "03",
+    title: "Explore the Ancient City Gates",
+    description:
+      "Learn about the gates, watchtowers and defensive design that shaped the old city. The South Gate, also known as Yongning Gate, is a convenient starting point for many City Wall visits.",
+    image: "/images/xian-city-wall-yongning-gate.webp",
+    alt: "Yongning Gate, the historic South Gate of Xi'an City Wall"
+  }
+];
+
+const highlights = [
+  {
+    title: "A Remarkable Ming Dynasty Landmark",
+    text:
+      "Xi'an City Wall is one of the most recognizable historic landmarks in the city. Its surviving fortifications offer a tangible connection to the city's later imperial history."
+  },
+  {
+    title: "A Different View of Xi'an",
+    text:
+      "From the top of the wall, you can look across traditional neighborhoods, historic gates and the modern city beyond the old defensive boundary."
+  },
+  {
+    title: "Flexible Ways to Explore",
+    text:
+      "Choose a bicycle ride, a leisurely walk or a combination of both, depending on your available time, interests and preferred pace."
+  }
+];
+
+const faqs = [
+  {
+    question: "Can I ride a bicycle on the Xi'an City Wall?",
+    answer:
+      "Yes. Bicycle rental is available on the City Wall, making cycling a popular way to explore the route. Rental availability, operating arrangements and fees may vary, so check the current details when planning your visit."
+  },
+  {
+    question: "How long does it take to explore the Xi'an City Wall?",
+    answer:
+      "The time needed depends on whether you walk or cycle and how often you stop for photographs. Allow extra time if you want to explore the gates and surrounding historic areas rather than simply completing a section of the wall."
+  },
+  {
+    question: "Where is the best place to start a City Wall visit?",
+    answer:
+      "Yongning Gate, also known as the South Gate, is a convenient and well-known starting point. It is close to central Xi'an and provides access to a particularly recognizable section of the fortifications."
+  },
+  {
+    question: "Is it better to walk or cycle on the City Wall?",
+    answer:
+      "Cycling is a good choice if you want to cover more distance in a limited time. Walking gives you more opportunities to notice architectural details, take photographs and enjoy the views at a slower pace."
+  },
+  {
+    question: "Can I combine the City Wall with other Xi'an attractions?",
+    answer:
+      "Yes. The City Wall can be combined with nearby historic areas and other city attractions. The best combination depends on your schedule, starting point and whether you want a relaxed visit or a fuller sightseeing day."
+  },
+  {
+    question: "Can I arrange a private Xi'an City Wall tour?",
+    answer:
+      "You can enquire about a private experience with local travel assistance. Share your preferred date, group size and interests so the itinerary and any transport arrangements can be discussed before you confirm."
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <div class="city-wall-page">
+
+    <!-- Hero -->
+    <section class="cw-hero">
+      <div class="cw-hero-image"></div>
+      <div class="cw-hero-overlay"></div>
+
+      <div class="cw-container cw-hero-inner">
+        <nav class="cw-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/tours/">Tours</a>
+          <span>/</span>
+          <span aria-current="page">City Wall Tours</span>
+        </nav>
+
+        <div class="cw-hero-content">
+          <span class="cw-eyebrow">WALK OR RIDE THROUGH HISTORY</span>
+
+          <h1>
+            Xi'an City Wall
+            <em>Tours & Ancient City Exploration</em>
+          </h1>
+
+          <p class="cw-hero-description">
+            Discover one of China's most remarkable ancient city walls.
+            Explore its historic gates, enjoy panoramic city views and
+            experience the fortifications by bicycle or on foot.
+          </p>
+
+          <div class="cw-hero-actions">
+            <a class="cw-button cw-button-primary" href="/plan-your-trip/">
+              Plan Your City Wall Visit
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="cw-button cw-button-outline" href="#city-wall-experiences">
+              Explore the Experience
+            </a>
+          </div>
+        </div>
+
+        <div class="cw-hero-note">
+          <span>西安城墙</span>
+          <small>THE ANCIENT CITY WALL</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="cw-intro cw-section">
+      <div class="cw-container cw-intro-grid">
+        <div class="cw-section-heading">
+          <span class="cw-eyebrow cw-eyebrow-dark">A LANDMARK OF OLD XI'AN</span>
+          <h2>
+            Experience Xi'an from
+            <em>Above the Ancient City</em>
+          </h2>
+        </div>
+
+        <div class="cw-intro-copy">
+          <p>
+            The Xi'an City Wall is one of the city's defining historical
+            landmarks. Its broad ramparts, imposing gates and watchtowers
+            preserve the character of an ancient defensive city.
+          </p>
+          <p>
+            A visit offers more than a view of old architecture. From the
+            top of the wall, you can see how historic Xi'an meets the modern
+            city. Whether you choose to cycle or walk, the experience gives
+            you a memorable perspective on the city's history and daily life.
+          </p>
+          <a class="cw-text-link" href="/travel-guide/">
+            Read the Xi'an Travel Guide <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiences -->
+    <section class="cw-experiences cw-section" id="city-wall-experiences">
+      <div class="cw-container">
+        <div class="cw-centered-heading">
+          <span class="cw-eyebrow cw-eyebrow-dark">CHOOSE YOUR EXPERIENCE</span>
+          <h2>Explore the City Wall <em>Your Way</em></h2>
+          <p>
+            Choose a way to experience the ancient fortifications that
+            matches your interests, available time and travel pace.
+          </p>
+        </div>
+
+        <div class="cw-experience-grid">
+          {experiences.map((item) => (
+            <article class="cw-experience-card">
+              <div class="cw-card-image">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                />
+                <span class="cw-card-number">{item.number}</span>
+              </div>
+
+              <div class="cw-card-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <a href="/plan-your-trip/" class="cw-text-link">
+                  Enquire About This Experience
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="cw-highlights cw-section">
+      <div class="cw-container cw-highlights-grid">
+        <div class="cw-highlights-image">
+          <img
+            src="/images/xian-city-wall-highlights.webp"
+            alt="Historic architecture and fortifications of Xi'an City Wall"
+            loading="lazy"
+          />
+
+          <div class="cw-image-caption">
+            <span>THE ANCIENT FORTIFICATIONS</span>
+            <strong>History in Every Direction</strong>
+          </div>
+        </div>
+
+        <div class="cw-highlights-content">
+          <span class="cw-eyebrow cw-eyebrow-dark">MORE THAN A CITY LANDMARK</span>
+
+          <h2>
+            Discover the Stories
+            <em>Behind the Walls</em>
+          </h2>
+
+          <div class="cw-highlight-list">
+            {highlights.map((item, index) => (
+              <article class="cw-highlight-item">
+                <span class="cw-highlight-number">0{index + 1}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <a class="cw-button cw-button-dark" href="/plan-your-trip/">
+            Discuss Your Visit <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planning -->
+    <section class="cw-planning cw-section">
+      <div class="cw-container">
+        <div class="cw-centered-heading">
+          <span class="cw-eyebrow cw-eyebrow-dark">PLAN A SMOOTHER VISIT</span>
+          <h2>Make the Most of Your <em>City Wall Experience</em></h2>
+          <p>
+            A little planning can help you enjoy the wall at a comfortable
+            pace and fit the visit into the rest of your Xi'an itinerary.
+          </p>
+        </div>
+
+        <div class="cw-planning-grid">
+          <article class="cw-planning-card">
+            <span class="cw-planning-icon">01</span>
+            <h3>Choose Your Pace</h3>
+            <p>
+              Decide whether you would prefer to cycle, walk or combine
+              both. Consider your group's interests and walking ability.
+            </p>
+          </article>
+
+          <article class="cw-planning-card">
+            <span class="cw-planning-icon">02</span>
+            <h3>Consider Your Starting Point</h3>
+            <p>
+              Yongning Gate is a popular access point. Think about where
+              you are staying and how you will reach the entrance.
+            </p>
+          </article>
+
+          <article class="cw-planning-card">
+            <span class="cw-planning-icon">03</span>
+            <h3>Allow Time for More</h3>
+            <p>
+              Leave room for photographs, gate architecture and nearby
+              attractions if you want to make the City Wall part of a
+              broader sightseeing day.
+            </p>
+          </article>
+        </div>
+
+        <div class="cw-planning-link">
+          <p>Planning a wider visit to the city?</p>
+
+          <a href="/xian-itinerary/" class="cw-text-link">
+            Explore Xi'an Itinerary Ideas
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <p class="cw-related-intro">
+            Don't miss the world-famous archaeological site.
+          </p>
+
+          <a href="/terracotta-army-tours/" class="cw-text-link">
+            Discover Terracotta Army Private Tours
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="cw-faq cw-section">
+      <div class="cw-container cw-faq-grid">
+        <div class="cw-faq-heading">
+          <span class="cw-eyebrow cw-eyebrow-dark">GOOD TO KNOW</span>
+          <h2>City Wall Tours <em>FAQs</em></h2>
+          <p>
+            Find answers to common questions before arranging your
+            Xi'an City Wall experience.
+          </p>
+          <a class="cw-text-link" href="/xian-travel-tips/">
+            More Xi'an Travel Tips <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="cw-faq-list">
+          {faqs.map((faq, index) => (
+            <details class="cw-faq-item" open={index === 0}>
+              <summary>
+                <span>{faq.question}</span>
+                <span class="cw-faq-toggle" aria-hidden="true">+</span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cw-final-cta">
+      <div class="cw-final-overlay"></div>
+
+      <div class="cw-container cw-final-content">
+        <span class="cw-eyebrow">START PLANNING YOUR JOURNEY</span>
+
+        <h2>
+          See Xi'an from a
+          <em>Different Perspective.</em>
+        </h2>
+
+        <p>
+          Whether you want to cycle along the ancient ramparts, explore
+          historic gates or include the City Wall in a wider city itinerary,
+          we can help you discuss an experience that suits your plans.
+        </p>
+
+        <a class="cw-button cw-button-primary" href="/plan-your-trip/">
+          Plan Your Xi'an Trip <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .city-wall-page {
+    color: #29231f;
+    background: #f8f5ef;
+    overflow: hidden;
+  }
+
+  .cw-container {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .cw-section {
+    padding: 105px 0;
+  }
+
+  .cw-eyebrow {
+    display: inline-block;
+    color: #e5bd7e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    line-height: 1.7;
+  }
+
+  .cw-eyebrow-dark {
+    color: #9b633f;
+  }
+
+  /* Hero */
+  .cw-hero {
+    min-height: 690px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #33251e;
+    color: #fff;
+  }
+
+  .cw-hero-image,
+  .cw-hero-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cw-hero-image {
+    background-image: url("/images/xian-city-wall-hero.webp");
+    background-size: cover;
+    background-position: center 48%;
+  }
+
+  .cw-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(25, 19, 16, 0.88) 0%,
+      rgba(34, 25, 21, 0.69) 48%,
+      rgba(34, 25, 21, 0.28) 100%
+    );
+  }
+
+  .cw-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 55px;
+    padding-bottom: 65px;
+  }
+
+  .cw-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 65px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+  }
+
+  .cw-breadcrumbs a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .cw-breadcrumbs a:hover {
+    color: #e8bd7c;
+  }
+
+  .cw-breadcrumbs span[aria-current="page"] {
+    color: #e8bd7c;
+  }
+
+  .cw-hero-content {
+    max-width: 790px;
+  }
+
+  .cw-hero h1 {
+    max-width: 850px;
+    margin: 22px 0 25px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 6.2vw, 82px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+  }
+
+  .cw-hero h1 em {
+    display: block;
+    color: #e8c18a;
+    font-weight: 400;
+  }
+
+  .cw-hero-description {
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .cw-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+  }
+
+  .cw-button {
+    min-height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 27px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .cw-button-primary {
+    color: #fff;
+    background: #bd9257;
+    border: 1px solid #bd9257;
+  }
+
+  .cw-button-primary:hover {
+    background: #a77940;
+    border-color: #a77940;
+    transform: translateY(-2px);
+  }
+
+  .cw-button-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .cw-button-outline:hover {
+    color: #2b211b;
+    background: #fff;
+  }
+
+  .cw-button-dark {
+    color: #fff;
+    background: #8c3a2d;
+    border: 1px solid #8c3a2d;
+  }
+
+  .cw-button-dark:hover {
+    background: #6f2b22;
+    border-color: #6f2b22;
+  }
+
+  .cw-hero-note {
+    position: absolute;
+    right: 0;
+    bottom: 70px;
+    width: 145px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(232, 193, 138, 0.6);
+    color: #e8c18a;
+    text-align: center;
+  }
+
+  .cw-hero-note span {
+    font-family: Georgia, serif;
+    font-size: 38px;
+  }
+
+  .cw-hero-note small {
+    margin-top: 7px;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
+  /* Introduction */
+  .cw-intro {
+    background: #f8f5ef;
+  }
+
+  .cw-intro-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 90px;
+    align-items: start;
+  }
+
+  .cw-section-heading h2,
+  .cw-centered-heading h2,
+  .cw-highlights-content h2,
+  .cw-faq-heading h2 {
+    margin: 18px 0 0;
+    color: #302720;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4.2vw, 54px);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -1.2px;
+  }
+
+  .cw-section-heading h2 em,
+  .cw-centered-heading h2 em,
+  .cw-highlights-content h2 em,
+  .cw-faq-heading h2 em {
+    color: #a66e42;
+    font-weight: 400;
+  }
+
+  .cw-intro-copy p {
+    margin: 0 0 19px;
+    color: #6d655e;
+    font-size: 15px;
+    line-height: 1.95;
+  }
+
+  .cw-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #8c3a2d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .cw-text-link:hover {
+    color: #bd9257;
+  }
+
+  /* Experiences */
+  .cw-experiences {
+    background: #efe8dc;
+  }
+
+  .cw-centered-heading {
+    max-width: 720px;
+    margin: 0 auto 52px;
+    text-align: center;
+  }
+
+  .cw-centered-heading h2 {
+    margin-top: 15px;
+  }
+
+  .cw-centered-heading > p {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: #71685f;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .cw-experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .cw-experience-card {
+    min-width: 0;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(64, 45, 29, 0.06);
+  }
+
+  .cw-card-image {
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+    background: #d7c8b5;
+  }
+
+  .cw-card-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .cw-experience-card:hover .cw-card-image img {
+    transform: scale(1.05);
+  }
+
+  .cw-card-number {
+    position: absolute;
+    left: 18px;
+    bottom: 0;
+    padding: 12px 15px;
+    color: #fff;
+    background: #8c3a2d;
+    font-family: Georgia, serif;
+    font-size: 20px;
+  }
+
+  .cw-card-content {
+    padding: 28px 25px 30px;
+  }
+
+  .cw-card-content h3 {
+    margin: 0 0 13px;
+    color: #332920;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .cw-card-content p {
+    min-height: 145px;
+    margin: 0 0 22px;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* Highlights */
+  .cw-highlights {
+    background: #fbf9f5;
+  }
+
+  .cw-highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .cw-highlights-image {
+    height: 610px;
+    position: relative;
+    background: #d7c8b5;
+    overflow: hidden;
+  }
+
+  .cw-highlights-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .cw-image-caption {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px;
+    color: #fff;
+    background: rgba(39, 29, 23, 0.82);
+  }
+
+  .cw-image-caption span {
+    color: #e8c18a;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .cw-image-caption strong {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+  }
+
+  .cw-highlights-content h2 {
+    margin-bottom: 35px;
+  }
+
+  .cw-highlight-list {
+    margin-bottom: 32px;
+  }
+
+  .cw-highlight-item {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 17px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e6ddd1;
+  }
+
+  .cw-highlight-number {
+    color: #b88954;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+
+  .cw-highlight-item h3 {
+    margin: 0 0 8px;
+    color: #382e26;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+  }
+
+  .cw-highlight-item p {
+    margin: 0;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  /* Planning */
+  .cw-planning {
+    background: #efe8dc;
+  }
+
+  .cw-planning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .cw-planning-card {
+    padding: 32px 28px;
+    background: #fbf9f5;
+    border-top: 3px solid #bd9257;
+  }
+
+  .cw-planning-icon {
+    color: #b88954;
+    font-family: Georgia, serif;
+    font-size: 28px;
+  }
+
+  .cw-planning-card h3 {
+    margin: 20px 0 12px;
+    color: #352b23;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .cw-planning-card p {
+    margin: 0;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .cw-planning-link {
+    margin-top: 35px;
+    text-align: center;
+  }
+
+  .cw-planning-link p {
+    margin: 0 0 12px;
+    color: #71685f;
+    font-size: 14px;
+  }
+
+  .cw-planning-link .cw-related-intro {
+    margin-top: 22px;
+  }
+
+  /* FAQ */
+  .cw-faq {
+    background: #fbf9f5;
+  }
+
+  .cw-faq-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 85px;
+    align-items: start;
+  }
+
+  .cw-faq-heading > p {
+    margin: 20px 0 24px;
+    color: #71685f;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .cw-faq-item {
+    border-bottom: 1px solid #e5ddd2;
+  }
+
+  .cw-faq-item:first-child {
+    border-top: 1px solid #e5ddd2;
+  }
+
+  .cw-faq-item summary {
+    min-height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #382e26;
+    cursor: pointer;
+    list-style: none;
+    font-family: Georgia, serif;
+    font-size: 17px;
+  }
+
+  .cw-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cw-faq-toggle {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c3a2d;
+    border: 1px solid #d8c6b2;
+    border-radius: 50%;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .cw-faq-item[open] .cw-faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  .cw-faq-item > p {
+    margin: -2px 45px 22px 0;
+    color: #71685f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* Final CTA */
+  .cw-final-cta {
+    min-height: 430px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 85px 0;
+    color: #fff;
+    text-align: center;
+    background-image: url("/images/xian-city-wall-night.webp");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .cw-final-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(38, 25, 19, 0.84);
+  }
+
+  .cw-final-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+  }
+
+  .cw-final-content h2 {
+    margin: 18px 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .cw-final-content h2 em {
+    display: block;
+    color: #e8c18a;
+    font-weight: 400;
+  }
+
+  .cw-final-content p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.83);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .cw-section {
+      padding: 80px 0;
+    }
+
+    .cw-hero {
+      min-height: 650px;
+    }
+
+    .cw-hero-note {
+      display: none;
+    }
+
+    .cw-intro-grid,
+    .cw-highlights-grid,
+    .cw-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+
+    .cw-experience-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cw-experience-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .cw-experience-card:last-child .cw-card-content p {
+      min-height: auto;
+    }
+
+    .cw-highlights-image {
+      height: 450px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 620px) {
+    .cw-container {
+      width: min(100% - 36px, 1120px);
+    }
+
+    .cw-section {
+      padding: 65px 0;
+    }
+
+    .cw-hero {
+      min-height: 680px;
+    }
+
+    .cw-hero-inner {
+      padding-top: 35px;
+      padding-bottom: 50px;
+    }
+
+    .cw-breadcrumbs {
+      margin-bottom: 55px;
+      gap: 9px;
+      font-size: 11px;
+    }
+
+    .cw-hero h1 {
+      margin-top: 18px;
+      font-size: clamp(43px, 12vw, 62px);
+      letter-spacing: -1.5px;
+    }
+
+    .cw-hero-description {
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .cw-hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 11px;
+      margin-top: 28px;
+    }
+
+    .cw-button {
+      min-height: 54px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+
+    .cw-section-heading h2,
+    .cw-centered-heading h2,
+    .cw-highlights-content h2,
+    .cw-faq-heading h2 {
+      font-size: 38px;
+    }
+
+    .cw-experience-grid,
+    .cw-planning-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cw-experience-card:last-child {
+      grid-column: auto;
+    }
+
+    .cw-card-image {
+      height: 235px;
+    }
+
+    .cw-card-content p {
+      min-height: auto;
+    }
+
+    .cw-highlights-image {
+      height: 360px;
+    }
+
+    .cw-faq-item summary {
+      min-height: 64px;
+      font-size: 15px;
+    }
+
+    .cw-faq-item > p {
+      margin-right: 10px;
+    }
+
+    .cw-final-cta {
+      min-height: 390px;
+      padding: 70px 0;
+    }
+
+    .cw-final-content h2 {
+      font-size: 39px;
+    }
+  }
+</style>

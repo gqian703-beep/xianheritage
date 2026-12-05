@@ -1,0 +1,1572 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageTitle =
+  "Xi'an Food Tours | Muslim Quarter & Local Street Food";
+
+const pageDescription =
+  "Discover Xi'an's famous local food on a guided food tour. Explore the Muslim Quarter, taste traditional street food, and experience local culinary culture.";
+
+const foodHighlights = [
+  {
+    number: "01",
+    title: "Roujiamo",
+    subtitle: "The Famous Chinese Burger",
+    description:
+      "Discover roujiamo, a much-loved Xi'an specialty made with freshly baked flatbread and a savory meat filling. Its crisp exterior and rich flavor make it one of the city's best-known street foods."
+  },
+  {
+    number: "02",
+    title: "Biangbiang Noodles",
+    subtitle: "A Signature Shaanxi Dish",
+    description:
+      "These broad, hand-pulled noodles are known for their generous size and chewy texture. They are often served with chili oil, vegetables and seasonings that give the dish its distinctive regional character."
+  },
+  {
+    number: "03",
+    title: "Yangrou Paomo",
+    subtitle: "Traditional Lamb Soup",
+    description:
+      "Yangrou paomo is a traditional Xi'an dish featuring pieces of flatbread served in a rich lamb-based soup. It offers a different way to experience the city's long-established food culture."
+  },
+  {
+    number: "04",
+    title: "Persimmon Cakes",
+    subtitle: "A Local Sweet Treat",
+    description:
+      "Persimmon cakes are a traditional local snack made with persimmon-based dough and various fillings. They provide a sweet contrast to the savory noodles and meat dishes found around the city."
+  }
+];
+
+const tourExperiences = [
+  {
+    number: "01",
+    title: "Explore the Muslim Quarter",
+    description:
+      "Walk through one of Xi'an's best-known food areas, where busy streets, traditional shops and local snack stalls create a lively introduction to the city's culinary culture."
+  },
+  {
+    number: "02",
+    title: "Discover Local Street Food",
+    description:
+      "Learn about familiar regional dishes and lesser-known snacks while exploring the food traditions that have developed in Xi'an and the wider Shaanxi region."
+  },
+  {
+    number: "03",
+    title: "Understand the Food Culture",
+    description:
+      "Go beyond tasting individual dishes. Discover how local ingredients, cooking methods and cultural influences have shaped the food people enjoy in Xi'an."
+  }
+];
+
+const planningSteps = [
+  {
+    number: "01",
+    title: "Tell Us Your Preferences",
+    description:
+      "Share your travel date, group size, food interests and any dietary requirements or ingredients you prefer to avoid."
+  },
+  {
+    number: "02",
+    title: "Discuss Your Food Tour",
+    description:
+      "Discuss the areas you would like to explore, the types of local food you want to try and whether you would like guiding assistance."
+  },
+  {
+    number: "03",
+    title: "Review the Arrangements",
+    description:
+      "Review the proposed route, service arrangements and costs before deciding whether to proceed with your food tour."
+  }
+];
+
+const faqs = [
+  {
+    question: "What food is Xi'an famous for?",
+    answer:
+      "Xi'an is known for its rich Shaanxi food culture. Popular dishes and snacks include roujiamo, biangbiang noodles, yangrou paomo, liangpi cold noodles and persimmon cakes. The city also has a distinctive Muslim food tradition, particularly around the Muslim Quarter."
+  },
+  {
+    question: "Is the Muslim Quarter worth visiting for food?",
+    answer:
+      "Yes. The Muslim Quarter is one of Xi'an's best-known areas for exploring local food. Its streets feature traditional restaurants, snack shops and food stalls. It is a lively place to discover regional dishes and observe the city's food culture, especially for first-time visitors."
+  },
+  {
+    question: "Can I arrange a private food tour in Xi'an?",
+    answer:
+      "You can enquire about a private Xi'an food tour based on your travel date, group size and interests. If you prefer a slower walk, want to focus on particular dishes or need help with local food choices, include these details in your enquiry."
+  },
+  {
+    question: "Is Xi'an food suitable for vegetarians?",
+    answer:
+      "Some Xi'an dishes are vegetarian or can be prepared without meat, but many traditional specialties contain meat, meat-based broth or animal-derived ingredients. If you are vegetarian, explain your requirements before the tour so suitable food options can be discussed."
+  },
+  {
+    question: "Can Muslim visitors find suitable food in Xi'an?",
+    answer:
+      "Xi'an has a long-established Muslim food tradition, and the Muslim Quarter is a well-known area for Muslim-style local cuisine. However, individual restaurants and stalls may differ in their ingredients and preparation. Visitors with specific halal requirements should confirm directly with the restaurant or guide before ordering."
+  },
+  {
+    question: "How long should I spend on a Xi'an food tour?",
+    answer:
+      "A food walk of around two to three hours can provide time to explore a local food area and sample several dishes without rushing. The ideal duration depends on your appetite, walking pace, number of stops and whether you want to include additional sightseeing."
+  },
+  {
+    question: "Can I combine a food tour with other Xi'an attractions?",
+    answer:
+      "Yes. Depending on your available time and preferred pace, a food experience may be combined with nearby sightseeing or included in a wider Xi'an itinerary. It is best to discuss the locations and timing in advance so the route remains practical."
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+
+  <!-- HERO -->
+  <section class="food-hero">
+    <div class="food-hero-overlay"></div>
+
+    <div class="food-container food-hero-inner">
+      <div class="food-hero-content">
+
+        <nav class="food-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/tours/">Tours</a>
+          <span>/</span>
+          <span aria-current="page">Food Tours</span>
+        </nav>
+
+        <span class="food-eyebrow">
+          DISCOVER THE FLAVOURS OF XI'AN
+        </span>
+
+        <h1>
+          Xi'an Food Tours
+          <span>Muslim Quarter & Local Street Food</span>
+        </h1>
+
+        <p class="food-hero-description">
+          Discover the flavours behind one of China's most distinctive
+          regional food cultures. Explore the Muslim Quarter, learn about
+          traditional Shaanxi dishes and experience Xi'an through its
+          local street food.
+        </p>
+
+        <div class="food-hero-actions">
+          <a class="food-button food-button-gold" href="/plan-your-trip/">
+            Enquire About a Food Tour
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a class="food-button food-button-outline" href="#food-highlights">
+            Discover Local Food
+          </a>
+        </div>
+
+        <div class="food-hero-note">
+          LOCAL FOOD CULTURE
+          <span></span>
+          MUSLIM QUARTER
+          <span></span>
+          FLEXIBLE TOUR PLANNING
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="food-intro food-section">
+    <div class="food-container food-intro-grid">
+
+      <div class="food-intro-heading">
+        <span class="food-eyebrow">A TASTE OF LOCAL LIFE</span>
+
+        <h2>
+          Discover Xi'an
+          <em>One Bite at a Time</em>
+        </h2>
+      </div>
+
+      <div class="food-intro-copy">
+        <p>
+          Xi'an is not only known for the Terracotta Army and its ancient
+          city walls. It is also a destination with a distinctive culinary
+          identity shaped by centuries of history, regional ingredients
+          and cultural exchange.
+        </p>
+
+        <p>
+          From hand-pulled noodles and roujiamo to traditional lamb soup
+          and local snacks, the city's food reflects the everyday life
+          and traditions of Shaanxi. Exploring its markets, restaurants
+          and food streets offers another way to understand Xi'an.
+        </p>
+
+        <p>
+          A guided food experience can help you discover local specialties,
+          understand what you are tasting and explore food areas with a
+          clearer idea of what to try.
+        </p>
+
+        <a class="food-text-link" href="/travel-guide/">
+         <br />
+        <p style="margin-top: 15px; color: #746e67; font-size: 15px;">
+          Looking for a full day of exploration?
+        </p>
+        <a class="food-text-link" href="/xian-itinerary/" style="margin-top: 5px;">
+          Check our Xi'an Itinerary Ideas <span aria-hidden="true">→</span>
+        </a>
+          Explore the Xi'an Travel Guide
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOD HIGHLIGHTS -->
+  <section class="food-highlights food-section" id="food-highlights">
+    <div class="food-container">
+
+      <div class="food-section-heading">
+        <span class="food-eyebrow">WHAT TO TASTE</span>
+
+        <h2>Four Xi'an Foods Worth Discovering</h2>
+
+        <p>
+          Start with some of the dishes that define the local food scene.
+          Each offers a different taste of Shaanxi's culinary traditions.
+        </p>
+      </div>
+
+      <div class="food-highlights-grid">
+        {foodHighlights.map((item) => (
+          <article class="food-highlight-card">
+            <span class="food-card-number">{item.number}</span>
+
+            <div class="food-card-content">
+              <span class="food-card-subtitle">{item.subtitle}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MUSLIM QUARTER FEATURE -->
+  <section class="food-quarter food-section">
+    <div class="food-container food-quarter-grid">
+
+      <div class="food-quarter-image">
+        <img
+          src="/images/xian-food-culture.webp"
+          alt="Traditional roujiamo, a popular local street food in Xi'an"
+          loading="lazy"
+        />
+
+        <div class="food-image-caption">
+          <span>A LOCAL FOOD TRADITION</span>
+          <strong>More Than Just a Meal</strong>
+        </div>
+      </div>
+
+      <div class="food-quarter-content">
+        <span class="food-eyebrow">A MUST-VISIT FOOD AREA</span>
+
+        <h2>
+          Explore the
+          <em>Muslim Quarter</em>
+          of Xi'an
+        </h2>
+
+        <p>
+          The Muslim Quarter is one of the city's most recognizable
+          food destinations. Located near the historic Drum Tower,
+          this lively area is known for its traditional food shops,
+          snack stalls and distinctive local atmosphere.
+        </p>
+
+        <p>
+          Walking through its streets gives visitors the opportunity
+          to discover Muslim-style Shaanxi cuisine, observe traditional
+          food preparation and try some of the dishes associated with
+          Xi'an's culinary heritage.
+        </p>
+
+        <p>
+          The experience is about more than choosing what to eat.
+          It also offers a glimpse into the communities, traditions
+          and everyday food culture that contribute to the character
+          of the city.
+        </p>
+
+        <a class="food-text-link" href="/plan-your-trip/">
+          Discuss a Muslim Quarter Food Tour
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOD TOUR EXPERIENCE -->
+  <section class="food-experience food-section">
+    <div class="food-container">
+
+      <div class="food-section-heading">
+        <span class="food-eyebrow">THE EXPERIENCE</span>
+
+        <h2>What Can You Experience on a Xi'an Food Tour?</h2>
+
+        <p>
+          A food tour can combine local tasting, neighborhood exploration
+          and cultural discovery in one experience.
+        </p>
+      </div>
+
+      <div class="food-experience-grid">
+        {tourExperiences.map((item) => (
+          <article class="food-experience-card">
+            <span class="food-experience-number">{item.number}</span>
+
+            <h3>{item.title}</h3>
+
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOD CULTURE -->
+  <section class="food-culture food-section">
+    <div class="food-container food-culture-grid">
+
+      <div class="food-culture-content">
+        <span class="food-eyebrow">BEYOND THE FOOD STALLS</span>
+
+        <h2>
+          Understand the
+          <em>Food Culture of Shaanxi</em>
+        </h2>
+
+        <p>
+          Xi'an's food traditions are closely connected to the history
+          and geography of the Guanzhong region. Wheat-based foods,
+          noodles, flatbreads and hearty soups are important parts
+          of local everyday cooking.
+        </p>
+
+        <p>
+          The city's position along historic trade routes also contributed
+          to a food culture influenced by different communities and
+          culinary traditions. This is particularly visible in the
+          Muslim food heritage found around the Muslim Quarter.
+        </p>
+
+        <p>
+          Understanding these influences makes a food walk more meaningful.
+          Instead of simply sampling popular snacks, visitors can learn
+          why certain dishes became part of Xi'an's identity.
+        </p>
+
+        <a class="food-text-link" href="/travel-guide/">
+          Discover More About Xi'an
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="food-culture-panel">
+        <div class="food-culture-panel-inner">
+          <span class="food-culture-mark">XI'AN</span>
+          <h3>A City with a Rich Culinary Heritage</h3>
+          <p>
+            Regional ingredients, traditional recipes and cultural
+            influences come together in the everyday food of Xi'an.
+          </p>
+
+          <div class="food-culture-divider"></div>
+
+          <span class="food-culture-small">
+            TASTE · CULTURE · HISTORY
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRIVATE FOOD TOUR -->
+  <section class="food-private food-section">
+    <div class="food-container">
+
+      <div class="food-private-heading">
+        <span class="food-eyebrow">A MORE PERSONAL FOOD EXPERIENCE</span>
+
+        <h2>Plan a Private Xi'an Food Tour Around Your Interests</h2>
+
+        <p>
+          Different travelers have different tastes. Discuss the kind
+          of food experience you prefer and plan a visit around your
+          schedule and priorities.
+        </p>
+      </div>
+
+      <div class="food-private-grid">
+
+        <article class="food-private-card">
+          <span class="food-private-icon">01</span>
+          <h3>Food Preferences</h3>
+          <p>
+            Tell us which local dishes you are interested in trying
+            and whether you have particular dietary requirements.
+          </p>
+        </article>
+
+        <article class="food-private-card">
+          <span class="food-private-icon">02</span>
+          <h3>Flexible Walking Pace</h3>
+          <p>
+            Discuss how much time you want to spend exploring food
+            streets, visiting shops and sampling local specialties.
+          </p>
+        </article>
+
+        <article class="food-private-card">
+          <span class="food-private-icon">03</span>
+          <h3>Local Guiding Support</h3>
+          <p>
+            Enquire about local guiding assistance to help you
+            understand the dishes, food traditions and neighborhood.
+          </p>
+        </article>
+
+        <article class="food-private-card">
+          <span class="food-private-icon">04</span>
+          <h3>Combined Sightseeing</h3>
+          <p>
+            If time allows, discuss combining your food experience
+            with nearby historic attractions or other parts of Xi'an.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="food-private-note">
+        <div>
+          <span class="food-eyebrow">YOUR FOOD EXPERIENCE</span>
+          <h3>Have Specific Food Interests?</h3>
+          <p>
+            Let us know what you would like to taste, where you would
+            like to explore and how much time you have available.
+          </p>
+        </div>
+
+        <a class="food-button food-button-dark" href="/plan-your-trip/">
+          Discuss Your Food Tour
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PLANNING -->
+  <section class="food-planning food-section">
+    <div class="food-container">
+
+      <div class="food-section-heading">
+        <span class="food-eyebrow">HOW TO PLAN YOUR VISIT</span>
+
+        <h2>Arrange Your Xi'an Food Tour in Three Steps</h2>
+
+        <p>
+          Start with your travel details and food preferences.
+          The proposed arrangements can then be discussed before
+          you make a decision.
+        </p>
+      </div>
+
+      <div class="food-planning-grid">
+        {planningSteps.map((step) => (
+          <article class="food-planning-card">
+            <span class="food-planning-number">{step.number}</span>
+
+            <h3>{step.title}</h3>
+
+            <p>{step.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="food-planning-cta">
+        <div>
+          <span class="food-eyebrow">START YOUR ENQUIRY</span>
+
+          <h3>Ready to Explore Xi'an Through Its Food?</h3>
+
+          <p>
+            Share your travel date, group size and food interests.
+            We can discuss a suitable food tour arrangement.
+          </p>
+        </div>
+
+        <a class="food-button food-button-gold" href="/plan-your-trip/">
+          Plan Your Food Tour
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="food-faq food-section">
+    <div class="food-container food-faq-grid">
+
+      <div class="food-faq-intro">
+        <span class="food-eyebrow">GOOD TO KNOW</span>
+
+        <h2>Xi'an Food Tour FAQs</h2>
+
+        <p>
+          Find practical answers to common questions about local dishes,
+          the Muslim Quarter and arranging a food experience in Xi'an.
+        </p>
+
+        <a class="food-text-link" href="/xian-travel-tips/">
+          Read More Xi'an Travel Tips
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="food-faq-list">
+        {faqs.map((faq, index) => (
+          <details class="food-faq-item" open={index === 0}>
+            <summary>
+              <span>{faq.question}</span>
+              <span class="food-faq-icon" aria-hidden="true">+</span>
+            </summary>
+
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="food-final-cta">
+    <div class="food-container food-final-content">
+
+      <span class="food-eyebrow">
+        TASTE THE LOCAL SIDE OF XI'AN
+      </span>
+
+      <h2>
+        Make Local Food Part of Your Xi'an Journey
+      </h2>
+
+      <p>
+        From the lively streets of the Muslim Quarter to traditional
+        Shaanxi specialties, discover another side of Xi'an through
+        its food culture. Tell us what you would like to experience.
+      </p>
+
+      <div class="food-final-actions">
+        <a class="food-button food-button-gold" href="/plan-your-trip/">
+          Enquire About Your Food Tour
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a class="food-button food-button-outline" href="/tours/">
+          Explore All Xi'an Tours
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .food-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .food-section {
+    padding: 100px 0;
+  }
+
+  .food-eyebrow {
+    display: inline-block;
+    color: #a8793f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+
+  .food-hero {
+    position: relative;
+    display: flex;
+    min-height: 650px;
+    align-items: center;
+    overflow: hidden;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(31, 23, 18, 0.88),
+        rgba(31, 23, 18, 0.56),
+        rgba(31, 23, 18, 0.22)
+      ),
+      url("/images/xian-food-tour.webp") center 52% / cover no-repeat;
+    color: #fff;
+  }
+
+  .food-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      rgba(28, 20, 15, 0.36),
+      transparent 55%
+    );
+  }
+
+  .food-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 60px;
+    padding-bottom: 75px;
+  }
+
+  .food-hero-content {
+    max-width: 850px;
+  }
+
+  .food-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 12px;
+  }
+
+  .food-breadcrumb a {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+  }
+
+  .food-breadcrumb a:hover {
+    color: #e5c28e;
+  }
+
+  .food-hero .food-eyebrow {
+    color: #e5c28e;
+  }
+
+  .food-hero h1 {
+    margin: 18px 0 22px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(46px, 6.2vw, 76px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .food-hero h1 span {
+    display: block;
+    margin-top: 10px;
+    color: #e5c28e;
+    font-size: 0.65em;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  .food-hero-description {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .food-hero-actions,
+  .food-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .food-button {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .food-button-gold {
+    background: #bd9257;
+    color: #fff;
+  }
+
+  .food-button-gold:hover {
+    transform: translateY(-2px);
+    background: #a8793f;
+    color: #fff;
+  }
+
+  .food-button-outline {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    color: #fff;
+  }
+
+  .food-button-outline:hover {
+    border-color: #e5c28e;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  .food-button-dark {
+    flex-shrink: 0;
+    background: #3b2a21;
+    color: #fff;
+  }
+
+  .food-button-dark:hover {
+    transform: translateY(-2px);
+    background: #654532;
+    color: #fff;
+  }
+
+  .food-hero-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 42px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .food-hero-note span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #d6ad76;
+  }
+
+  /* INTRO */
+
+  .food-intro {
+    background: #fbf9f5;
+  }
+
+  .food-intro-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 90px;
+    align-items: start;
+  }
+
+  .food-intro-heading h2,
+  .food-section-heading h2,
+  .food-quarter-content h2,
+  .food-culture-content h2,
+  .food-private-heading h2,
+  .food-faq-intro h2 {
+    margin: 14px 0 0;
+    color: #382c24;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .food-intro-heading h2 em,
+  .food-quarter-content h2 em,
+  .food-culture-content h2 em {
+    display: block;
+    color: #a8793f;
+    font-style: italic;
+  }
+
+  .food-intro-copy p {
+    margin: 0 0 18px;
+    color: #68635d;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .food-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    color: #8c3a2d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .food-text-link:hover {
+    color: #bd9257;
+  }
+
+  /* SECTION HEADINGS */
+
+  .food-section-heading {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .food-section-heading h2 {
+    margin-top: 12px;
+  }
+
+  .food-section-heading > p {
+    max-width: 650px;
+    margin: 16px auto 0;
+    color: #77716a;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  /* FOOD HIGHLIGHTS */
+
+  .food-highlights {
+    background: #fff;
+  }
+
+  .food-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .food-highlight-card {
+    display: flex;
+    gap: 24px;
+    min-height: 220px;
+    padding: 32px;
+    border: 1px solid #ece6dc;
+    background: #fbf9f5;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .food-highlight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(55, 40, 28, 0.06);
+  }
+
+  .food-card-number {
+    flex-shrink: 0;
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+  }
+
+  .food-card-subtitle {
+    display: block;
+    margin-bottom: 8px;
+    color: #a8793f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .food-highlight-card h3 {
+    margin: 0 0 12px;
+    color: #3c3028;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .food-highlight-card p {
+    margin: 0;
+    color: #746e67;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  /* MUSLIM QUARTER */
+
+  .food-quarter {
+    background: #f5f0e7;
+  }
+
+  .food-quarter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .food-quarter-image {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+    background: #e9e1d5;
+  }
+
+  .food-quarter-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .food-quarter-image::after {
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(transparent, rgba(30, 20, 14, 0.72));
+    content: "";
+  }
+
+  .food-image-caption {
+    position: absolute;
+    z-index: 1;
+    right: 28px;
+    bottom: 28px;
+    left: 28px;
+    color: #fff;
+  }
+
+  .food-image-caption span {
+    display: block;
+    margin-bottom: 10px;
+    color: #e5c28e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .food-image-caption strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 500;
+  }
+
+  .food-quarter-content h2 {
+    margin-bottom: 22px;
+  }
+
+  .food-quarter-content > p,
+  .food-culture-content > p {
+    margin: 0 0 17px;
+    color: #716b64;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  /* EXPERIENCE */
+
+  .food-experience {
+    background: #fff;
+  }
+
+  .food-experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .food-experience-card {
+    min-height: 280px;
+    padding: 32px;
+    border-top: 3px solid #bd9257;
+    background: #fbf9f5;
+  }
+
+  .food-experience-number {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: #bd9257;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+  }
+
+  .food-experience-card h3 {
+    margin: 0 0 15px;
+    color: #3c3028;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  .food-experience-card p {
+    margin: 0;
+    color: #746e67;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  /* FOOD CULTURE */
+
+  .food-culture {
+    background: #f8f4ec;
+  }
+
+  .food-culture-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 75px;
+    align-items: center;
+  }
+
+  .food-culture-content h2 {
+    margin-bottom: 22px;
+  }
+
+  .food-culture-panel {
+    display: flex;
+    min-height: 390px;
+    align-items: center;
+    justify-content: center;
+    padding: 38px;
+    background:
+      linear-gradient(rgba(53, 37, 26, 0.93), rgba(53, 37, 26, 0.93)),
+      url("/images/xian-bell-drum-tower.webp") center / cover no-repeat;
+  }
+
+  .food-culture-panel-inner {
+    width: 100%;
+    padding: 38px;
+    border: 1px solid rgba(229, 194, 142, 0.45);
+    text-align: center;
+  }
+
+  .food-culture-mark {
+    color: #e5c28e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+  }
+
+  .food-culture-panel h3 {
+    margin: 25px 0 16px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 31px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .food-culture-panel p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .food-culture-divider {
+    width: 48px;
+    height: 1px;
+    margin: 28px auto;
+    background: #bd9257;
+  }
+
+  .food-culture-small {
+    color: #e5c28e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  /* PRIVATE TOUR */
+
+  .food-private {
+    background: #fff;
+  }
+
+  .food-private-heading {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
+  }
+
+  .food-private-heading h2 {
+    margin-bottom: 17px;
+  }
+
+  .food-private-heading > p {
+    margin: 0;
+    color: #746e67;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .food-private-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .food-private-card {
+    padding: 28px 24px;
+    border: 1px solid #ece6dc;
+    background: #fbf9f5;
+  }
+
+  .food-private-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    border: 1px solid #d7bd98;
+    border-radius: 50%;
+    color: #a8793f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+  }
+
+  .food-private-card h3 {
+    margin: 0 0 12px;
+    color: #3c3028;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .food-private-card p {
+    margin: 0;
+    color: #746e67;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .food-private-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 30px;
+    padding: 34px;
+    background: #f5f0e7;
+  }
+
+  .food-private-note h3 {
+    margin: 8px 0;
+    color: #3b2e25;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 500;
+  }
+
+  .food-private-note p {
+    margin: 0;
+    color: #71685e;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* PLANNING */
+
+  .food-planning {
+    background: #f8f4ec;
+  }
+
+  .food-planning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .food-planning-card {
+    padding: 30px;
+    background: #fff;
+  }
+
+  .food-planning-number {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    border: 1px solid #d7bd98;
+    border-radius: 50%;
+    color: #a8793f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+  }
+
+  .food-planning-card h3 {
+    margin: 0 0 12px;
+    color: #3c3028;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .food-planning-card p {
+    margin: 0;
+    color: #746e67;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .food-planning-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 34px;
+    padding: 38px;
+    background: #3b2a21;
+    color: #fff;
+  }
+
+  .food-planning-cta .food-eyebrow {
+    color: #e5c28e;
+  }
+
+  .food-planning-cta h3 {
+    margin: 9px 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 500;
+  }
+
+  .food-planning-cta p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .food-planning-cta .food-button {
+    flex-shrink: 0;
+  }
+
+  /* FAQ */
+
+  .food-faq {
+    background: #fff;
+  }
+
+  .food-faq-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .food-faq-intro h2 {
+    margin-bottom: 18px;
+  }
+
+  .food-faq-intro > p {
+    color: #746e67;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .food-faq-list {
+    border-top: 1px solid #e8e1d7;
+  }
+
+  .food-faq-item {
+    border-bottom: 1px solid #e8e1d7;
+  }
+
+  .food-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    color: #3e3229;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .food-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .food-faq-icon {
+    flex-shrink: 0;
+    color: #a8793f;
+    font-size: 23px;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+
+  .food-faq-item[open] .food-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .food-faq-item > p {
+    margin: -4px 35px 22px 0;
+    color: #746e67;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  /* FINAL CTA */
+
+  .food-final-cta {
+    padding: 90px 0;
+    background:
+      linear-gradient(
+        rgba(42, 27, 20, 0.91),
+        rgba(42, 27, 20, 0.93)
+      ),
+      url("/images/xian-food-tour.webp") center 55% / cover no-repeat;
+    color: #fff;
+    text-align: center;
+  }
+
+  .food-final-content {
+    max-width: 850px;
+  }
+
+  .food-final-cta .food-eyebrow {
+    color: #e5c28e;
+  }
+
+  .food-final-cta h2 {
+    margin: 16px 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 4.5vw, 52px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .food-final-cta p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .food-final-actions {
+    justify-content: center;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1000px) {
+    .food-section {
+      padding: 78px 0;
+    }
+
+    .food-intro-grid,
+    .food-quarter-grid,
+    .food-culture-grid {
+      gap: 42px;
+    }
+
+    .food-private-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .food-quarter-image {
+      min-height: 430px;
+    }
+
+    .food-faq-grid {
+      gap: 45px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .food-intro-grid,
+    .food-quarter-grid,
+    .food-culture-grid,
+    .food-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .food-experience-grid,
+    .food-planning-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .food-experience-card {
+      min-height: auto;
+    }
+
+    .food-culture-panel {
+      min-height: 340px;
+    }
+
+    .food-faq-grid {
+      gap: 30px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .food-container {
+      width: min(100% - 36px, 1180px);
+    }
+
+    .food-section {
+      padding: 62px 0;
+    }
+
+    .food-hero {
+      min-height: 620px;
+      background-position: 58% center;
+    }
+
+    .food-hero-inner {
+      padding-top: 45px;
+      padding-bottom: 55px;
+    }
+
+    .food-breadcrumb {
+      margin-bottom: 35px;
+      gap: 7px;
+      font-size: 10px;
+    }
+
+    .food-hero h1 {
+      font-size: clamp(42px, 11vw, 58px);
+    }
+
+    .food-hero h1 span {
+      font-size: 0.62em;
+      line-height: 1.25;
+    }
+
+    .food-hero-description {
+      font-size: 15px;
+    }
+
+    .food-hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .food-button {
+      width: 100%;
+    }
+
+    .food-hero-note {
+      gap: 9px;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .food-intro-heading h2,
+    .food-section-heading h2,
+    .food-quarter-content h2,
+    .food-culture-content h2,
+    .food-private-heading h2,
+    .food-faq-intro h2 {
+      font-size: 35px;
+    }
+
+    .food-highlights-grid,
+    .food-private-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .food-highlight-card {
+      min-height: auto;
+      gap: 18px;
+      padding: 25px;
+    }
+
+    .food-highlight-card h3 {
+      font-size: 23px;
+    }
+
+    .food-quarter-image {
+      min-height: 340px;
+    }
+
+    .food-image-caption {
+      right: 20px;
+      bottom: 22px;
+      left: 20px;
+    }
+
+    .food-image-caption strong {
+      font-size: 23px;
+    }
+
+    .food-experience-card,
+    .food-planning-card {
+      padding: 26px;
+    }
+
+    .food-culture-panel {
+      min-height: 320px;
+      padding: 20px;
+    }
+
+    .food-culture-panel-inner {
+      padding: 25px 20px;
+    }
+
+    .food-culture-panel h3 {
+      font-size: 27px;
+    }
+
+    .food-private-note,
+    .food-planning-cta {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 26px;
+    }
+
+    .food-private-note .food-button,
+    .food-planning-cta .food-button {
+      width: 100%;
+    }
+
+    .food-faq-item summary {
+      font-size: 14px;
+    }
+
+    .food-final-cta {
+      padding: 70px 0;
+    }
+
+    .food-final-actions {
+      flex-direction: column;
+    }
+  }
+</style>

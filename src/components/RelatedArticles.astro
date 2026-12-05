@@ -1,0 +1,170 @@
+
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  relatedPillar: string;
+  currentSlug?: string;
+  title?: string;
+  limit?: number;
+}
+
+const {
+  relatedPillar,
+  currentSlug,
+  title = 'Related Articles',
+  limit = 3,
+} = Astro.props;
+
+const allArticles = await getCollection(
+  'articles',
+  ({ data }) =>
+    !data.draft && data.relatedPillar === relatedPillar
+);
+
+const relatedArticles = allArticles
+  .filter((article) => article.data.slug !== currentSlug)
+  .sort(
+    (a, b) =>
+      b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  )
+  .slice(0, limit);
+---
+
+{relatedArticles.length > 0 && (
+  <section class="related-articles" aria-labelledby="related-title">
+    <div class="related-heading">
+      <span class="related-eyebrow">KEEP EXPLORING</span>
+      <h2 id="related-title">{title}</h2>
+      <p>More practical guides to help you plan your Xi'an visit.</p>
+    </div>
+
+    <div class="related-grid">
+      {relatedArticles.map((article) => (
+        <a
+          class="related-card"
+          href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}
+        >
+          <span class="related-category">
+            {article.data.category}
+          </span>
+
+          <h3>{article.data.title}</h3>
+
+          <p>{article.data.description}</p>
+
+          <span class="related-link">
+            Read Article <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-articles {
+    margin-top: 64px;
+    padding: 42px;
+    background: var(--cream, #eee5d7);
+    border: 1px solid var(--line, #ded2c1);
+    border-radius: 8px;
+  }
+
+  .related-heading {
+    margin-bottom: 28px;
+  }
+
+  .related-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--primary, #8c3a2d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .related-heading h2 {
+    margin: 0 0 10px;
+    color: var(--ink, #30251f);
+    font-family: var(--serif, Georgia, serif);
+    font-size: 30px;
+    line-height: 1.25;
+  }
+
+  .related-heading > p {
+    margin: 0;
+    color: var(--muted, #74685e);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    color: inherit;
+    text-decoration: none;
+    background: var(--white, #fffdf9);
+    border: 1px solid var(--line, #ded2c1);
+    border-radius: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .related-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(48, 37, 31, 0.08);
+  }
+
+  .related-category {
+    margin-bottom: 12px;
+    color: var(--primary, #8c3a2d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .related-card h3 {
+    margin: 0 0 12px;
+    color: var(--ink, #30251f);
+    font-family: var(--serif, Georgia, serif);
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .related-card > p {
+    flex: 1;
+    margin: 0 0 22px;
+    color: var(--muted, #74685e);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .related-link {
+    color: var(--primary, #8c3a2d);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .related-link span {
+    margin-left: 5px;
+  }
+
+  @media (max-width: 760px) {
+    .related-articles {
+      padding: 28px 20px;
+    }
+
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

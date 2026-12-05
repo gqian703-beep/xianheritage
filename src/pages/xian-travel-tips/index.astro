@@ -1,0 +1,1350 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle =
+  "Xi'an Travel Tips & FAQ | Essential Advice for Visitors";
+
+const pageDescription =
+  "Get practical Xi'an travel tips and answers to common questions about payments, internet access, transportation, safety, and planning your visit.";
+
+const quickTips = [
+  {
+    number: '01',
+    title: 'Prepare mobile payments',
+    description:
+      'Set up Alipay and link an international bank card before arriving. Keep some RMB cash as a backup.',
+  },
+  {
+    number: '02',
+    title: 'Plan your internet access',
+    description:
+      'Check whether your mobile plan or travel eSIM works in mainland China, and install essential apps before departure.',
+  },
+  {
+    number: '03',
+    title: 'Keep your passport accessible',
+    description:
+      'Carry your passport when travelling. Hotels, transport services and attraction ticket checks may require identity verification.',
+  },
+  {
+    number: '04',
+    title: 'Book major attractions ahead',
+    description:
+      'Check the latest reservation requirements for popular sites such as the Terracotta Army and Shaanxi History Museum.',
+  },
+];
+
+const faqGroups = [
+  {
+    title: 'Money & Payments',
+    items: [
+      {
+        question: 'Can foreign tourists use Alipay in China?',
+        answer:
+          'Yes. International visitors can generally register for Alipay and link an eligible overseas Visa, Mastercard or other supported bank card. You may need to complete identity verification using your passport. Card compatibility and payment limits depend on the app and issuing bank, so set it up and test it before travelling.',
+      },
+      {
+        question: 'Do I need both Alipay and WeChat Pay?',
+        answer:
+          'You do not necessarily need both. Alipay is a practical starting point for many international visitors because it supports overseas bank cards and offers transport and other travel services. WeChat Pay is also widely used. Having a second payment option can be useful if one app or linked card does not work.',
+      },
+      {
+        question: 'Should I bring cash to Xi’an?',
+        answer:
+          'Yes. Mobile payments are widely used, but carrying a modest amount of Chinese yuan is sensible for emergencies, small purchases or situations where a mobile payment cannot be completed. You can exchange money through authorized providers or withdraw RMB from compatible ATMs.',
+      },
+      {
+        question: 'Are foreign credit cards accepted in Xi’an?',
+        answer:
+          'Some hotels, larger businesses, shopping centres and tourist facilities accept international cards, but acceptance is not universal. Do not rely on a Visa or Mastercard alone for everyday purchases. A mobile payment app and some RMB cash provide useful alternatives.',
+      },
+    ],
+  },
+  {
+    title: 'Internet, SIM Cards & Apps',
+    items: [
+      {
+        question: 'Can I use Google, WhatsApp and Instagram in China?',
+        answer:
+          'Many popular international websites and services, including Google services, WhatsApp, Instagram and Facebook, are unavailable on ordinary mainland Chinese internet connections. Access can depend on your mobile roaming provider, travel eSIM and network arrangement. Check the terms of your provider before departure rather than assuming your usual apps will work.',
+      },
+      {
+        question: 'Should I buy a Chinese SIM card or a travel eSIM?',
+        answer:
+          'A travel eSIM can be convenient if your phone supports eSIM and your chosen plan covers mainland China. A local Chinese SIM may be useful if you need a mainland phone number or local mobile services. Check device compatibility, data coverage, activation requirements and whether the plan supports the services you need.',
+      },
+      {
+        question: 'Which apps should I install before visiting Xi’an?',
+        answer:
+          'Useful apps include Alipay for payments and services, WeChat for communication and local services, a reliable map app, a translation app, and a railway or flight booking app if you are travelling beyond Xi’an. Install and test them before departure because app downloads, account verification or payment setup may be more difficult after arrival.',
+      },
+      {
+        question: 'Do I need a VPN to use the internet in China?',
+        answer:
+          'Some travellers investigate VPN services because many international websites are restricted on mainland networks. Rules and the availability of services can change, and the legality of VPN use depends on applicable Chinese regulations and the service being used. Check current official guidance and your provider’s terms before travelling. Some international roaming plans and travel eSIMs may provide access through their own network arrangements, but this is not guaranteed.',
+      },
+    ],
+  },
+  {
+    title: 'Transportation & Getting Around',
+    items: [
+      {
+        question: 'Is Xi’an easy to explore without speaking Chinese?',
+        answer:
+          'Yes, many major tourist areas are manageable for international visitors. Xi’an Metro stations commonly provide English signage, and popular attractions are familiar to local taxi and ride-hailing drivers. Keep destination names and hotel addresses written in Chinese so you can show them when needed.',
+      },
+      {
+        question: 'Can foreign tourists use the Xi’an Metro?',
+        answer:
+          'Yes. Visitors can generally buy single-journey tickets at station machines or service counters, and eligible visitors can use supported mobile transport QR codes. Payment methods and app verification requirements may vary. Check the instructions at the station and use the same ticket or payment method when entering and leaving the metro.',
+      },
+      {
+        question: 'Can I use DiDi in Xi’an with an international phone number?',
+        answer:
+          'International visitors can use supported DiDi services, including the international-facing DiDi app or available ride-hailing functions within other apps. Registration and payment options depend on your phone number, account and bank card. Confirm your pickup point and destination carefully before booking.',
+      },
+      {
+        question: 'Is it easy to get from Xi’an Airport to the city?',
+        answer:
+          'Yes. Xi’an Xianyang International Airport is connected to the city by airport metro services, airport buses and taxis or ride-hailing services. The best option depends on your arrival time, hotel location, luggage and budget. Check the latest operating hours and route information before your flight.',
+      },
+    ],
+  },
+  {
+    title: 'Safety, Health & Daily Travel',
+    items: [
+      {
+        question: 'Is Xi’an safe for international tourists?',
+        answer:
+          'Xi’an is a major tourist city and many visitors explore its central areas independently. As in any large city, take normal precautions: protect your valuables, use official transport or reputable ride-hailing services, watch traffic when crossing roads, and be cautious of unsolicited offers or unusually expensive services.',
+      },
+      {
+        question: 'Can I drink tap water in Xi’an?',
+        answer:
+          'Visitors should not assume that tap water is suitable for drinking without boiling or treatment. Use bottled water or properly boiled water for drinking, and check with your hotel if you are unsure about the water facilities.',
+      },
+      {
+        question: 'Do restaurants in Xi’an expect tips?',
+        answer:
+          'Tipping is not generally expected in ordinary restaurants, cafés or taxis in mainland China. Some higher-end hotels or international-style venues may have their own service-charge policies, so check the bill if a separate charge appears.',
+      },
+      {
+        question: 'What should I wear when visiting temples and historic sites?',
+        answer:
+          'Wear comfortable shoes because many attractions involve long walks, steps and uneven surfaces. Choose clothing suitable for the weather, and dress respectfully when visiting religious sites. In summer, sun protection is important; in winter, warm layers are useful.',
+      },
+      {
+        question: 'What should I do if I lose my passport?',
+        answer:
+          'Contact your hotel and your country’s embassy or consulate for guidance. You may also need to report the loss to the local public security authorities. Keep a secure digital copy of your passport and relevant travel documents, but remember that a copy does not replace the original for official identity checks.',
+      },
+    ],
+  },
+  {
+    title: 'Planning Your Xi’an Visit',
+    items: [
+      {
+        question: 'How many days should I spend in Xi’an?',
+        answer:
+          'Three days is a practical starting point for many first-time visitors: one day for the Terracotta Army and the Lintong area, and additional time for the city centre, the City Wall and other historic sites. Four days allow a more relaxed pace or an extra excursion. Your ideal length depends on your interests and arrival schedule.',
+      },
+      {
+        question: 'Do I need to book the Terracotta Army in advance?',
+        answer:
+          'Advance planning is recommended, especially during weekends and Chinese public holidays. Check the official ticketing channel for current booking rules, identity-document requirements and available entry times. Foreign visitors should enter their passport details exactly as shown on the travel document.',
+      },
+      {
+        question: 'Is English widely spoken in Xi’an?',
+        answer:
+          'English is more likely to be understood at major hotels, international travel services and some popular tourist attractions than in everyday neighbourhood businesses. A translation app, saved Chinese addresses and a few basic Chinese phrases can make independent travel much easier.',
+      },
+      {
+        question: 'What is the best time to visit Xi’an?',
+        answer:
+          'Spring and autumn are generally comfortable seasons for sightseeing. Summer can be hot and rainy, while winter is cold and dry. Check the seasonal guide and the Chinese public holiday calendar before choosing your dates.',
+      },
+      {
+        question: 'Can I visit the Terracotta Army and the City Wall on the same day?',
+        answer:
+          'It is possible, but it can make for a long day. The Terracotta Army is outside the central city, while the City Wall is within the urban area. If you want enough time at both places, consider starting early and planning your return transport in advance. Two separate visits usually allow a more relaxed experience.',
+      },
+    ],
+  },
+];
+
+const planningLinks = [
+  {
+    title: 'Xi’an Itinerary Guide',
+    description: 'Compare one-, two-, three- and four-day travel plans.',
+    href: '/xian-itinerary/',
+  },
+  {
+    title: 'Xi’an Transport Guide',
+    description: 'Understand airport transfers, trains, metro and taxis.',
+    href: '/xian-transport-guide/',
+  },
+  {
+    title: 'Where to Stay in Xi’an',
+    description: 'Choose a convenient area for sightseeing and transport.',
+    href: '/where-to-stay-in-xian/',
+  },
+  {
+    title: 'Best Time to Visit Xi’an',
+    description: 'Compare seasons, weather and visitor conditions.',
+    href: '/best-time-to-visit-xian/',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="xt-page">
+    <section class="xt-hero">
+      <div class="xt-container">
+        <div class="xt-hero-content">
+          <span class="xt-eyebrow">PLAN YOUR VISIT</span>
+          <h1>Xi’an Travel Tips & FAQ</h1>
+          <p class="xt-hero-lead">
+            Essential advice for international visitors, from mobile payments
+            and internet access to local transportation, safety and everyday
+            travel in Xi’an.
+          </p>
+          <div class="xt-hero-meta">
+            <span>Practical travel advice</span>
+            <span class="xt-meta-dot"></span>
+            <span>For first-time visitors</span>
+          </div>
+          <a class="xt-primary-button" href="#travel-faq">
+            Browse Travel FAQs
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-intro xt-section">
+      <div class="xt-container xt-intro-grid">
+        <div>
+          <span class="xt-section-label">BEFORE YOU ARRIVE</span>
+          <h2>A little preparation makes Xi’an easier to explore</h2>
+        </div>
+        <div class="xt-intro-copy">
+          <p>
+            Xi’an is an accessible destination for international travellers,
+            but some everyday systems in China work differently from those
+            in other countries. Mobile payments are widely used, some familiar
+            websites may not be available on mainland networks, and many
+            services rely on Chinese-language apps or identity verification.
+          </p>
+          <p>
+            Preparing a few essentials before departure can save time once
+            you arrive. This guide brings together practical advice and answers
+            to common questions so you can focus on the history, food and
+            culture of Xi’an.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-quick-section">
+      <div class="xt-container">
+        <div class="xt-section-heading">
+          <span class="xt-section-label">START HERE</span>
+          <h2>Four things to prepare before your trip</h2>
+          <p>
+            Take care of these essentials before boarding your flight.
+          </p>
+        </div>
+
+        <div class="xt-quick-grid">
+          {quickTips.map((tip) => (
+            <article class="xt-quick-card">
+              <span class="xt-card-number">{tip.number}</span>
+              <h3>{tip.title}</h3>
+              <p>{tip.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-section xt-payment-section" id="payments">
+      <div class="xt-container xt-content-grid">
+        <div class="xt-section-aside">
+          <span class="xt-section-label">01 / MONEY</span>
+          <h2>Payments in Xi’an</h2>
+          <p>
+            Mobile payment apps are widely used throughout China. Preparing
+            a payment method before arrival is one of the most useful things
+            an international visitor can do.
+          </p>
+        </div>
+
+        <div class="xt-main-content">
+          <article class="xt-info-block">
+            <h3>Set up Alipay before departure</h3>
+            <p>
+              Download Alipay, register an account and check whether your
+              international bank card can be linked. The app may ask you to
+              complete identity verification using your passport.
+            </p>
+            <p>
+              Card support depends on the card network, issuing bank and
+              account verification. A successful card link does not guarantee
+              that every merchant or transaction will be supported.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Keep a second payment option</h3>
+            <p>
+              WeChat Pay is another widely used payment service. You can
+              consider setting it up as a backup, but check its current
+              international-card support and verification requirements.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Carry some RMB cash</h3>
+            <p>
+              Cash remains a useful backup for small purchases and unexpected
+              situations. You can exchange foreign currency through authorized
+              providers or withdraw Chinese yuan from compatible ATMs.
+            </p>
+          </article>
+
+          <div class="xt-note">
+            <strong>Practical tip</strong>
+            <p>
+              Do not wait until you are standing at a restaurant counter to
+              configure your payment apps. Register, verify your identity and
+              test your payment setup before travelling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-section xt-internet-section" id="internet">
+      <div class="xt-container xt-content-grid">
+        <div class="xt-section-aside">
+          <span class="xt-section-label">02 / CONNECTIVITY</span>
+          <h2>Internet, SIM Cards & Apps</h2>
+          <p>
+            Your usual online services may behave differently on mainland
+            Chinese networks. Plan your connectivity before leaving home.
+          </p>
+        </div>
+
+        <div class="xt-main-content">
+          <article class="xt-info-block">
+            <h3>Understand internet restrictions</h3>
+            <p>
+              Some international websites and apps, including many Google
+              services and social media platforms, are unavailable on ordinary
+              mainland Chinese internet connections. Availability can differ
+              depending on the network and roaming arrangement.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Choose a suitable SIM or eSIM</h3>
+            <p>
+              A travel eSIM may be convenient if your phone supports it and
+              the plan includes mainland China. A local SIM may be more
+              suitable if you need a mainland Chinese phone number.
+            </p>
+            <p>
+              Before buying, check your phone's compatibility, data allowance,
+              coverage, activation process and access to the services you
+              intend to use.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Install essential apps in advance</h3>
+            <ul class="xt-check-list">
+              <li><strong>Alipay:</strong> payments and selected travel services.</li>
+              <li><strong>WeChat:</strong> messaging and local services.</li>
+              <li><strong>Map app:</strong> navigation and saved destinations.</li>
+              <li><strong>Translation app:</strong> menus, signs and conversations.</li>
+              <li><strong>Travel booking app:</strong> trains, flights and accommodation.</li>
+            </ul>
+          </article>
+
+          <div class="xt-note">
+            <strong>About VPNs</strong>
+            <p>
+              VPN rules and service availability can change. Do not assume
+              that every VPN is permitted or will work in China. Check current
+              official guidance and your provider's terms before departure.
+              Some roaming and travel eSIM products use their own network
+              arrangements, but access to particular services is not guaranteed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-section xt-transport-section" id="transport">
+      <div class="xt-container xt-content-grid">
+        <div class="xt-section-aside">
+          <span class="xt-section-label">03 / GETTING AROUND</span>
+          <h2>Transportation in Xi’an</h2>
+          <p>
+            The metro, taxis and ride-hailing services make it possible to
+            explore the city without renting a car.
+          </p>
+        </div>
+
+        <div class="xt-main-content">
+          <article class="xt-info-block">
+            <h3>Use the metro for many city journeys</h3>
+            <p>
+              Xi’an Metro connects many central neighbourhoods and major
+              sightseeing areas. Stations commonly have English signage.
+              Visitors can use supported transport QR codes or buy tickets
+              at stations, depending on the available payment method.
+            </p>
+            <p>
+              Check the latest operating hours and ticket arrangements before
+              travelling, particularly if you plan to return late at night.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Use ride-hailing for door-to-door journeys</h3>
+            <p>
+              Ride-hailing services such as DiDi can be useful when travelling
+              with luggage, returning from an attraction or going somewhere
+              that is not close to a metro station. Confirm the pickup point,
+              destination and fare details in the app before starting your trip.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Save important addresses in Chinese</h3>
+            <p>
+              English may not be understood by every driver or local service
+              provider. Save your hotel name, hotel address and major
+              attractions in Chinese so you can show them when asking for
+              directions or arranging a taxi.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Plan airport transfers around your arrival time</h3>
+            <p>
+              Xi’an Xianyang International Airport is served by airport metro
+              services, airport buses and road transport. Your best option
+              depends on the time of arrival, luggage and hotel location.
+              Check the current timetable before choosing a late-night transfer.
+            </p>
+          </article>
+
+          <a class="xt-text-link" href="/xian-transport-guide/">
+            Read the complete Xi’an Transport Guide <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-section xt-safety-section" id="safety">
+      <div class="xt-container xt-content-grid">
+        <div class="xt-section-aside">
+          <span class="xt-section-label">04 / DAILY TRAVEL</span>
+          <h2>Safety & Everyday Advice</h2>
+          <p>
+            A few simple precautions can make independent travel more
+            comfortable and help you handle unexpected situations.
+          </p>
+        </div>
+
+        <div class="xt-main-content">
+          <article class="xt-info-block">
+            <h3>Take normal city precautions</h3>
+            <p>
+              Keep your valuables secure, use reputable transport services
+              and be cautious of unsolicited offers. Pay attention to traffic
+              when crossing roads, including at pedestrian crossings.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Use safe drinking water</h3>
+            <p>
+              Do not assume that tap water is ready to drink. Choose bottled
+              water or properly boiled water, and ask your accommodation
+              about its drinking-water facilities if necessary.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Keep your passport and travel details secure</h3>
+            <p>
+              Carry your passport when required for transport, hotel or
+              attraction checks. Keep a secure digital copy of your passport
+              and important bookings separately from the original document.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Dress for walking and the weather</h3>
+            <p>
+              Historic sites often involve extensive walking, steps and
+              uneven surfaces. Comfortable shoes are important. Bring
+              sun protection in summer and warm layers in winter.
+            </p>
+          </article>
+
+          <article class="xt-info-block">
+            <h3>Understand local tipping customs</h3>
+            <p>
+              Tipping is not generally expected in ordinary restaurants
+              and taxis in mainland China. Check your bill for any
+              separately listed service charge at higher-end venues.
+            </p>
+          </article>
+
+          <div class="xt-note">
+            <strong>If you lose your passport</strong>
+            <p>
+              Contact your country's embassy or consulate and ask your hotel
+              for help with the local reporting process. You may need to
+              report the loss to the local public security authorities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-planning-section xt-section" id="planning">
+      <div class="xt-container">
+        <div class="xt-section-heading">
+          <span class="xt-section-label">05 / PLAN WITH CONFIDENCE</span>
+          <h2>More guides for planning your Xi’an trip</h2>
+          <p>
+            Use these guides to organize your schedule, choose where to stay
+            and understand the city's main attractions.
+          </p>
+        </div>
+
+        <div class="xt-planning-grid">
+          {planningLinks.map((item) => (
+            <a class="xt-planning-card" href={item.href}>
+              <span class="xt-planning-arrow" aria-hidden="true">↗</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </a>
+          ))}
+        </div>
+
+        <div class="xt-planning-extra">
+          <p>
+            Visiting Xi’an for the first time? Start with the main
+            sightseeing routes and allow enough time for the Terracotta Army,
+            the ancient City Wall and the historic city centre.
+          </p>
+          <a class="xt-text-link" href="/xian-itinerary/">
+            Explore Xi’an itineraries <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-faq-section xt-section" id="travel-faq">
+      <div class="xt-container">
+        <div class="xt-section-heading">
+          <span class="xt-section-label">TRAVEL QUESTIONS ANSWERED</span>
+          <h2>Xi’an Travel Tips & Frequently Asked Questions</h2>
+          <p>
+            Find quick answers to common questions international visitors
+            ask before and during their trip to Xi’an.
+          </p>
+        </div>
+
+        <div class="xt-faq-layout">
+          <aside class="xt-faq-sidebar">
+            <span class="xt-faq-sidebar-label">ON THIS PAGE</span>
+            <a href="#faq-money">Money & Payments</a>
+            <a href="#faq-internet">Internet & Apps</a>
+            <a href="#faq-transport">Transportation</a>
+            <a href="#faq-safety">Safety & Daily Travel</a>
+            <a href="#faq-planning">Trip Planning</a>
+          </aside>
+
+          <div class="xt-faq-content">
+            {faqGroups.map((group, groupIndex) => (
+              <section
+                class="xt-faq-group"
+                id={
+                  groupIndex === 0
+                    ? 'faq-money'
+                    : groupIndex === 1
+                      ? 'faq-internet'
+                      : groupIndex === 2
+                        ? 'faq-transport'
+                        : groupIndex === 3
+                          ? 'faq-safety'
+                          : 'faq-planning'
+                }
+              >
+                <h3>{group.title}</h3>
+                {group.items.map((item) => (
+                  <details class="xt-faq-item">
+                    <summary>
+                      <span>{item.question}</span>
+                      <span class="xt-faq-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="xt-faq-answer">
+                      <p>{item.answer}</p>
+                    </div>
+                  </details>
+                ))}
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="xt-related-section" id="related-articles">
+      <div class="xt-container">
+        <RelatedArticles
+          relatedPillar="xian-travel-tips"
+          title="More Xi’an Travel Tips & Practical Guides"
+        />
+      </div>
+    </section>
+
+    <section class="xt-final-cta">
+      <div class="xt-container xt-final-cta-inner">
+        <span class="xt-section-label">MAKE YOUR VISIT EASIER</span>
+        <h2>Ready to explore Xi’an?</h2>
+        <p>
+          Prepare the essentials, choose a comfortable itinerary and enjoy
+          discovering one of China's most remarkable historic cities.
+        </p>
+        <a class="xt-primary-button" href="/private-custom-tours/">
+          Explore Private & Custom Tours
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .xt-page {
+    --xt-terracotta: #9e4935;
+    --xt-brick: #78372b;
+    --xt-dark: #352720;
+    --xt-text: #55483f;
+    --xt-muted: #81746a;
+    --xt-cream: #f8f4ed;
+    --xt-paper: #fffdf9;
+    --xt-line: #e8ded2;
+    color: var(--xt-text);
+    background: var(--xt-paper);
+  }
+
+  .xt-page *,
+  .xt-page *::before,
+  .xt-page *::after {
+    box-sizing: border-box;
+  }
+
+  .xt-container {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .xt-section {
+    padding: 88px 0;
+  }
+
+  .xt-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 104px 0 100px;
+    color: #fffaf2;
+    background:
+      radial-gradient(
+        circle at 85% 15%,
+        rgba(210, 157, 101, 0.19),
+        transparent 32%
+      ),
+      linear-gradient(120deg, #6e3027 0%, #914532 55%, #a9583c 100%);
+  }
+
+  .xt-hero::after {
+    position: absolute;
+    right: -110px;
+    bottom: -230px;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(255, 239, 213, 0.14);
+    border-radius: 50%;
+    content: '';
+    box-shadow:
+      0 0 0 35px rgba(255, 239, 213, 0.035),
+      0 0 0 75px rgba(255, 239, 213, 0.025);
+    pointer-events: none;
+  }
+
+  .xt-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 790px;
+  }
+
+  .xt-eyebrow,
+  .xt-section-label {
+    display: inline-block;
+    color: #b17b4d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .xt-eyebrow {
+    margin-bottom: 20px;
+    color: #f0c99b;
+  }
+
+  .xt-hero h1 {
+    max-width: 850px;
+    margin: 0 0 22px;
+    color: #fffaf2;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 500;
+    letter-spacing: -1.7px;
+    line-height: 1.12;
+  }
+
+  .xt-hero-lead {
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255, 250, 242, 0.88);
+    font-size: 18px;
+    line-height: 1.85;
+  }
+
+  .xt-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0 30px;
+    color: #f0d7bf;
+    font-size: 13px;
+  }
+
+  .xt-meta-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #e8bd8c;
+  }
+
+  .xt-primary-button {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 13px 22px;
+    border: 1px solid #d8ad7d;
+    border-radius: 3px;
+    color: #fffaf2;
+    background: #a45a40;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .xt-primary-button:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    background: #7e3b2e;
+  }
+
+  .xt-primary-button span {
+    font-size: 18px;
+  }
+
+  .xt-intro {
+    background: var(--xt-paper);
+  }
+
+  .xt-intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items: start;
+  }
+
+  .xt-intro h2,
+  .xt-section-heading h2,
+  .xt-section-aside h2 {
+    margin: 14px 0 0;
+    color: var(--xt-dark);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+  }
+
+  .xt-intro-copy p {
+    margin: 0 0 17px;
+    color: var(--xt-text);
+    font-size: 15px;
+    line-height: 1.95;
+  }
+
+  .xt-quick-section {
+    padding: 82px 0 88px;
+    background: var(--xt-cream);
+  }
+
+  .xt-section-heading {
+    max-width: 720px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .xt-section-heading h2 {
+    margin-top: 12px;
+  }
+
+  .xt-section-heading > p {
+    margin: 14px 0 0;
+    color: var(--xt-muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .xt-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .xt-quick-card {
+    min-height: 220px;
+    padding: 27px 24px;
+    border: 1px solid var(--xt-line);
+    background: var(--xt-paper);
+  }
+
+  .xt-card-number {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--xt-terracotta);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+  }
+
+  .xt-quick-card h3 {
+    margin: 0 0 10px;
+    color: var(--xt-dark);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .xt-quick-card p {
+    margin: 0;
+    color: var(--xt-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .xt-payment-section {
+    background: var(--xt-paper);
+  }
+
+  .xt-internet-section {
+    background: var(--xt-cream);
+  }
+
+  .xt-transport-section {
+    background: var(--xt-paper);
+  }
+
+  .xt-safety-section {
+    background: var(--xt-cream);
+  }
+
+  .xt-content-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 85px;
+    align-items: start;
+  }
+
+  .xt-section-aside {
+    position: sticky;
+    top: 35px;
+  }
+
+  .xt-section-aside h2 {
+    margin-top: 13px;
+  }
+
+  .xt-section-aside > p {
+    margin: 20px 0 0;
+    color: var(--xt-muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .xt-main-content {
+    min-width: 0;
+  }
+
+  .xt-info-block {
+    padding: 0 0 27px;
+    margin: 0 0 27px;
+    border-bottom: 1px solid var(--xt-line);
+  }
+
+  .xt-info-block:last-of-type {
+    margin-bottom: 24px;
+  }
+
+  .xt-info-block h3 {
+    margin: 0 0 12px;
+    color: var(--xt-dark);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .xt-info-block p {
+    margin: 0 0 12px;
+    color: var(--xt-text);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .xt-info-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .xt-check-list {
+    display: grid;
+    gap: 11px;
+    padding: 0;
+    margin: 15px 0 0;
+    list-style: none;
+  }
+
+  .xt-check-list li {
+    position: relative;
+    padding-left: 23px;
+    color: var(--xt-text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .xt-check-list li::before {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    color: var(--xt-terracotta);
+    content: '✓';
+    font-weight: 800;
+  }
+
+  .xt-check-list strong {
+    color: var(--xt-dark);
+  }
+
+  .xt-note {
+    padding: 22px 25px;
+    border-left: 3px solid #b77a4e;
+    background: #f5eee4;
+  }
+
+  .xt-note strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--xt-brick);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+  }
+
+  .xt-note p {
+    margin: 0;
+    color: var(--xt-text);
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .xt-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 7px;
+    color: var(--xt-terracotta);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .xt-text-link:hover {
+    color: var(--xt-brick);
+    text-decoration: underline;
+  }
+
+  .xt-planning-section {
+    background: var(--xt-paper);
+  }
+
+  .xt-planning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .xt-planning-card {
+    position: relative;
+    display: block;
+    min-height: 190px;
+    padding: 25px 22px;
+    border: 1px solid var(--xt-line);
+    color: inherit;
+    background: var(--xt-paper);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .xt-planning-card:hover {
+    transform: translateY(-3px);
+    border-color: #bd8b68;
+  }
+
+  .xt-planning-arrow {
+    display: block;
+    margin-bottom: 23px;
+    color: var(--xt-terracotta);
+    font-size: 19px;
+  }
+
+  .xt-planning-card h3 {
+    margin: 0 0 9px;
+    color: var(--xt-dark);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .xt-planning-card p {
+    margin: 0;
+    color: var(--xt-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .xt-planning-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px 0 0;
+    margin-top: 27px;
+    border-top: 1px solid var(--xt-line);
+  }
+
+  .xt-planning-extra p {
+    max-width: 690px;
+    margin: 0;
+    color: var(--xt-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .xt-planning-extra .xt-text-link {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .xt-faq-section {
+    background: var(--xt-cream);
+  }
+
+  .xt-faq-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 55px;
+    align-items: start;
+  }
+
+  .xt-faq-sidebar {
+    position: sticky;
+    top: 35px;
+    display: grid;
+    gap: 0;
+    padding: 20px;
+    border: 1px solid var(--xt-line);
+    background: var(--xt-paper);
+  }
+
+  .xt-faq-sidebar-label {
+    padding-bottom: 13px;
+    color: #a17a5d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .xt-faq-sidebar a {
+    padding: 11px 0;
+    border-top: 1px solid var(--xt-line);
+    color: var(--xt-text);
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .xt-faq-sidebar a:hover {
+    color: var(--xt-terracotta);
+  }
+
+  .xt-faq-group {
+    margin-bottom: 38px;
+    scroll-margin-top: 30px;
+  }
+
+  .xt-faq-group h3 {
+    padding-bottom: 15px;
+    margin: 0 0 8px;
+    border-bottom: 2px solid #a65b42;
+    color: var(--xt-dark);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .xt-faq-item {
+    border-bottom: 1px solid #e4d9cc;
+  }
+
+  .xt-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 2px;
+    color: var(--xt-dark);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.6;
+    list-style: none;
+  }
+
+  .xt-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .xt-faq-icon {
+    display: inline-flex;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d8c5b2;
+    border-radius: 50%;
+    color: var(--xt-terracotta);
+    font-size: 18px;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+
+  .xt-faq-item[open] .xt-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .xt-faq-answer {
+    padding: 0 38px 19px 2px;
+  }
+
+  .xt-faq-answer p {
+    margin: 0;
+    color: var(--xt-muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .xt-related-section {
+    padding: 65px 0;
+    background: var(--xt-paper);
+  }
+
+  .xt-final-cta {
+    padding: 78px 0 84px;
+    color: #fffaf2;
+    background: linear-gradient(120deg, #6e3027, #914532);
+    text-align: center;
+  }
+
+  .xt-final-cta .xt-section-label {
+    color: #edc49b;
+  }
+
+  .xt-final-cta h2 {
+    margin: 13px 0 14px;
+    color: #fffaf2;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 500;
+  }
+
+  .xt-final-cta p {
+    max-width: 650px;
+    margin: 0 auto 27px;
+    color: rgba(255, 250, 242, 0.86);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  @media (max-width: 900px) {
+    .xt-section {
+      padding: 70px 0;
+    }
+
+    .xt-quick-grid,
+    .xt-planning-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .xt-content-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .xt-section-aside {
+      position: static;
+      max-width: 650px;
+    }
+
+    .xt-intro-grid {
+      gap: 35px;
+    }
+
+    .xt-faq-layout {
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .xt-container {
+      width: min(100% - 36px, 1120px);
+    }
+
+    .xt-section {
+      padding: 58px 0;
+    }
+
+    .xt-hero {
+      padding: 76px 0 72px;
+    }
+
+    .xt-hero h1 {
+      font-size: 42px;
+      letter-spacing: -1px;
+    }
+
+    .xt-hero-lead {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .xt-intro-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .xt-intro h2,
+    .xt-section-heading h2,
+    .xt-section-aside h2 {
+      font-size: 31px;
+    }
+
+    .xt-quick-grid,
+    .xt-planning-grid {
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .xt-quick-card {
+      min-height: auto;
+      padding: 22px;
+    }
+
+    .xt-card-number {
+      margin-bottom: 14px;
+    }
+
+    .xt-planning-card {
+      min-height: auto;
+    }
+
+    .xt-planning-arrow {
+      margin-bottom: 12px;
+    }
+
+    .xt-planning-extra {
+      display: block;
+    }
+
+    .xt-planning-extra .xt-text-link {
+      margin-top: 15px;
+    }
+
+    .xt-faq-layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .xt-faq-sidebar {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 15px;
+    }
+
+    .xt-faq-sidebar-label {
+      grid-column: 1 / -1;
+    }
+
+    .xt-faq-group h3 {
+      font-size: 21px;
+    }
+
+    .xt-faq-item summary {
+      font-size: 14px;
+    }
+
+    .xt-faq-answer {
+      padding-right: 5px;
+    }
+
+    .xt-final-cta {
+      padding: 62px 0;
+    }
+  }
+</style>

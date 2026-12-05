@@ -1,0 +1,45 @@
+
+---
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "Tours", href: "/tours/" },
+  { label: "Food Tours", href: "/food-tours/" },
+  { label: "Private & Custom Tours", href: "/private-custom-tours/" },
+  { label: "Travel Guide", href: "/travel-guide/" },
+  { label: "Plan Your Trip", href: "/plan-your-trip/", cta: true },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Xi'an Heritage Tour home">
+      <span class="brand-mark">X</span>
+      <span class="brand-name">
+        <strong>XI'AN</strong>
+        <small>HERITAGE TOUR</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class:list={["nav-link", { active: item.href === "/", "nav-cta": item.cta }]}
+          aria-current={item.href === "/" ? "page" : undefined}
+        >
+          {item.label}
+          {item.cta && <span aria-hidden="true">↗</span>}
+        </a>
+      ))}
+    </nav>
+
+    <details class="mobile-menu">
+      <summary aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </summary>
+      <nav aria-label="Mobile navigation">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>

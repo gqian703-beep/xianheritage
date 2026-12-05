@@ -1,0 +1,1482 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle =
+  "Xi'an Transport Guide | Airport, Train & City Travel";
+
+const pageDescription =
+  "Learn how to travel to and around Xi'an, including airport transfers, high-speed trains, metro services, taxis, and transportation to major attractions.";
+
+const transportOptions = [
+  {
+    number: '01',
+    title: 'Metro',
+    subtitle: 'Best for most city journeys',
+    description:
+      "Xi'an's metro is affordable, air-conditioned and convenient for reaching many major attractions. It is usually the easiest way to avoid road traffic.",
+    bestFor: 'City sightseeing and airport connections',
+  },
+  {
+    number: '02',
+    title: 'Taxi & DiDi',
+    subtitle: 'Best for door-to-door travel',
+    description:
+      'Taxis and app-based rides are useful when you have luggage, travel with family, or need to reach places away from metro stations.',
+    bestFor: 'Airport transfers, hotels and direct journeys',
+  },
+  {
+    number: '03',
+    title: 'Public buses',
+    subtitle: 'Best for selected local routes',
+    description:
+      'City buses cover areas beyond the metro network. They can be economical, but route information and payment may be less straightforward for first-time visitors.',
+    bestFor: 'Short local journeys and connections',
+  },
+  {
+    number: '04',
+    title: 'Walking',
+    subtitle: 'Best inside the historic centre',
+    description:
+      'The Bell Tower area, Muslim Quarter and several sections of the old city are close enough to explore on foot, depending on your hotel location.',
+    bestFor: 'Exploring the old city at a relaxed pace',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is the best way to get from Xi’an Airport to the city centre?',
+    answer:
+      'You can take Metro Line 14 and transfer at Xi’an North Railway Station, use an airport shuttle bus, or take a taxi or DiDi. The metro is economical, while a taxi or ride-hailing car is more convenient if you have heavy luggage or arrive late. Check the latest operating times before travelling.',
+  },
+  {
+    question: 'How many railway stations does Xi’an have?',
+    answer:
+      'Visitors should pay particular attention to Xi’an North Railway Station and Xi’an Railway Station. Xi’an North is the main high-speed rail hub, while Xi’an Railway Station is closer to the historic city centre and serves conventional rail services. Xi’an East Railway Station is another station to check when booking certain services. Always follow the exact station name on your ticket.',
+  },
+  {
+    question: 'Is the Xi’an Metro easy for foreign visitors to use?',
+    answer:
+      'Generally, yes. Major stations have bilingual signs, and station maps and train announcements commonly include English. You can use a supported transport QR code or purchase a single-journey ticket at a station. Allow extra time for security screening and transfers.',
+  },
+  {
+    question: 'Can I use the metro to visit the Terracotta Army?',
+    answer:
+      'You can travel towards Lintong by Metro Line 9, but the museum is not directly connected to the city-centre metro network. Most public-transport routes require a local bus connection or another transfer. A taxi, DiDi or private vehicle offers a more direct journey.',
+  },
+  {
+    question: 'Is DiDi available in Xi’an?',
+    answer:
+      'DiDi operates in Xi’an and can be useful for visitors who prefer app-based ride booking. International visitors should check that their app account, phone number and payment method are ready before the journey. Confirm the pickup point and destination in the app.',
+  },
+  {
+    question: 'Should I take a taxi or the metro in Xi’an?',
+    answer:
+      'Use the metro when your destination is near a station and you want to avoid traffic. Choose a taxi or DiDi when travelling with luggage, visiting places outside the metro network, or travelling in a small group. During rush hour, road journeys can take longer than expected.',
+  },
+  {
+    question: 'How early should I arrive at Xi’an North Railway Station?',
+    answer:
+      'Allow enough time for station entry, security checks and finding your boarding gate. As a practical starting point, arrive around 45–60 minutes before departure, and allow more time during major holidays or if you are unfamiliar with the station.',
+  },
+];
+
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="transport-page">
+    <section class="transport-hero">
+      <div class="transport-container">
+        <div class="transport-hero-content">
+          <p class="transport-eyebrow">PLAN YOUR JOURNEY</p>
+          <h1>Xi'an Transport Guide</h1>
+          <p class="transport-hero-subtitle">
+            Airport transfers, high-speed trains and getting around the city
+          </p>
+          <p class="transport-hero-description">
+            Planning how to reach Xi'an and travel between its historic
+            attractions? This guide explains the main transport options,
+            important railway stations, airport connections and practical
+            travel tips for international visitors.
+          </p>
+          <div class="transport-hero-actions">
+            <a href="#airport" class="transport-button transport-button-primary">
+              Airport Transfers
+            </a>
+            <a href="#getting-around" class="transport-button transport-button-outline">
+              Getting Around Xi'an
+            </a>
+          </div>
+        </div>
+        <div class="transport-hero-note">
+          <span class="transport-note-label">A useful starting point</span>
+          <p>
+            Check your arrival station or airport terminal first. Choosing the
+            correct starting point can save a surprising amount of time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-intro transport-section">
+      <div class="transport-container transport-narrow">
+        <p class="transport-kicker">BEFORE YOU TRAVEL</p>
+        <h2>How to Travel to and Around Xi'an</h2>
+        <p>
+          Xi'an is connected to other major Chinese cities by air and high-speed
+          rail. Once you arrive, the metro is useful for many journeys within
+          the city, while taxis and DiDi provide more direct transport to hotels
+          and attractions.
+        </p>
+        <p>
+          The best option depends on where you are staying, how much luggage you
+          have and which attractions you plan to visit. The following sections
+          explain the main choices so you can plan your journey before arrival.
+        </p>
+      </div>
+    </section>
+
+    <section class="transport-options-section transport-section">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">AT A GLANCE</p>
+          <h2>Which Transport Option Should You Choose?</h2>
+          <p>
+            Each transport method has a different advantage. Use this overview
+            to choose the most suitable option for your journey.
+          </p>
+        </div>
+
+        <div class="transport-option-grid">
+          {transportOptions.map((option) => (
+            <article class="transport-option-card">
+              <span class="transport-option-number">{option.number}</span>
+              <h3>{option.title}</h3>
+              <p class="transport-option-subtitle">{option.subtitle}</p>
+              <p>{option.description}</p>
+              <div class="transport-option-best">
+                <strong>Best for</strong>
+                <span>{option.bestFor}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section transport-section-alt" id="airport">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">ARRIVING IN XI'AN</p>
+          <h2>Xi'an Xianyang International Airport to the City</h2>
+          <p>
+            Xi'an Xianyang International Airport (XIY) is outside the central
+            urban area. Your journey into the city will take additional time,
+            so consider your arrival time, luggage and final destination when
+            choosing a transfer.
+          </p>
+        </div>
+
+        <div class="transport-airport-highlight">
+          <div>
+            <span class="transport-small-label">Airport code</span>
+            <strong>XIY</strong>
+          </div>
+          <div>
+            <span class="transport-small-label">Airport name</span>
+            <strong>Xi'an Xianyang International Airport</strong>
+          </div>
+          <div>
+            <span class="transport-small-label">Main options</span>
+            <strong>Metro · Shuttle Bus · Taxi · DiDi</strong>
+          </div>
+        </div>
+
+        <div class="transport-detail-grid">
+          <article class="transport-detail-card">
+            <span class="transport-detail-tag">PUBLIC TRANSPORT</span>
+            <h3>1. Metro Line 14</h3>
+            <p>
+              Metro Line 14 connects the airport area with Xi'an North Railway
+              Station. From there, you can transfer to other metro lines,
+              including Line 2 for the Bell Tower area.
+            </p>
+            <ul>
+              <li>Useful for travellers with manageable luggage.</li>
+              <li>Usually less affected by road traffic.</li>
+              <li>A transfer is needed for many central-city destinations.</li>
+            </ul>
+            <p class="transport-detail-tip">
+              <strong>Tip:</strong> Check which airport terminal and metro
+              station serve your flight. Terminal arrangements and train
+              operating times may change.
+            </p>
+          </article>
+
+          <article class="transport-detail-card">
+            <span class="transport-detail-tag">AIRPORT BUS</span>
+            <h3>2. Airport Shuttle Bus</h3>
+            <p>
+              Airport shuttle buses connect the airport with selected areas
+              and hotels in Xi'an. They can be useful if a route serves your
+              destination directly.
+            </p>
+            <ul>
+              <li>Check the departure point at your arrival terminal.</li>
+              <li>Confirm the latest route and operating schedule.</li>
+              <li>Allow extra time for traffic and waiting.</li>
+            </ul>
+            <p class="transport-detail-tip">
+              <strong>Tip:</strong> Do not rely on an old timetable found
+              online. Check the current airport information before boarding.
+            </p>
+          </article>
+
+          <article class="transport-detail-card">
+            <span class="transport-detail-tag">DOOR TO DOOR</span>
+            <h3>3. Taxi or DiDi</h3>
+            <p>
+              A taxi or DiDi ride takes you directly from the airport to your
+              hotel or another destination. This is often the more convenient
+              choice for families, small groups and travellers with large bags.
+            </p>
+            <ul>
+              <li>Follow official signs to the designated pickup area.</li>
+              <li>Use the official taxi queue or a recognised ride-hailing app.</li>
+              <li>Check the destination and estimated fare before departure.</li>
+            </ul>
+            <p class="transport-detail-tip">
+              <strong>Tip:</strong> Avoid accepting unsolicited rides inside
+              the terminal. Use the official pickup arrangements.
+            </p>
+          </article>
+        </div>
+
+        <div class="transport-callout">
+          <strong>Which airport transfer is best?</strong>
+          <p>
+            Choose the metro if you are travelling light and your arrival
+            matches its operating hours. Choose a taxi or DiDi for a direct
+            hotel transfer, especially with luggage or children. The shuttle
+            bus is worth considering when its route matches your destination.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section" id="train">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">ARRIVING BY RAIL</p>
+          <h2>Xi'an Railway Stations: Know Which One You Need</h2>
+          <p>
+            One of the most important things to check when travelling by train
+            in Xi'an is the station name on your ticket. Different stations
+            serve different routes, and travelling to the wrong one can cause
+            unnecessary delays.
+          </p>
+        </div>
+
+        <div class="transport-station-grid">
+          <article class="transport-station-card">
+            <span class="transport-station-number">01</span>
+            <h3>Xi'an North Railway Station</h3>
+            <p class="transport-station-chinese">西安北站</p>
+            <p>
+              Xi'an North is the city's main high-speed railway hub. Many
+              intercity and long-distance high-speed trains arrive here.
+            </p>
+            <ul>
+              <li>Connected to Metro Lines 2 and 4, as well as Line 14.</li>
+              <li>Useful for transfers to the airport by metro.</li>
+              <li>Allow time to navigate the large station building.</li>
+            </ul>
+          </article>
+
+          <article class="transport-station-card">
+            <span class="transport-station-number">02</span>
+            <h3>Xi'an Railway Station</h3>
+            <p class="transport-station-chinese">西安站</p>
+            <p>
+              This station is closer to the historic city centre and serves
+              conventional railway services as well as selected other
+              services.
+            </p>
+            <ul>
+              <li>Connected to Metro Line 4.</li>
+              <li>Convenient for some hotels and destinations near the old city.</li>
+              <li>Do not confuse it with Xi'an North Railway Station.</li>
+            </ul>
+          </article>
+
+          <article class="transport-station-card">
+            <span class="transport-station-number">03</span>
+            <h3>Xi'an East Railway Station</h3>
+            <p class="transport-station-chinese">西安东站</p>
+            <p>
+              Xi'an East is another railway station to be aware of when
+              checking train services. Whether you need to use it depends on
+              the route and station printed on your ticket.
+            </p>
+            <ul>
+              <li>Check the station name carefully before departure.</li>
+              <li>Confirm the latest metro and road connections.</li>
+              <li>Do not assume every train uses Xi'an North.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="transport-warning">
+          <span class="transport-warning-label">IMPORTANT</span>
+          <p>
+            When booking a train, check the exact station name in your booking
+            confirmation. “Xi'an” and “Xi'an North” are not interchangeable.
+            Leave enough time for the journey to the correct station.
+          </p>
+        </div>
+
+        <div class="transport-subsection">
+          <h3>Practical Tips for Taking High-Speed Trains in China</h3>
+          <ul class="transport-check-list">
+            <li>Book through an official railway booking channel or a trusted service.</li>
+            <li>Use the same passport details as your travel document when booking.</li>
+            <li>Keep your passport available for station entry and identity checks.</li>
+            <li>Check the departure station, train number and boarding time carefully.</li>
+            <li>Arrive early, especially during weekends and public holidays.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section transport-section-alt" id="getting-around">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">CITY TRANSPORT</p>
+          <h2>Getting Around Xi'an</h2>
+          <p>
+            For most visitors, the metro is the easiest starting point.
+            Taxis, DiDi and walking are useful for journeys that are less
+            convenient by metro.
+          </p>
+        </div>
+
+        <div class="transport-city-section">
+          <div class="transport-city-number">01</div>
+          <div class="transport-city-content">
+            <h3>Xi'an Metro</h3>
+            <p>
+              The metro is a convenient way to travel between many central
+              neighbourhoods and major attractions. Stations and trains on
+              the main visitor routes generally provide bilingual information.
+            </p>
+            <div class="transport-line-list">
+              <div>
+                <strong>Line 2</strong>
+                <span>Useful for the Bell Tower area and connections through the city.</span>
+              </div>
+              <div>
+                <strong>Line 3</strong>
+                <span>Useful for reaching areas around the Giant Wild Goose Pagoda and other southern districts.</span>
+              </div>
+              <div>
+                <strong>Line 4</strong>
+                <span>Connects Xi'an North Railway Station with the city and other districts.</span>
+              </div>
+              <div>
+                <strong>Line 9</strong>
+                <span>Serves the Lintong area, including access towards Huaqing Palace and the Terracotta Army by onward transport.</span>
+              </div>
+              <div>
+                <strong>Line 14</strong>
+                <span>Connects the airport area with Xi'an North Railway Station.</span>
+              </div>
+            </div>
+            <p class="transport-city-note">
+              Metro lines, fares and operating hours can change. Check the
+              latest station information before travelling, particularly if
+              you need the last train.
+            </p>
+          </div>
+        </div>
+
+        <div class="transport-city-section">
+          <div class="transport-city-number">02</div>
+          <div class="transport-city-content">
+            <h3>Taxi and DiDi</h3>
+            <p>
+              Taxis and DiDi are useful for direct journeys, particularly when
+              travelling with luggage or visiting attractions outside the
+              central metro network.
+            </p>
+            <ul>
+              <li>Use official taxi stands at airports and railway stations.</li>
+              <li>For DiDi, confirm the pickup point shown in the app.</li>
+              <li>Keep the destination name in Chinese if possible.</li>
+              <li>Allow extra time during rush hour and public holidays.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="transport-city-section">
+          <div class="transport-city-number">03</div>
+          <div class="transport-city-content">
+            <h3>Public Buses</h3>
+            <p>
+              Public buses reach many neighbourhoods that are not directly
+              served by the metro. However, routes and stops may be harder to
+              understand if you are unfamiliar with the city.
+            </p>
+            <p>
+              Use a reliable map app to check the route, destination stop and
+              direction before boarding. Make sure your payment method is
+              accepted on the bus you intend to take.
+            </p>
+          </div>
+        </div>
+
+        <div class="transport-city-section">
+          <div class="transport-city-number">04</div>
+          <div class="transport-city-content">
+            <h3>Walking and Shared Bikes</h3>
+            <p>
+              Walking is often the most enjoyable way to explore the historic
+              centre, especially around the Bell Tower, Muslim Quarter and
+              sections of the City Wall.
+            </p>
+            <p>
+              Shared bikes can be useful for short trips where permitted.
+              Check the parking rules in the app and avoid riding in restricted
+              pedestrian areas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section" id="attractions">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">VISITING THE SIGHTS</p>
+          <h2>How to Reach Xi'an's Major Attractions</h2>
+          <p>
+            Some attractions are close to metro stations, while others require
+            an additional bus or car journey. Plan the full route rather than
+            looking only at the nearest metro station.
+          </p>
+        </div>
+
+        <div class="transport-attraction-list">
+          <article class="transport-attraction">
+            <div>
+              <h3>Terracotta Army</h3>
+              <p class="transport-attraction-location">兵马俑</p>
+            </div>
+            <div>
+              <p>
+                The museum is in Lintong District, outside central Xi'an.
+                Public transport usually involves Metro Line 9 and a local
+                bus connection, while a taxi, DiDi or private vehicle provides
+                a more direct journey.
+              </p>
+              <a href="/terracotta-army-guide/" class="transport-text-link">
+                Read the Terracotta Army visitor guide →
+              </a>
+            </div>
+          </article>
+
+          <article class="transport-attraction">
+            <div>
+              <h3>Xi'an City Wall</h3>
+              <p class="transport-attraction-location">西安城墙</p>
+            </div>
+            <div>
+              <p>
+                The City Wall has several entrances around the old city.
+                Yongning Gate, also known as the South Gate, is a popular
+                starting point. Choose your metro station and exit according
+                to the gate you plan to visit.
+              </p>
+              <a href="/xian-city-wall-guide/" class="transport-text-link">
+                Read the Xi'an City Wall guide →
+              </a>
+            </div>
+          </article>
+
+          <article class="transport-attraction">
+            <div>
+              <h3>Bell Tower and Muslim Quarter</h3>
+              <p class="transport-attraction-location">钟楼 · 回民街</p>
+            </div>
+            <div>
+              <p>
+                The Bell Tower area is a central transport hub. From there,
+                the Muslim Quarter and several historic streets can be explored
+                on foot. Follow pedestrian signs and check the nearest metro
+                exit for your hotel or starting point.
+              </p>
+            </div>
+          </article>
+
+          <article class="transport-attraction">
+            <div>
+              <h3>Giant Wild Goose Pagoda</h3>
+              <p class="transport-attraction-location">大雁塔</p>
+            </div>
+            <div>
+              <p>
+                The Giant Wild Goose Pagoda area is served by the metro.
+                Check the nearest station and exit for the part of the scenic
+                area you want to visit, as the surrounding complex is extensive.
+              </p>
+            </div>
+          </article>
+
+          <article class="transport-attraction">
+            <div>
+              <h3>Huaqing Palace</h3>
+              <p class="transport-attraction-location">华清宫</p>
+            </div>
+            <div>
+              <p>
+                Huaqing Palace is in Lintong District. Metro Line 9 provides
+                access to the area, making it possible to combine a visit
+                with the Terracotta Army if you plan the connections carefully.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section transport-section-alt" id="travel-tips">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">TRAVEL SMARTER</p>
+          <h2>Practical Transport Tips for International Visitors</h2>
+          <p>
+            A little preparation can make travelling around Xi'an much easier,
+            particularly if this is your first visit to China.
+          </p>
+        </div>
+
+        <div class="transport-tips-grid">
+          <article class="transport-tip-card">
+            <span>01</span>
+            <h3>Prepare Mobile Payment</h3>
+            <p>
+              Set up a supported payment method in Alipay or WeChat before
+              travelling. Check whether transport QR codes are available for
+              your account and the transport service you plan to use.
+            </p>
+          </article>
+
+          <article class="transport-tip-card">
+            <span>02</span>
+            <h3>Download a Map App</h3>
+            <p>
+              Prepare a map app that works in China. Save important hotel,
+              station and attraction names in Chinese as well as English.
+            </p>
+          </article>
+
+          <article class="transport-tip-card">
+            <span>03</span>
+            <h3>Keep Your Passport Accessible</h3>
+            <p>
+              Your passport is important for railway travel and other identity
+              checks. Keep it secure but accessible when entering stations.
+            </p>
+          </article>
+
+          <article class="transport-tip-card">
+            <span>04</span>
+            <h3>Allow Time for Security Checks</h3>
+            <p>
+              Metro and railway stations have security procedures. Leave extra
+              time for bag screening, transfers and finding the correct exit.
+            </p>
+          </article>
+
+          <article class="transport-tip-card">
+            <span>05</span>
+            <h3>Check the Last Metro</h3>
+            <p>
+              Do not assume every line runs until midnight. Check the last
+              departure from your station, especially after evening activities.
+            </p>
+          </article>
+
+          <article class="transport-tip-card">
+            <span>06</span>
+            <h3>Save Chinese Addresses</h3>
+            <p>
+              Keep your hotel and key destinations written in Chinese. This
+              can make communication with drivers and station staff easier.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section" id="itinerary">
+      <div class="transport-container">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">PLAN YOUR ROUTE</p>
+          <h2>Plan Your Xi'an Itinerary Around Transport</h2>
+          <p>
+            Transport planning is closely connected to how many days you have
+            in Xi'an. Group nearby attractions together and allow more time
+            for destinations outside the city centre.
+          </p>
+        </div>
+
+        <div class="transport-planning-card">
+          <div>
+            <h3>Not sure how many days to spend in Xi'an?</h3>
+            <p>
+              Compare one-day, two-day, three-day and four-day plans, with
+              suggested sightseeing routes and practical travel considerations.
+            </p>
+          </div>
+          <a href="/xian-itinerary/" class="transport-button transport-button-primary">
+            Explore Xi'an Itineraries
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-section transport-section-alt" id="faq">
+      <div class="transport-container transport-narrow">
+        <div class="transport-section-heading">
+          <p class="transport-kicker">COMMON QUESTIONS</p>
+          <h2>Xi'an Transportation FAQs</h2>
+        </div>
+
+        <div class="transport-faq-list">
+          {faqs.map((faq) => (
+            <details class="transport-faq-item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="transport-related transport-section">
+      <div class="transport-container">
+        <RelatedArticles
+          relatedPillar="xian-transport-guide"
+          title="More Xi'an Transport Guides"
+        />
+      </div>
+    </section>
+
+    <section class="transport-final-cta">
+      <div class="transport-container">
+        <p class="transport-kicker">MAKE YOUR VISIT EASIER</p>
+        <h2>Need Help Planning Your Xi'an Journey?</h2>
+        <p>
+          Explore our destination guides and travel options to plan a smoother
+          visit to Xi'an's historic sites.
+        </p>
+        <div class="transport-hero-actions">
+          <a href="/travel-guide/" class="transport-button transport-button-light">
+            Explore the Travel Guide
+          </a>
+          <a href="/private-custom-tours/" class="transport-button transport-button-outline-light">
+            Private & Custom Tours
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .transport-page {
+    color: #34251f;
+    background: #fffdf9;
+  }
+
+  .transport-container {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .transport-narrow {
+    width: min(820px, calc(100% - 48px));
+  }
+
+  .transport-section {
+    padding: 88px 0;
+  }
+
+  .transport-section-alt {
+    background: #f7f1e8;
+  }
+
+  .transport-hero {
+    padding: 104px 0 88px;
+    color: #fffaf2;
+    background: linear-gradient(135deg, #572b22 0%, #743a2b 55%, #8d4b35 100%);
+  }
+
+  .transport-hero-content {
+    max-width: 790px;
+  }
+
+  .transport-eyebrow,
+  .transport-kicker {
+    margin: 0 0 16px;
+    color: #b47a45;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+  }
+
+  .transport-hero .transport-eyebrow {
+    color: #e6c18a;
+  }
+
+  .transport-hero h1 {
+    max-width: 780px;
+    margin: 0;
+    color: #fffaf2;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+  }
+
+  .transport-hero-subtitle {
+    margin: 22px 0 0;
+    color: #f0d9bd;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(20px, 2.8vw, 27px);
+    line-height: 1.4;
+  }
+
+  .transport-hero-description {
+    max-width: 700px;
+    margin: 22px 0 0;
+    color: #f8eee2;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .transport-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .transport-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .transport-button-primary {
+    color: #fffaf2;
+    background: #a65d3d;
+  }
+
+  .transport-button-primary:hover {
+    color: #fff;
+    background: #87452f;
+  }
+
+  .transport-button-outline {
+    color: #fffaf2;
+    border-color: rgba(255, 250, 242, 0.65);
+    background: transparent;
+  }
+
+  .transport-button-outline:hover {
+    color: #572b22;
+    background: #fffaf2;
+  }
+
+  .transport-hero-note {
+    max-width: 680px;
+    margin-top: 62px;
+    padding: 20px 24px;
+    border-left: 3px solid #d8ad70;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .transport-note-label,
+  .transport-small-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #e6c18a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .transport-hero-note p {
+    margin: 0;
+    color: #fff7ed;
+    line-height: 1.7;
+  }
+
+  .transport-intro h2,
+  .transport-section-heading h2 {
+    margin: 0 0 20px;
+    color: #45291f;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .transport-intro p,
+  .transport-section-heading > p:last-child {
+    color: #66574d;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .transport-intro p + p {
+    margin-top: 14px;
+  }
+
+  .transport-section-heading {
+    max-width: 780px;
+    margin-bottom: 38px;
+  }
+
+  .transport-section-heading > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .transport-option-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .transport-option-card {
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    padding: 25px 22px;
+    border: 1px solid #eadfd2;
+    background: #fff;
+  }
+
+  .transport-option-number,
+  .transport-station-number {
+    color: #b47a45;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+  }
+
+  .transport-option-card h3,
+  .transport-detail-card h3,
+  .transport-station-card h3,
+  .transport-tip-card h3 {
+    margin: 17px 0 8px;
+    color: #4b2d22;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+
+  .transport-option-subtitle {
+    margin: 0 0 14px;
+    color: #a15e3d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .transport-option-card > p:not(.transport-option-subtitle) {
+    color: #6a5c51;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .transport-option-best {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #eee4d9;
+    color: #6a5c51;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .transport-option-best strong {
+    color: #8e4d33;
+  }
+
+  .transport-airport-highlight {
+    display: grid;
+    grid-template-columns: 0.7fr 1.7fr 1.2fr;
+    gap: 20px;
+    margin-bottom: 26px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e9ddce;
+  }
+
+  .transport-airport-highlight > div {
+    padding-right: 16px;
+    border-right: 1px solid #eadfd2;
+  }
+
+  .transport-airport-highlight > div:last-child {
+    border-right: 0;
+  }
+
+  .transport-small-label {
+    color: #a16b43;
+  }
+
+  .transport-airport-highlight strong {
+    color: #4b2d22;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .transport-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .transport-detail-card,
+  .transport-station-card {
+    padding: 28px 25px;
+    border: 1px solid #eadfd2;
+    background: #fffdf9;
+  }
+
+  .transport-detail-tag {
+    color: #a15e3d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .transport-detail-card h3 {
+    margin-top: 13px;
+  }
+
+  .transport-detail-card p,
+  .transport-detail-card li,
+  .transport-station-card p,
+  .transport-station-card li {
+    color: #66574d;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .transport-detail-card ul,
+  .transport-station-card ul {
+    padding-left: 19px;
+  }
+
+  .transport-detail-tip {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #eee4d9;
+  }
+
+  .transport-detail-tip strong {
+    color: #8e4d33;
+  }
+
+  .transport-callout {
+    margin-top: 24px;
+    padding: 25px 28px;
+    border-left: 4px solid #b47a45;
+    background: #f1e5d5;
+  }
+
+  .transport-callout strong {
+    color: #542f22;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+  }
+
+  .transport-callout p {
+    margin: 9px 0 0;
+    color: #66574d;
+    line-height: 1.8;
+  }
+
+  .transport-station-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .transport-station-number {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .transport-station-card h3 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .transport-station-chinese {
+    margin: 7px 0 16px;
+    color: #a16b43 !important;
+    font-size: 13px !important;
+    letter-spacing: 1px;
+  }
+
+  .transport-warning {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 25px;
+    padding: 22px 25px;
+    border: 1px solid #e5c99f;
+    background: #fbf2e3;
+  }
+
+  .transport-warning-label {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    color: #fff;
+    background: #8d4b35;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .transport-warning p {
+    margin: 0;
+    color: #5e4b3d;
+    line-height: 1.8;
+  }
+
+  .transport-subsection {
+    margin-top: 44px;
+  }
+
+  .transport-subsection h3 {
+    margin-bottom: 18px;
+    color: #4b2d22;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+  }
+
+  .transport-check-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 30px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .transport-check-list li {
+    position: relative;
+    padding-left: 24px;
+    color: #66574d;
+    line-height: 1.7;
+  }
+
+  .transport-check-list li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #a15e3d;
+    content: "✓";
+    font-weight: 800;
+  }
+
+  .transport-city-section {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 24px;
+    padding: 30px 0;
+    border-top: 1px solid #e6d9ca;
+  }
+
+  .transport-city-number {
+    color: #b47a45;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 34px;
+  }
+
+  .transport-city-content h3 {
+    margin: 0 0 13px;
+    color: #4b2d22;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 27px;
+  }
+
+  .transport-city-content p,
+  .transport-city-content li {
+    color: #66574d;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .transport-city-content ul {
+    padding-left: 20px;
+  }
+
+  .transport-line-list {
+    margin: 22px 0;
+    border-top: 1px solid #eadfd2;
+  }
+
+  .transport-line-list > div {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 18px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #eadfd2;
+    background: #fff;
+  }
+
+  .transport-line-list strong {
+    color: #8e4d33;
+  }
+
+  .transport-line-list span {
+    color: #66574d;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .transport-city-note {
+    padding: 15px 18px;
+    background: #f1e5d5;
+  }
+
+  .transport-attraction-list {
+    border-top: 1px solid #e6d9ca;
+  }
+
+  .transport-attraction {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 36px;
+    padding: 26px 0;
+    border-bottom: 1px solid #e6d9ca;
+  }
+
+  .transport-attraction h3 {
+    margin: 0;
+    color: #4b2d22;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 23px;
+  }
+
+  .transport-attraction-location {
+    margin: 7px 0 0;
+    color: #a16b43;
+    font-size: 13px;
+  }
+
+  .transport-attraction > div:last-child p {
+    margin: 0 0 12px;
+    color: #66574d;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .transport-text-link {
+    color: #914c32;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .transport-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .transport-tip-card {
+    padding: 25px;
+    border: 1px solid #eadfd2;
+    background: #fff;
+  }
+
+  .transport-tip-card > span {
+    color: #b47a45;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+  }
+
+  .transport-tip-card h3 {
+    margin: 12px 0 10px;
+    font-size: 20px;
+  }
+
+  .transport-tip-card p {
+    margin: 0;
+    color: #66574d;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .transport-planning-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 32px;
+    border: 1px solid #e8d9c7;
+    background: #f7f1e8;
+  }
+
+  .transport-planning-card h3 {
+    margin: 0 0 10px;
+    color: #4b2d22;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+  }
+
+  .transport-planning-card p {
+    max-width: 650px;
+    margin: 0;
+    color: #66574d;
+    line-height: 1.8;
+  }
+
+  .transport-planning-card .transport-button {
+    flex: 0 0 auto;
+  }
+
+  .transport-faq-list {
+    border-top: 1px solid #e5d9cc;
+  }
+
+  .transport-faq-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e5d9cc;
+  }
+
+  .transport-faq-item summary {
+    position: relative;
+    padding-right: 35px;
+    color: #4b2d22;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .transport-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .transport-faq-item summary::after {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    color: #a15e3d;
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .transport-faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .transport-faq-item p {
+    margin: 14px 35px 0 0;
+    color: #66574d;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .transport-related {
+    background: #fffdf9;
+  }
+
+  .transport-final-cta {
+    padding: 76px 0;
+    color: #fffaf2;
+    background: #572b22;
+    text-align: center;
+  }
+
+  .transport-final-cta .transport-kicker {
+    color: #e6c18a;
+  }
+
+  .transport-final-cta h2 {
+    margin: 0 auto 16px;
+    color: #fffaf2;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+  }
+
+  .transport-final-cta > .transport-container > p:not(.transport-kicker) {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #f0d9bd;
+    line-height: 1.8;
+  }
+
+  .transport-final-cta .transport-hero-actions {
+    justify-content: center;
+  }
+
+  .transport-button-light {
+    color: #572b22;
+    background: #fffaf2;
+  }
+
+  .transport-button-light:hover {
+    color: #572b22;
+    background: #e9d5b8;
+  }
+
+  .transport-button-outline-light {
+    color: #fffaf2;
+    border-color: rgba(255, 250, 242, 0.7);
+    background: transparent;
+  }
+
+  .transport-button-outline-light:hover {
+    color: #572b22;
+    background: #fffaf2;
+  }
+
+  @media (max-width: 900px) {
+    .transport-option-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .transport-detail-grid,
+    .transport-station-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .transport-tips-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .transport-container,
+    .transport-narrow {
+      width: min(100% - 36px, 1120px);
+    }
+
+    .transport-section {
+      padding: 62px 0;
+    }
+
+    .transport-hero {
+      padding: 76px 0 62px;
+    }
+
+    .transport-hero h1 {
+      font-size: 43px;
+    }
+
+    .transport-hero-description {
+      font-size: 15px;
+    }
+
+    .transport-hero-note {
+      margin-top: 42px;
+    }
+
+    .transport-option-grid,
+    .transport-tips-grid,
+    .transport-check-list {
+      grid-template-columns: 1fr;
+    }
+
+    .transport-option-card {
+      min-height: auto;
+    }
+
+    .transport-airport-highlight {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .transport-airport-highlight > div {
+      padding: 0 0 13px;
+      border-right: 0;
+      border-bottom: 1px solid #eadfd2;
+    }
+
+    .transport-airport-highlight > div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .transport-warning {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .transport-city-section {
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      padding: 24px 0;
+    }
+
+    .transport-city-number {
+      font-size: 27px;
+    }
+
+    .transport-city-content h3 {
+      font-size: 23px;
+    }
+
+    .transport-line-list > div {
+      grid-template-columns: 75px 1fr;
+      gap: 10px;
+      padding: 12px 10px;
+    }
+
+    .transport-attraction {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 22px 0;
+    }
+
+    .transport-planning-card {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 25px 22px;
+    }
+
+    .transport-hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .transport-button {
+      width: 100%;
+    }
+  }
+</style>

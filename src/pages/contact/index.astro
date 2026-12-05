@@ -1,0 +1,673 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const pageTitle =
+  "Contact Xi'an Heritage Tour | Travel Planning Support";
+
+const pageDescription =
+  "Contact Xi'an Heritage Tour for help with private tours, custom itineraries, and travel planning. Get in touch by email or WhatsApp before your visit.";
+
+const email = "gqian703@gmail.com";
+const whatsappNumber = "8615116130656";
+const whatsappDisplay = "+86 151 1613 0656";
+
+const whatsappMessage = encodeURIComponent(
+  "Hello Xi'an Heritage Tour, I would like to ask about planning a trip to Xi'an."
+);
+
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="contact-page">
+
+    <!-- Hero -->
+    <section class="contact-hero">
+      <div class="contact-container">
+        <span class="contact-eyebrow">GET IN TOUCH</span>
+        <h1>Contact Xi'an Heritage Tour</h1>
+        <p>
+          Planning a visit to Xi'an? Have questions about local attractions,
+          private tours, or your itinerary? Get in touch and tell us what
+          you are planning.
+        </p>
+
+        <div class="hero-actions">
+          <a class="contact-button contact-button-primary" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+            Contact Us on WhatsApp
+          </a>
+          <a class="contact-button contact-button-secondary" href={`mailto:${email}`}>
+            Send Us an Email
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="section-heading">
+          <span class="contact-eyebrow">CONTACT OPTIONS</span>
+          <h2>Choose How to Contact Us</h2>
+          <p>
+            You can contact Xi'an Heritage Tour directly by email or WhatsApp.
+            Choose whichever method is more convenient for you.
+          </p>
+        </div>
+
+        <div class="contact-methods">
+          <article class="contact-card">
+            <div class="contact-icon">✉</div>
+            <h3>Email</h3>
+            <p>
+              Send us your questions, travel dates, or itinerary requirements.
+            </p>
+            <a class="contact-detail" href={`mailto:${email}`}>
+              {email}
+            </a>
+            <a class="contact-card-link" href={`mailto:${email}`}>
+              Send an Email →
+            </a>
+          </article>
+
+          <article class="contact-card">
+            <div class="contact-icon">W</div>
+            <h3>WhatsApp</h3>
+            <p>
+              Message us about your Xi'an travel plans and the experiences
+              you are interested in.
+            </p>
+            <a class="contact-detail" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              {whatsappDisplay}
+            </a>
+            <a class="contact-card-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What to Tell Us -->
+    <section class="contact-section contact-section-alt">
+      <div class="contact-container contact-two-column">
+        <div>
+          <span class="contact-eyebrow">YOUR TRAVEL PLANS</span>
+          <h2>What Information Should You Share?</h2>
+          <p>
+            To help us understand your requirements, you can include a few
+            details when you contact us.
+          </p>
+        </div>
+
+        <div class="contact-info-panel">
+          <ul>
+            <li>
+              <strong>Travel dates</strong>
+              <span>Your expected arrival and departure dates.</span>
+            </li>
+            <li>
+              <strong>Number of travelers</strong>
+              <span>How many adults and children are traveling.</span>
+            </li>
+            <li>
+              <strong>Places you want to visit</strong>
+              <span>For example, the Terracotta Army, Xi'an City Wall, or the Muslim Quarter.</span>
+            </li>
+            <li>
+              <strong>Your preferences</strong>
+              <span>Your interests, preferred pace, and any special requirements.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="section-heading">
+          <span class="contact-eyebrow">THE NEXT STEPS</span>
+          <h2>How Travel Enquiries Work</h2>
+        </div>
+
+        <div class="contact-steps">
+          <article class="contact-step">
+            <span class="step-number">01</span>
+            <h3>Tell Us About Your Trip</h3>
+            <p>
+              Share your travel dates, group size, interests, and the places
+              you hope to explore.
+            </p>
+          </article>
+
+          <article class="contact-step">
+            <span class="step-number">02</span>
+            <h3>Discuss Your Requirements</h3>
+            <p>
+              We can discuss possible itinerary arrangements and the type
+              of local travel support you are looking for.
+            </p>
+          </article>
+
+          <article class="contact-step">
+            <span class="step-number">03</span>
+            <h3>Review the Arrangements</h3>
+            <p>
+              Review the proposed itinerary, services, and relevant details
+              before deciding how to proceed.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Useful Guides -->
+    <section class="contact-section contact-section-alt">
+      <div class="contact-container">
+        <div class="section-heading">
+          <span class="contact-eyebrow">BEFORE YOU CONTACT US</span>
+          <h2>Explore Our Xi'an Travel Guides</h2>
+          <p>
+            You may find these guides helpful when preparing your trip.
+          </p>
+        </div>
+
+        <div class="guide-links">
+          <a href="/terracotta-army-guide/">
+            <span>Terracotta Army Guide</span>
+            <span>Explore the history and visitor information →</span>
+          </a>
+
+          <a href="/xian-city-wall-guide/">
+            <span>Xi'an City Wall Guide</span>
+            <span>Learn about the historic city wall and cycling →</span>
+          </a>
+
+          <a href="/xian-itinerary/">
+            <span>Xi'an Itinerary Guide</span>
+            <span>Compare travel plans from one to four days →</span>
+          </a>
+
+          <a href="/xian-transport-guide/">
+            <span>Xi'an Transport Guide</span>
+            <span>Understand transportation options in Xi'an →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="contact-section">
+      <div class="contact-container contact-faq">
+        <div class="section-heading">
+          <span class="contact-eyebrow">COMMON QUESTIONS</span>
+          <h2>Contact FAQs</h2>
+        </div>
+
+        <details>
+          <summary>How can I contact Xi'an Heritage Tour?</summary>
+          <p>
+            You can email us at
+            <a href={`mailto:${email}`}>{email}</a>
+            or contact us on WhatsApp at
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer">{whatsappDisplay}</a>.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I ask for a customized Xi'an itinerary?</summary>
+          <p>
+            Yes. Tell us your travel dates, interests, group size, and
+            preferred travel pace. We can discuss possible itinerary
+            arrangements based on your requirements.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do I need to prepare my itinerary before contacting you?</summary>
+          <p>
+            No. You can contact us even if you are still deciding where
+            to go or how many days to spend in Xi'an. Sharing your
+            approximate dates and interests is a useful starting point.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I contact you before booking my trip?</summary>
+          <p>
+            Yes. You are welcome to ask questions and discuss your travel
+            plans before making any arrangements.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="contact-final">
+      <div class="contact-container">
+        <span class="contact-eyebrow">LET'S PLAN YOUR XI'AN VISIT</span>
+        <h2>Start Planning Your Journey</h2>
+        <p>
+          Share your ideas and travel requirements. Take the first step
+          toward discovering the history and culture of Xi'an.
+        </p>
+        <div class="hero-actions">
+          <a class="contact-button contact-button-light" href="/plan-your-trip/">
+            Plan Your Trip
+          </a>
+          <a class="contact-button contact-button-outline" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <RelatedArticles
+      relatedPillar="contact"
+      title="More Xi'an Travel Guides"
+    />
+
+  </main>
+</BaseLayout>
+
+<style>
+  .contact-page {
+    color: #38291f;
+  }
+
+  .contact-container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .contact-hero {
+    padding: 100px 20px 96px;
+    text-align: center;
+    background: linear-gradient(135deg, #f5eadb 0%, #ead4b9 100%);
+    border-bottom: 1px solid #dfc5a5;
+  }
+
+  .contact-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #9a4b32;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .contact-hero h1 {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    color: #572d20;
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.15;
+  }
+
+  .contact-hero > .contact-container > p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #6b5546;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .contact-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .contact-button-primary {
+    color: #fff;
+    background: #8e3e2b;
+  }
+
+  .contact-button-primary:hover {
+    background: #6f2d20;
+    transform: translateY(-2px);
+  }
+
+  .contact-button-secondary {
+    color: #713c2a;
+    border-color: #a96c4d;
+    background: transparent;
+  }
+
+  .contact-button-secondary:hover {
+    color: #fff;
+    background: #8e3e2b;
+  }
+
+  .contact-section {
+    padding: 78px 0;
+  }
+
+  .contact-section-alt {
+    background: #faf6f0;
+  }
+
+  .section-heading {
+    max-width: 760px;
+    margin: 0 auto 38px;
+    text-align: center;
+  }
+
+  .section-heading h2,
+  .contact-two-column h2 {
+    margin: 0 0 16px;
+    color: #572d20;
+    font-size: clamp(27px, 3.5vw, 36px);
+    line-height: 1.3;
+  }
+
+  .section-heading p,
+  .contact-two-column > div:first-child > p {
+    color: #746254;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .contact-card {
+    padding: 34px 30px;
+    border: 1px solid #e9ded0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(74, 48, 31, 0.05);
+  }
+
+  .contact-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    color: #8e3e2b;
+    background: #f3e7d9;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .contact-card h3 {
+    margin: 0 0 12px;
+    color: #572d20;
+    font-size: 22px;
+  }
+
+  .contact-card p {
+    min-height: 56px;
+    margin: 0 0 18px;
+    color: #746254;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contact-detail {
+    display: block;
+    margin-bottom: 20px;
+    color: #713c2a;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .contact-card-link {
+    display: inline-block;
+    color: #9a4b32;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .contact-card-link:hover {
+    text-decoration: underline;
+  }
+
+  .contact-two-column {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+    gap: 55px;
+  }
+
+  .contact-info-panel {
+    padding: 30px;
+    border-left: 3px solid #a65b3d;
+    background: #fff;
+  }
+
+  .contact-info-panel ul {
+    display: grid;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-info-panel li {
+    display: grid;
+    gap: 5px;
+  }
+
+  .contact-info-panel strong {
+    color: #572d20;
+    font-size: 16px;
+  }
+
+  .contact-info-panel span {
+    color: #746254;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contact-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .contact-step {
+    padding: 28px 24px;
+    border-top: 2px solid #b77a52;
+    background: #faf6f0;
+  }
+
+  .step-number {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #a65b3d;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .contact-step h3 {
+    margin: 0 0 12px;
+    color: #572d20;
+    font-size: 19px;
+  }
+
+  .contact-step p {
+    margin: 0;
+    color: #746254;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .guide-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .guide-links a {
+    display: grid;
+    gap: 7px;
+    padding: 22px 24px;
+    border: 1px solid #e9ded0;
+    border-radius: 6px;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .guide-links a:hover {
+    border-color: #b77a52;
+    transform: translateY(-2px);
+  }
+
+  .guide-links a span:first-child {
+    color: #572d20;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .guide-links a span:last-child {
+    color: #806d5c;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .contact-faq {
+    max-width: 850px;
+  }
+
+  .contact-faq details {
+    padding: 20px 0;
+    border-bottom: 1px solid #e8ddd0;
+  }
+
+  .contact-faq summary {
+    color: #572d20;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .contact-faq details p {
+    margin: 14px 0 0;
+    color: #746254;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .contact-faq details a {
+    color: #8e3e2b;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-final {
+    padding: 78px 20px;
+    text-align: center;
+    background: #633629;
+  }
+
+  .contact-final .contact-eyebrow {
+    color: #e7c49c;
+  }
+
+  .contact-final h2 {
+    margin: 0 0 16px;
+    color: #fff8ee;
+    font-size: clamp(28px, 4vw, 38px);
+  }
+
+  .contact-final p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #ead9c8;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .contact-button-light {
+    color: #633629;
+    background: #f6e8d5;
+  }
+
+  .contact-button-light:hover {
+    background: #fff;
+  }
+
+  .contact-button-outline {
+    color: #fff;
+    border-color: #e6c9a9;
+    background: transparent;
+  }
+
+  .contact-button-outline:hover {
+    color: #633629;
+    background: #f6e8d5;
+  }
+
+  @media (max-width: 700px) {
+    .contact-hero {
+      padding: 72px 0;
+    }
+
+    .contact-section {
+      padding: 58px 0;
+    }
+
+    .contact-methods,
+    .contact-two-column,
+    .contact-steps,
+    .guide-links {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-two-column {
+      gap: 25px;
+    }
+
+    .contact-card p {
+      min-height: auto;
+    }
+
+    .contact-final {
+      padding: 60px 0;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .contact-button {
+      width: 100%;
+    }
+  }
+</style>

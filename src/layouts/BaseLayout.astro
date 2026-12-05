@@ -1,0 +1,42 @@
+
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import '../styles/global.css';
+
+const {
+  title = "Xi'an Heritage Tour | Private Tours & Travel Planning",
+  description = "Discover Xi'an with private tours, cultural experiences and personalized travel planning."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f2e9" />
+
+    <link
+      rel="canonical"
+      href={`https://xianheritagetour.com${Astro.url.pathname}`}
+    />
+
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <WhatsAppButton />
+  </body>
+</html>
