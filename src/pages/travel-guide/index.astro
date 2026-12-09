@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
 const pageTitle = "Xi'an Travel Guide | Attractions, Tips & Itineraries";
 const pageDescription =
@@ -135,6 +136,27 @@ const quickLinks = [
     url: "/private-custom-tours/",
   },
 ];
+
+const publishedArticles = await getCollection(
+  'articles',
+  ({ data }) => !data.draft
+);
+
+const articleCategories = Array.from(
+  publishedArticles.reduce((categories, article) => {
+    const slug = article.data.categorySlug;
+    if (!categories.has(slug)) {
+      categories.set(slug, {
+        slug,
+        name: article.data.category,
+        count: 0,
+      });
+    }
+    categories.get(slug).count += 1;
+    return categories;
+  }, new Map())
+).map(([, category]) => category);
+
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -308,6 +330,38 @@ const quickLinks = [
         </div>
       </div>
     </section>
+
+    <!-- Published article categories -->
+    {articleCategories.length > 0 && (
+      <section class="guide-article-library section-spacing">
+        <div class="guide-container">
+          <div class="guide-section-heading">
+            <span class="guide-eyebrow guide-eyebrow-dark">
+              LATEST READING
+            </span>
+            <h2>Browse Articles by Category</h2>
+            <p>
+              Explore published articles and practical advice organized by topic.
+            </p>
+          </div>
+
+          <div class="guide-article-category-grid">
+            {articleCategories.map((category) => (
+              <a
+                class="guide-article-category"
+                href={`/articles/${category.slug}/`}
+              >
+                <span class="guide-article-category-name">{category.name}</span>
+                <span class="guide-article-category-count">
+                  {category.count} {category.count === 1 ? 'article' : 'articles'}
+                </span>
+                <span class="guide-article-category-arrow" aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <!-- Highlights -->
     <section class="guide-highlights">
@@ -1364,4 +1418,60 @@ const quickLinks = [
       width: 100%;
     }
   }
+
+
+  .guide-article-library {
+    background: #f7f2e9;
+  }
+
+  .guide-article-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .guide-article-category {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    color: #3b2a21;
+    text-decoration: none;
+    background: #fffdf9;
+    border: 1px solid #e5d9c9;
+    border-radius: 5px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .guide-article-category:hover {
+    transform: translateY(-2px);
+    border-color: #9d4935;
+  }
+
+  .guide-article-category-name {
+    flex: 1;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .guide-article-category-count {
+    color: #74685e;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .guide-article-category-arrow {
+    color: #9d4935;
+    font-size: 20px;
+  }
+
+  @media (max-width: 760px) {
+    .guide-article-category-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>

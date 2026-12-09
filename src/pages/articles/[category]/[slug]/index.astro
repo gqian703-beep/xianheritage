@@ -75,14 +75,19 @@ const updatedDate = article.data.updatedDate
         <span>/</span>
         <a href="/travel-guide/">Travel Guide</a>
         <span>/</span>
-        <span>{article.data.category}</span>
+        <a href={`/articles/${article.data.categorySlug}/`}>
+          {article.data.category}
+        </a>
       </nav>
 
       <!-- Article Header -->
       <header class="article-header">
-        <p class="article-category">
+        <a
+          class="article-category"
+          href={`/articles/${article.data.categorySlug}/`}
+        >
           {article.data.category}
-        </p>
+        </a>
 
         <h1>{article.data.title}</h1>
 
@@ -177,12 +182,18 @@ const updatedDate = article.data.updatedDate
   }
 
   .article-category {
+    display: inline-block;
     margin-bottom: 12px;
     color: var(--primary);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .article-category:hover {
+    text-decoration: underline;
   }
 
   .article-header h1 {

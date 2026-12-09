@@ -1,0 +1,290 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const publishedArticles = await getCollection(
+    'articles',
+    ({ data }) => !data.draft
+  );
+
+  const categories = new Map();
+
+  for (const article of publishedArticles) {
+    const slug = article.data.categorySlug;
+    if (!categories.has(slug)) {
+      categories.set(slug, {
+        slug,
+        name: article.data.category,
+      });
+    }
+  }
+
+  return Array.from(categories.values()).map((category) => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      articles: publishedArticles
+        .filter((article) => article.data.categorySlug === category.slug)
+        .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()),
+    },
+  }));
+}
+
+const { category, articles } = Astro.props;
+
+const pageTitle = `${category.name} Articles | Xi'an Heritage Tour`;
+const pageDescription =
+  `Browse our ${category.name.toLowerCase()} articles and practical guides for planning your visit to Xi'an.`;
+
+const formatDate = (date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="archive-page">
+    <div class="archive-container">
+      <nav class="archive-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/travel-guide/">Travel Guide</a>
+        <span>/</span>
+        <span>{category.name}</span>
+      </nav>
+
+      <header class="archive-header">
+        <span class="archive-eyebrow">XI'AN HERITAGE TOUR · ARTICLE LIBRARY</span>
+        <h1>{category.name}</h1>
+        <p>
+          Explore our latest {category.name.toLowerCase()} articles, with
+          practical information and ideas to help you plan your visit to Xi'an.
+        </p>
+        <span class="archive-count">
+          {articles.length} {articles.length === 1 ? 'article' : 'articles'}
+        </span>
+      </header>
+
+      {articles.length > 0 ? (
+        <div class="article-grid">
+          {articles.map((article) => (
+            <article class="article-card">
+              <div class="article-card-content">
+                <span class="article-card-category">{article.data.category}</span>
+                <h2>
+                  <a href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}>
+                    {article.data.title}
+                  </a>
+                </h2>
+                <p>{article.data.description}</p>
+                <div class="article-card-footer">
+                  <time datetime={article.data.pubDate.toISOString()}>
+                    {formatDate(article.data.pubDate)}
+                  </time>
+                  <a
+                    class="read-link"
+                    href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}
+                    aria-label={`Read ${article.data.title}`}
+                  >
+                    Read article <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">There are no published articles in this category yet.</p>
+      )}
+
+      <div class="archive-back">
+        <a href="/travel-guide/">← Back to Xi'an Travel Guide</a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .archive-page {
+    min-height: 65vh;
+    padding: 54px 0 100px;
+    background: var(--paper, #fffdf9);
+  }
+
+  .archive-container {
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .archive-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 38px;
+    color: var(--muted, #74685e);
+    font-size: 13px;
+  }
+
+  .archive-breadcrumb a,
+  .archive-back a {
+    color: var(--primary, #8c3a2d);
+    text-decoration: none;
+  }
+
+  .archive-breadcrumb a:hover,
+  .archive-back a:hover {
+    text-decoration: underline;
+  }
+
+  .archive-header {
+    max-width: 760px;
+    margin-bottom: 42px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line, #ded2c1);
+  }
+
+  .archive-eyebrow {
+    color: var(--primary, #8c3a2d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+  }
+
+  .archive-header h1 {
+    margin: 13px 0 15px;
+    color: var(--ink, #30251f);
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1.15;
+  }
+
+  .archive-header p {
+    margin: 0 0 18px;
+    color: var(--muted, #74685e);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .archive-count {
+    color: var(--ink, #30251f);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .article-card {
+    display: flex;
+    min-width: 0;
+    padding: 28px;
+    background: var(--white, #fff);
+    border: 1px solid var(--line, #ded2c1);
+    border-radius: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(48, 37, 31, 0.07);
+  }
+
+  .article-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .article-card-category {
+    margin-bottom: 12px;
+    color: var(--primary, #8c3a2d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .article-card h2 {
+    margin: 0 0 12px;
+    font-family: var(--serif, Georgia, serif);
+    font-size: 24px;
+    line-height: 1.35;
+  }
+
+  .article-card h2 a {
+    color: var(--ink, #30251f);
+    text-decoration: none;
+  }
+
+  .article-card h2 a:hover {
+    color: var(--primary, #8c3a2d);
+  }
+
+  .article-card p {
+    flex: 1;
+    margin: 0 0 24px;
+    color: var(--muted, #74685e);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .article-card-footer {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line, #ded2c1);
+    color: var(--muted, #74685e);
+    font-size: 12px;
+  }
+
+  .read-link {
+    color: var(--primary, #8c3a2d);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .read-link:hover {
+    text-decoration: underline;
+  }
+
+  .archive-back {
+    margin-top: 48px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .empty-state {
+    padding: 30px;
+    background: var(--cream, #eee5d7);
+    color: var(--muted, #74685e);
+  }
+
+  @media (max-width: 680px) {
+    .archive-page {
+      padding: 36px 0 70px;
+    }
+
+    .archive-container {
+      width: min(100% - 36px, 1100px);
+    }
+
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .article-card {
+      padding: 22px;
+    }
+  }
+</style>
