@@ -3,8 +3,8 @@
 title: "Best Time to Visit Xi'an: A Complete Seasonal Guide"
 description: "Explore Xi'an in every season with this practical guide to spring, summer, autumn and winter. Compare seasonal weather, travel conditions and the best experiences for your trip."
 pubDate: 2026-12-08
-category: "Travel Planning"
-categorySlug: "travel-planning"
+category: "Seasonal Travel"
+categorySlug: "seasonal-travel"
 slug: "best-time-to-visit-xian"
 focusKeyword: "Xi'an seasonal travel guide"
 seoTitle: "Best Time to Visit Xi'an: A Complete Seasonal Guide"

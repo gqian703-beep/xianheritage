@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { articleCategories } from '../../config/article-taxonomy';
 
 const pageTitle = "Xi'an Travel Guide | Attractions, Tips & Itineraries";
 const pageDescription =
@@ -142,20 +143,10 @@ const publishedArticles = await getCollection(
   ({ data }) => !data.draft
 );
 
-const articleCategories = Array.from(
-  publishedArticles.reduce((categories, article) => {
-    const slug = article.data.categorySlug;
-    if (!categories.has(slug)) {
-      categories.set(slug, {
-        slug,
-        name: article.data.category,
-        count: 0,
-      });
-    }
-    categories.get(slug).count += 1;
-    return categories;
-  }, new Map())
-).map(([, category]) => category);
+const articleCounts = publishedArticles.reduce((counts, article) => {
+  counts.set(article.data.categorySlug, (counts.get(article.data.categorySlug) ?? 0) + 1);
+  return counts;
+}, new Map());
 
 ---
 
@@ -349,16 +340,17 @@ const articleCategories = Array.from(
             {articleCategories.map((category) => (
               <a
                 class="guide-article-category"
-                href={`/articles/${category.slug}/`}
+                href={`/travel-guide/categories/${category.slug}/`}
               >
                 <span class="guide-article-category-name">{category.name}</span>
                 <span class="guide-article-category-count">
-                  {category.count} {category.count === 1 ? 'article' : 'articles'}
+                  {articleCounts.get(category.slug) ?? 0} {(articleCounts.get(category.slug) ?? 0) === 1 ? 'article' : 'articles'}
                 </span>
                 <span class="guide-article-category-arrow" aria-hidden="true">→</span>
               </a>
             ))}
           </div>
+          <p class="guide-all-categories-link"><a href="/travel-guide/categories/">View all eight travel guide categories →</a></p>
         </div>
       </section>
     )}
@@ -1423,6 +1415,10 @@ const articleCategories = Array.from(
   .guide-article-library {
     background: #f7f2e9;
   }
+
+  .guide-all-categories-link { margin-top: 24px; text-align: right; }
+  .guide-all-categories-link a { color: var(--primary, #8c3a2d); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .guide-all-categories-link a:hover { text-decoration: underline; }
 
   .guide-article-category-grid {
     display: grid;

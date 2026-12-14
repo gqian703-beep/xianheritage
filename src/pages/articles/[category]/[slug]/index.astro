@@ -2,6 +2,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import RelatedArticles from '../../../../components/RelatedArticles.astro';
 
 // 只生成正式发布的文章，草稿不生成公开页面
 export async function getStaticPaths() {
@@ -75,7 +76,7 @@ const updatedDate = article.data.updatedDate
         <span>/</span>
         <a href="/travel-guide/">Travel Guide</a>
         <span>/</span>
-        <a href={`/articles/${article.data.categorySlug}/`}>
+        <a href={`/travel-guide/categories/${article.data.categorySlug}/`}>
           {article.data.category}
         </a>
       </nav>
@@ -84,7 +85,7 @@ const updatedDate = article.data.updatedDate
       <header class="article-header">
         <a
           class="article-category"
-          href={`/articles/${article.data.categorySlug}/`}
+          href={`/travel-guide/categories/${article.data.categorySlug}/`}
         >
           {article.data.category}
         </a>
@@ -140,6 +141,15 @@ const updatedDate = article.data.updatedDate
         <Content />
       </div>
 
+      {article.data.relatedPillar && (
+        <RelatedArticles relatedPillar={article.data.relatedPillar} currentSlug={article.data.slug} />
+      )}
+
+      <div class="article-category-back">
+        <a href={`/travel-guide/categories/${article.data.categorySlug}/`}>
+          ← More in {article.data.category}
+        </a>
+      </div>
     </div>
   </article>
 </BaseLayout>
@@ -154,6 +164,10 @@ const updatedDate = article.data.updatedDate
     max-width: 900px;
     margin-inline: auto;
   }
+
+  .article-category-back { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .article-category-back a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  .article-category-back a:hover { text-decoration: underline; }
 
   /* Breadcrumb */
   .article-breadcrumb {

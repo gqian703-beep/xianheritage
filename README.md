@@ -1,43 +1,77 @@
-# Astro Starter Kit: Minimal
+﻿# Xi'an Heritage Tour 鈥?Website Project
 
-```sh
-npm create astro@latest -- --template minimal
+This is the Astro project for **xianheritagetour.com**.
+
+## Local development
+
+Use Node.js **22.23.4 or newer** (Node.js 24 LTS is also suitable).
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open the local address printed by Astro, normally `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Production build
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The production output is generated in `dist/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Article categories
 
-Any static assets, like images, can be placed in the `public/` directory.
+The article taxonomy is fixed in `src/config/article-taxonomy.ts`. Keep these eight category names and slugs stable; do not create a new category for each topic.
 
-## 🧞 Commands
+| Category | Folder / `categorySlug` |
+|---|---|
+| Attractions & Sightseeing | `attractions-sightseeing` |
+| History & Heritage | `history-heritage` |
+| Itineraries & Trip Planning | `itineraries-trip-planning` |
+| Transportation | `transportation` |
+| Accommodation | `accommodation` |
+| Seasonal Travel | `seasonal-travel` |
+| Food & Local Culture | `food-local-culture` |
+| Practical Travel Tips | `practical-travel-tips` |
 
-All commands are run from the root of the project, from a terminal:
+### Add a new article
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Create a Markdown file inside `src/content/articles/<categorySlug>/`.
+2. Use one of the eight exact category names and its matching `categorySlug` in the frontmatter.
+3. Give the article a unique `slug`. The public article URL is `/articles/<categorySlug>/<slug>/`.
+4. Set `draft: false` when the article is ready to publish. Draft articles are excluded from public pages and category counts.
+5. Keep the required SEO fields (`title`, `description`, `pubDate`, `category`, `categorySlug`, `slug`, and `focusKeyword`).
 
-## 👀 Want to learn more?
+Example frontmatter:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```yaml
+---
+title: "A Practical Guide to Visiting Xi'an"
+description: "Practical information to help visitors plan a visit to Xi'an."
+pubDate: 2026-12-12
+category: "Practical Travel Tips"
+categorySlug: "practical-travel-tips"
+slug: "practical-guide-to-visiting-xian"
+focusKeyword: "practical guide to visiting Xi'an"
+seoTitle: "A Practical Guide to Visiting Xi'an"
+relatedPillar: "xian-travel-tips"
+draft: false
+tags:
+  - Xi'an Travel
+  - Travel Tips
+---
+```
+
+The site automatically adds published articles to the matching category archive and updates its article count. The eight categories remain visible even when they do not yet contain published articles. Empty category archives use `noindex, follow` until content is published.
+
+## Category URLs
+
+- All categories: `/travel-guide/categories/`
+- Individual category: `/travel-guide/categories/<categorySlug>/`
+- Travel Guide hub: `/travel-guide/`
+
+The old `/articles/<legacy-category>/` archive paths redirect to the new category archive URLs. Individual article detail URLs follow the format `/articles/<categorySlug>/<slug>/`. When an article is moved to a different category, its detail URL changes to reflect the new categorySlug. Exact 301 redirects are provided for the migrated articles to preserve access from their previous URLs.
+
