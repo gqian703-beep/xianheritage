@@ -1,42 +1,73 @@
+
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { articleCategories } from '../../../../config/article-taxonomy';
 
 const published = await getCollection('articles', ({ data }) => !data.draft);
+
 export async function getStaticPaths() {
-  return articleCategories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+  return articleCategories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
 }
+
 const { category } = Astro.props;
+
 const articles = published
   .filter((article) => article.data.categorySlug === category.slug)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
 const noIndex = articles.length === 0;
-const pageTitle = `${category.name} | Xi'an Travel Guide | Xi'an Heritage Tour`;
-const pageDescription = category.description;
-const formatDate = (date: Date) => date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const pageTitle = category.seoTitle;
+const pageDescription = category.seoDescription;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} noIndex={noIndex}>
-  <main class="category-archive">
+  <div class="category-archive">
     <div class="archive-container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span>/</span><a href="/travel-guide/">Travel Guide</a><span>/</span><a href="/travel-guide/categories/">Categories</a><span>/</span><span>{category.name}</span>
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/travel-guide/">Travel Guide</a>
+        <span>/</span>
+        <a href="/travel-guide/categories/">Categories</a>
+        <span>/</span>
+        <span>{category.name}</span>
       </nav>
+
       <header class="archive-header">
         <span class="eyebrow">XI'AN HERITAGE TOUR · ARTICLE LIBRARY</span>
         <h1>{category.name}</h1>
         <p>{category.intro}</p>
-        <span class="article-count">{articles.length} {articles.length === 1 ? 'published article' : 'published articles'}</span>
+        <span class="article-count">
+          {articles.length}
+          {articles.length === 1 ? ' published article' : ' published articles'}
+        </span>
       </header>
+
       {category.pillarLinks.length > 0 && (
         <section class="pillar-links" aria-label="Essential guides">
           <h2>Essential Xi'an Guides</h2>
           <div class="pillar-list">
-            {category.pillarLinks.map((link) => <a href={link.url}>{link.title} <span aria-hidden="true">→</span></a>)}
+            {category.pillarLinks.map((link) => (
+              <a href={link.url}>
+                {link.title}
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
           </div>
         </section>
       )}
+
       {articles.length > 0 ? (
         <section class="article-list" aria-label="Published articles">
           <h2>Latest Articles</h2>
@@ -44,47 +75,226 @@ const formatDate = (date: Date) => date.toLocaleDateString('en-US', { year: 'num
             {articles.map((article) => (
               <article class="article-card">
                 <span class="article-category">{article.data.category}</span>
-                <h3><a href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}>{article.data.title}</a></h3>
+
+                <h3>
+                  <a href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}>
+                    {article.data.title}
+                  </a>
+                </h3>
+
                 <p>{article.data.description}</p>
-                <div class="article-meta"><time datetime={article.data.pubDate.toISOString()}>{formatDate(article.data.pubDate)}</time><a href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}>Read article →</a></div>
+
+                <div class="article-meta">
+                  <time datetime={article.data.pubDate.toISOString()}>
+                    {formatDate(article.data.pubDate)}
+                  </time>
+                  <a href={`/articles/${article.data.categorySlug}/${article.data.slug}/`}>
+                    Read article →
+                  </a>
+                </div>
               </article>
             ))}
           </div>
         </section>
       ) : (
-        <div class="empty-state"><h2>New guides are being prepared</h2><p>There are no published articles in this category yet. Check the other travel guide categories for current information.</p><a href="/travel-guide/categories/">Browse all categories →</a></div>
+        <div class="empty-state">
+          <h2>New guides are being prepared</h2>
+          <p>
+            There are no published articles in this category yet.
+            Check the other travel guide categories for current information.
+          </p>
+          <a href="/travel-guide/categories/">Browse all categories →</a>
+        </div>
       )}
-      <a class="back-link" href="/travel-guide/categories/">← All travel guide categories</a>
+
+      <a class="back-link" href="/travel-guide/categories/">
+        ← All travel guide categories
+      </a>
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
-  .category-archive{min-height:65vh;padding:54px 0 100px;background:var(--paper,#f7f2e9);color:var(--ink,#30251f)}
-  .archive-container{width:min(1100px,calc(100% - 48px));margin:auto}
-  .breadcrumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;color:var(--muted,#74685e);font-size:13px}
-  .breadcrumbs a,.back-link,.empty-state a{color:var(--primary,#8c3a2d);text-decoration:none}
-  .archive-header{max-width:780px;margin-bottom:38px;padding-bottom:30px;border-bottom:1px solid var(--line,#ded2c1)}
-  .eyebrow{color:var(--primary,#8c3a2d);font-size:11px;font-weight:700;letter-spacing:2px}
-  .archive-header h1{margin:12px 0;font:700 clamp(34px,5vw,48px)/1.18 var(--serif,Georgia,serif)}
-  .archive-header p{color:var(--muted,#74685e);font-size:17px;line-height:1.8}
-  .article-count{display:inline-block;margin-top:8px;color:var(--primary,#8c3a2d);font-size:13px;font-weight:700}
-  .pillar-links,.article-list{margin:38px 0}
-  .pillar-links h2,.article-list>h2{font:700 26px/1.3 var(--serif,Georgia,serif);margin:0 0 20px}
-  .pillar-list{display:flex;flex-wrap:wrap;gap:12px}
-  .pillar-list a{padding:13px 17px;background:var(--white,#fffdf9);border:1px solid var(--line,#ded2c1);border-radius:4px;color:var(--primary,#8c3a2d);text-decoration:none;font-size:14px;font-weight:700}
-  .article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .article-card{display:flex;flex-direction:column;padding:26px;background:var(--white,#fffdf9);border:1px solid var(--line,#ded2c1);border-radius:6px}
-  .article-category{color:var(--primary,#8c3a2d);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-  .article-card h3{margin:12px 0;font:700 23px/1.35 var(--serif,Georgia,serif)}
-  .article-card h3 a{color:var(--ink,#30251f);text-decoration:none}
-  .article-card h3 a:hover{text-decoration:underline}
-  .article-card>p{margin:0 0 22px;color:var(--muted,#74685e);font-size:14px;line-height:1.75}
-  .article-meta{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line,#ded2c1);font-size:12px;color:var(--muted,#74685e)}
-  .article-meta a{color:var(--primary,#8c3a2d);font-weight:700;text-decoration:none}
-  .empty-state{padding:32px;background:var(--white,#fffdf9);border:1px solid var(--line,#ded2c1);border-radius:6px}
-  .empty-state h2{margin:0 0 10px;font:700 24px var(--serif,Georgia,serif)}
-  .empty-state p{color:var(--muted,#74685e);line-height:1.7}
-  .back-link{display:inline-block;margin-top:22px;font-size:14px}
-  @media(max-width:650px){.article-grid{grid-template-columns:1fr}.category-archive{padding-top:36px}}
+  .category-archive {
+    min-height: 65vh;
+    padding: 54px 0 100px;
+    background: var(--paper, #f7f2e9);
+    color: var(--ink, #30251f);
+  }
+
+  .archive-container {
+    width: min(1100px, calc(100% - 48px));
+    margin: auto;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 38px;
+    color: var(--muted, #74685e);
+    font-size: 13px;
+  }
+
+  .breadcrumbs a,
+  .back-link,
+  .empty-state a {
+    color: var(--primary, #8c3a2d);
+    text-decoration: none;
+  }
+
+  .archive-header {
+    max-width: 780px;
+    margin-bottom: 38px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line, #ded2c1);
+  }
+
+  .eyebrow {
+    color: var(--primary, #8c3a2d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .archive-header h1 {
+    margin: 12px 0;
+    font: 700 clamp(34px, 5vw, 48px) / 1.18 var(--serif, Georgia, serif);
+  }
+
+  .archive-header p {
+    color: var(--muted, #74685e);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .article-count {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--primary, #8c3a2d);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .pillar-links,
+  .article-list {
+    margin: 38px 0;
+  }
+
+  .pillar-links h2,
+  .article-list > h2 {
+    font: 700 26px / 1.3 var(--serif, Georgia, serif);
+    margin: 0 0 20px;
+  }
+
+  .pillar-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pillar-list a {
+    padding: 13px 17px;
+    background: var(--white, #fffdf9);
+    border: 1px solid var(--line, #ded2c1);
+    border-radius: 4px;
+    color: var(--primary, #8c3a2d);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    background: var(--white, #fffdf9);
+    border: 1px solid var(--line, #ded2c1);
+    border-radius: 6px;
+  }
+
+  .article-category {
+    color: var(--primary, #8c3a2d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .article-card h3 {
+    margin: 12px 0;
+    font: 700 23px / 1.35 var(--serif, Georgia, serif);
+  }
+
+  .article-card h3 a {
+    color: var(--ink, #30251f);
+    text-decoration: none;
+  }
+
+  .article-card h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .article-card > p {
+    margin: 0 0 22px;
+    color: var(--muted, #74685e);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .article-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line, #ded2c1);
+    font-size: 12px;
+    color: var(--muted, #74685e);
+  }
+
+  .article-meta a {
+    color: var(--primary, #8c3a2d);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .empty-state {
+    padding: 32px;
+    background: var(--white, #fffdf9);
+    border: 1px solid var(--line, #ded2c1);
+    border-radius: 6px;
+  }
+
+  .empty-state h2 {
+    margin: 0 0 10px;
+    font: 700 24px var(--serif, Georgia, serif);
+  }
+
+  .empty-state p {
+    color: var(--muted, #74685e);
+    line-height: 1.7;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 650px) {
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .category-archive {
+      padding-top: 36px;
+    }
+  }
 </style>
